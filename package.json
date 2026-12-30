@@ -12,7 +12,8 @@
     "model:build": "cd blender && python3 build.py",
     "model:pack": "node scripts/pack-model.mjs",
     "check:data": "vite-node scripts/check-data.ts",
-    "docs": "vite-node scripts/write-docs.ts"
+    "docs": "vite-node scripts/write-docs.ts",
+    "test": "npm run check:data && node tests/flows.mjs && node tests/pages.mjs && node tests/calls.mjs"
   },
   "dependencies": {
     "@fontsource-variable/golos-text": "^6.0.0",

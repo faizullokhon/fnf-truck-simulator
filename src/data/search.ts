@@ -16,5 +16,13 @@ export const findFaq = (q: string) => (norm(q) ? run(q, FINDEX) : FAQ);
 /** Part names in both languages plus what mechanics and drivers call them. Spaces and hyphens do not matter: "mudflap" finds "mud flap". */
 export function findParts(q: string) {
   const f = (x: string) => norm(x).replace(/ /g, ''), k = f(q); if (!k) return [];
-  return COMPONENTS.map((c) => { const n = f(c.name[0]), r = f(c.name[1]), m = f(c.mechanic + ' ' + c.driver); return { c, w: n.startsWith(k) || r.startsWith(k) ? 0 : n.includes(k) || r.includes(k) ? 1 : m.includes(k) ? 2 : 9 }; }).filter((x) => x.w < 9).sort((a, b) => a.w - b.w).slice(0, 30).map((x) => x.c);
+  const exact = COMPONENTS.map((c) => { const n = f(c.name[0]), r = f(c.name[1]), m = f(c.mechanic + ' ' + c.driver); return { c, w: n.startsWith(k) || r.startsWith(k) ? 0 : n.includes(k) || r.includes(k) ? 1 : m.includes(k) ? 2 : 9 }; }).filter((x) => x.w < 9).sort((a, b) => a.w - b.w).slice(0, 30).map((x) => x.c);
+  return exact.length ? exact : byWords(q);
+}
+/** Another word order or a longer name: "steering gearbox" still finds "Steering gear (gearbox)", "fuse boxes" finds the fuse box. */
+const PLAIN = new Set(['and', 'the', 'with', 'for', 'where', 'relevant', 'equipment', 'system']);
+function byWords(q: string) {
+  const words = norm(q).split(' ').filter((x) => x.length > 2 && !STOP.has(x) && !PLAIN.has(x)).map((x) => (x.length > 6 ? x.slice(0, -2) : x.length > 3 ? x.replace(/(e?s|ы|и|а)$/, '') : x)); if (words.length < 2 && !/s$/.test(norm(q)) && !PLAIN.has(norm(q).split(' ').pop() ?? '')) return [];
+  const has = (t: string, w: string) => (' ' + t).includes(' ' + w);
+  return COMPONENTS.map((c) => { const n = norm(c.name.join(' ')), all = n + ' ' + norm(c.mechanic + ' ' + c.driver), hit = words.filter((w) => has(all, w)).length; return { c, s: hit / words.length + words.filter((w) => has(n, w)).length / words.length / 2 }; }).filter((x) => x.s >= 0.75).sort((a, b) => b.s - a.s).slice(0, 8).map((x) => x.c);
 }

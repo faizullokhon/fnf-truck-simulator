@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, Box, CircleDot, EyeOff, LifeBuoy, PlayCircle, TriangleAlert, Volume2 } from 'lucide-react';
+import { ArrowLeft, Box, CircleDot, EyeOff, Images, LifeBuoy, PlayCircle, TriangleAlert, Volume2 } from 'lucide-react';
 import { useApp } from '../store';
 import { BY_ID, low } from '../data/components';
 import { FAMILIES, LAMPS, STATUS, sysName } from '../data/reference';
 import { FLOWS } from '../data/flows';
-import { engineNote, GEN } from '../data/fleet';
+import { engineNote, GEN, MAKES } from '../data/fleet';
 import { ISSUES } from '../data/issues';
 import { shuffle } from '../data/quiz';
 import type { Component, T } from '../types';
@@ -43,7 +43,7 @@ export function PartPanel() {
       <div className="sticky top-0 z-10 bg-[var(--pan)] px-[18px] pb-3"><Seg value={tab} onChange={(v) => { last = v as Tab; setTab(last); }} items={[['about', ['About', 'О детали']], ['fail', ['Problems', 'Поломки']], ['ask', ['Questions', 'Вопросы']]]} /></div>
       {tab === 'about' && <>
         <section className="sec !border-t-0 !pt-1"><h3>{t(['What it does', 'Для чего нужна'])}</h3><p className="m-0">{t(c.purpose)}.</p><p className="mt-2 mb-0 text-[#d3d8de]">{t(c.how)}.</p></section>
-        <section className="sec"><h3>{t(['Where it is', 'Где находится'])}</h3><p className="m-0">{t(c.location)}.</p></section>
+        <section className="sec"><h3>{t(['Where it is', 'Где находится'])}</h3><p className="m-0">{t(c.location)}.</p><a className="link mt-2 inline-flex items-center gap-1" target="_blank" rel="noopener noreferrer" href={`https://www.google.com/search?udm=2&q=${encodeURIComponent(`${MAKES.find((m) => m.id === gen.make)!.name} ${gen.model} ${c.name[0].replace(/\(.*?\)/g, '').trim()}`)}`}><Images size={15} />{t(['Real photos in Google Images', 'Настоящие фото в Google'])}</a></section>
         <section className="sec"><h3>{t(['What people call it', 'Как её называют'])}</h3><dl className="m-0 grid grid-cols-[84px_1fr] gap-y-1"><dt className="text-[var(--mut)]">{t(['Mechanic', 'Механик'])}</dt><dd className="m-0">{c.mechanic}</dd><dt className="text-[var(--mut)]">{t(['Driver', 'Водитель'])}</dt><dd className="m-0">{c.driver}</dd></dl></section>
         <section className="sec"><h3>{t(['Related parts', 'Связанные детали'])}</h3><div className="flex flex-wrap gap-[6px]">{c.related.map((r) => <button key={r} className="chip" onClick={() => s.select(r)}>{t(BY_ID[r].name)}</button>)}</div></section>
         <Check key={c.id} c={c} />

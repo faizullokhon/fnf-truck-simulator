@@ -1,6 +1,6 @@
 # Test and performance results
 
-Measured on 29 December 2026 with the finished build.
+Measured on 30 December 2026 with the finished build.
 
 ## What was tested
 
@@ -9,13 +9,16 @@ Chrome, headless, driving the real page like a user:
 | Check | Result |
 | --- | --- |
 | Search, toolbar, views, shortcuts, hide and undo, 5 tours, 3 estimates, exam, certificate, VIN, truck change, links, saved progress, reset | 86 checks, 0 failed |
-| All 10 driver calls played to the end | 62 checks, 0 failed |
+| All 30 driver calls played to the end | 182 checks, 0 failed |
+| Every page of all 212 parts in English and Russian, 8 animations, quizzes, 30 problems | 0 failed |
 | Exam with one safety mistake at a high score | fails, as it should |
 | Exam under 85% | fails, as it should |
 | `npm run check:data` (parts, texts, translations, links, sources, search words) | 0 problems |
 | Offline single file opened from disk, truck changed | works |
 | Screens looked at: 1440, 1366, 1280, 820 (tablet), 844x390 (phone on its side), 390 and 360 px, English and Russian | no sideways scroll |
 | All 13 hoods against the engine | clear, apart from the lower ends of the hood struts, which are bolted to the hood |
+
+Run them yourself: `npm run build`, `npm run preview`, then `npm test` in another window.
 
 ## Load
 

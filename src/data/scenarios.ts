@@ -1,5 +1,6 @@
 import type { LampId, SystemId, T } from '../types';
 import type { Effect } from '../store';
+import { MORE } from './scenarios-more';
 import { PARKED, KEY_OFF, type Gauges } from '../scene/cluster';
 
 export interface Choice { t: T; ok: boolean; why: T }
@@ -17,7 +18,7 @@ export const ESCALATE: Record<'now' | 'today' | 'none', T> = {
   now: ['Yes, now: truck stays parked, fleet manager and safety are told', 'Да, сразу: грузовик стоит, сообщаем фляйт-менеджеру и safety'], today: ['Plan the repair today and tell the fleet manager', 'Запланировать ремонт на сегодня и сообщить фляйт-менеджеру'], none: ['No, tell the driver to keep rolling and watch it', 'Нет, пусть водитель едет дальше и следит'],
 };
 
-export const SCENARIOS: Scenario[] = [
+const FIRST: Scenario[] = [
   {
     id: 'air-leak', title: ['Truck is losing air', 'Падает воздух'], place: 'Love’s, I-40, Amarillo TX',
     talk: [{ d: ['Hey man, my truck’s losing air. I’m parked at a Love’s and the pressure keeps dropping.', 'Слушай, у меня уходит воздух. Стою на Love’s, давление всё падает.'] }, { a: ['OK, you’re parked, good. Where do you hear it?', 'Хорошо, что стоите. Где слышно?'] }, { d: ['I hear hissing somewhere near the rear axle, driver side. It does it all the time, I’m not even on the brakes.', 'Шипит где-то у задней оси, со стороны водителя. Постоянно, я даже тормоз не нажимаю.'] }],
@@ -120,6 +121,5 @@ export const SCENARIOS: Scenario[] = [
     wrap: ['The drain plug was loose after an oil change two days earlier. Keep the invoice and photos: the shop that did the change may be responsible.', 'Пробка была не затянута после замены масла два дня назад. Сохраните счёт и фото: отвечать может тот сервис.'], slang: [['on the peg', ['gauge at the very end of the scale', 'стрелка на упоре']], ['shut it down', ['turn the engine off', 'заглушить']], ['rest area', ['highway parking area', 'стоянка у трассы']]],
   },
 ];
+export const SCENARIOS: Scenario[] = [...FIRST, ...MORE];
 export const gaugesFor = (s: Scenario): Gauges => ({ ...PARKED, ...s.gauges });
-/** From the project brief, not written yet. */
-export const NEXT_CALLS: T[] = [['Coolant leaking', 'Течь антифриза'], ['Cranks but does not start', 'Крутит, но не заводится'], ['Will not build air pressure', 'Не набирает воздух'], ['Turbocharger failure', 'Отказ турбины'], ['Fuel leak', 'Течь топлива'], ['Drive tire blowout', 'Взрыв ведущей шины'], ['Brake overheating', 'Перегрев тормозов'], ['Transmission will not engage', 'Не включается передача'], ['Trailer lights not working', 'Не горит свет прицепа'], ['AC blowing warm air', 'Кондиционер дует тёплым']];

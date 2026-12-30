@@ -4,8 +4,8 @@ An interactive 3D truck for people who help US drivers by phone and have never s
 
 - 212 parts on a 3D tractor: open the hood, X-ray, take it apart, isolate, hide, search, walk around, sit in the cab
 - 13 truck bodies by make and year (2015 to 2026), plus a VIN reader for make and year
-- 5 guided tours, 8 system animations, 30 common driver problems with first steps, 12 frequent questions
-- 10 driver calls, 3 repair estimates, 4 quizzes, a final exam (85% and every safety question right) and a PDF certificate
+- 5 guided tours, 8 system animations, 30 common driver problems with first steps, 13 frequent questions
+- 30 driver calls, 3 repair estimates, 4 quizzes, a final exam (85% and every safety question right) and a PDF certificate
 
 ## Run it
 
@@ -16,6 +16,7 @@ Needs Node.js 20.19 or newer.
     npm run build        # finished site in dist/
     npm run preview      # look at dist/ locally
     npm run check:data   # every part, tour, call, problem and source fits together
+    npm test             # needs Chrome and `npm run preview` running in another window
     npm run docs         # rewrite docs/ACCURACY.md and docs/components.csv
     npm run build:single # one HTML file that opens without a server (about 32 MB)
 
@@ -34,12 +35,13 @@ It is a static site. No server, database or keys.
 | Folder | What |
 | --- | --- |
 | `src/data/components/` | the part database, one file per system |
-| `src/data/issues.ts`, `scenarios.ts`, `estimates.ts`, `quiz.ts`, `training.ts`, `tours.ts` | problems, calls, estimates, tests, tours |
+| `src/data/issues.ts`, `scenarios.ts`, `scenarios-more.ts`, `estimates.ts`, `quiz.ts`, `training.ts`, `tours.ts` | problems, calls, estimates, tests, tours |
 | `src/data/fleet.ts` | trucks, years, how to tell them apart, VIN reader |
 | `src/data/reference.ts` | systems, accuracy levels, 38 sources |
 | `src/scene/` | the 3D viewer |
 | `src/ui/` | panels and toolbar |
 | `blender/` | scripts that build the truck, and the 2020 Cascadia as `cascadia-2020.blend` |
+| `tests/` | browser tests: flows, every page, all 30 calls |
 | `public/models/` | the finished models |
 
 ## Change or add

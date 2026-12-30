@@ -109,15 +109,18 @@ export class TruckModel {
   apply(s: State) {
     this.hiwSet = s.hiw ? (() => { const f = FLOWS.find((x) => x.id === s.hiw!.id)!; return { id: f.id, solid: new Set(f.solid), internal: new Set(f.internal ?? []) }; })() : null;
     const inspect = s.hiw || s.sel || s.isolate || s.explodeScope || s.xray || s.hideBody || s.hood || s.mark || s.glow.length > 0; // nothing may be missing while the learner looks closely
+    // A blown drive tire has lost its tread and taken the mud flap with it.
+    const torn = s.effects.find((e) => e.type === 'flat' && e.part === 'drive-tire');
     for (const p of this.parts) {
       if (inspect) p.far = false;
-      const [vis, look] = this.resolve(p, s);
+      let [vis, look] = this.resolve(p, s); if (torn && ((p.id === 'tire-tread' && p.inst === torn.inst) || (p.id === 'mud-flap' && p.inst === 'L'))) vis = 'hidden';
       if (vis !== p.vis || look !== p.look) { p.vis = vis; p.look = look; for (const m of p.meshes) m.mesh.material = vis === 'ghost' ? this.mats.ghost : this.mats.get(m.mat, look); }
       const glassGhost = vis === 'ghost'; for (const m of p.meshes) m.mesh.visible = !(glassGhost && this.mats.isTransparent(m.mat));
       p.obj.visible = vis !== 'hidden' && !p.far;
     }
     for (const d of this.decals) d.mesh.visible = d.part.vis === 'solid';
-    const flat = s.effects.find((e) => e.type === 'flat'); for (const id of ['steer-tire', 'tire-tread', 'tire-sidewall']) for (const p of this.byId.get(id) ?? []) if (p.node.p[0] === 0) { const f = !!flat && p.node.p[2] < 0; p.obj.scale.set(f ? 1.035 : 1, f ? 0.93 : 1, f ? 1.12 : 1); p.obj.position.y = p.rest.y + p.off.y - (f ? 0.034 : 0); }
+    const flat = s.effects.find((e) => e.type === 'flat'), drive = flat?.part === 'drive-tire';
+    for (const id of ['steer-tire', 'drive-tire', 'tire-tread', 'tire-sidewall']) for (const p of this.byId.get(id) ?? []) { const f = !!flat && (drive ? p.inst === flat.inst : p.node.p[0] === 0 && p.node.p[2] < 0); p.obj.scale.set(f ? 1.035 : 1, f ? 0.93 : 1, f ? 1.12 : 1); p.obj.position.y = p.rest.y + p.off.y - (f ? 0.034 : 0); }
     this.moving = true;
   }
 

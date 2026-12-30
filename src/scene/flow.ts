@@ -45,7 +45,7 @@ export class EffectLayer {
   set(list: Effect[]) {
     this.root.traverse((o) => { if (o instanceof THREE.Mesh || o instanceof THREE.Points) { o.geometry.dispose(); (o.material as THREE.Material).dispose(); } }); this.root.clear(); this.mats = []; this.puddles = []; this.t = 0;
     for (const e of list) {
-      if (e.type === 'puddle') { const m = new THREE.Mesh(new THREE.CircleGeometry(e.size ?? 0.45, 40), new THREE.MeshPhysicalMaterial({ color: e.color ?? '#111', roughness: 0.06, metalness: 0, transparent: true, opacity: 0.82, clearcoat: 1, polygonOffset: true, polygonOffsetFactor: -2 })); m.rotation.x = -Math.PI / 2; m.position.set(e.at[0], 0.004, e.at[2]); m.scale.set(1.25, 0.8, 1); this.puddles.push(m); this.root.add(m); continue; }
+      if (e.type === 'puddle') { const m = new THREE.Mesh(new THREE.CircleGeometry(e.size ?? 0.45, 40), new THREE.MeshPhysicalMaterial({ color: e.color ?? '#111', roughness: 0.16, metalness: 0, envMapIntensity: 0.22, specularIntensity: 0.45, transparent: true, opacity: 0.86, polygonOffset: true, polygonOffsetFactor: -2 })); m.rotation.x = -Math.PI / 2; m.position.set(e.at[0], 0.004, e.at[2]); m.scale.set(1.25, 0.8, 1); this.puddles.push(m); this.root.add(m); continue; }
       if (e.type === 'glow' || e.type === 'flat') continue;
       const k = KIND[e.type], g = new THREE.BufferGeometry(), seed = new Float32Array(k.n * 4); for (let i = 0; i < seed.length; i++) seed[i] = Math.random(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(k.n * 3), 3)); g.setAttribute('seed', new THREE.BufferAttribute(seed, 4));
       const dir = new THREE.Vector3(...(e.dir ?? [0, 1, 0])).normalize(), m = new THREE.ShaderMaterial({

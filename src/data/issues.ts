@@ -58,7 +58,7 @@ export const ISSUES: Issue[] = [
     now: [['Stop away from fuel pumps, buildings and other trucks', 'Встать дальше от заправки, зданий и машин'], ['Flames? Get away from the truck and call 911', 'Есть огонь? Отойти от грузовика и звонить 911'], ['No flames: keep clear and let it cool, do not pour water on it', 'Огня нет: отойти и дать остыть, не лить воду']],
     ask: [['Which wheel?', 'Какое колесо?'], ['Were you coming down a long grade?', 'Был долгий спуск?'], ['Is there oil on the inside of the wheel?', 'Есть масло на внутренней стороне колеса?']],
     could: ['A dragging brake, a leaking wheel seal or a failing wheel bearing.', 'Прихватывает тормоз, течёт сальник ступицы или умирает подшипник.'], parts: ['brake-drum', 'brake-shoe', 'spring-brake', 'slack-adjuster', 'wheel-bearing', 'wheel-seal', 'wheel-hub', 'drive-tire'],
-    send: 'road', sendWhy: ['The wheel must come off to see brake, seal and bearing.', 'Надо снять колесо и смотреть тормоз, сальник, подшипник.'], call: 'wheel-seal', src: ['49CFR396.7'],
+    send: 'road', sendWhy: ['The wheel must come off to see brake, seal and bearing.', 'Надо снять колесо и смотреть тормоз, сальник, подшипник.'], call: 'hot-brakes', src: ['49CFR396.7'],
   },
   {
     id: 'abs', sys: 'brakes', urgency: 'plan', title: ['ABS light stays on', 'Горит ABS'], words: 'abs lamp amber trailer tractor антиблок лампа',
@@ -76,7 +76,7 @@ export const ISSUES: Issue[] = [
     now: [['One lamp out: bulb or its connector', 'Один огонь: лампа или её разъём'], ['Whole trailer dark: reseat the green 7-way plug at both ends', 'Весь прицеп: переставить зелёный разъём с двух сторон'], ['Still dark: check the trailer fuse', 'Всё ещё темно: проверить предохранитель прицепа']],
     ask: [['One light, one side, or the whole trailer?', 'Один огонь, одна сторона или весь прицеп?'], ['Do they work with another trailer?', 'С другим прицепом работает?'], ['Any pinched or rubbed cable behind the cab?', 'Кабель за кабиной не пережат, не протёрт?']],
     could: ['Bulb, corroded plug, rubbed cable, bad ground or fuse.', 'Лампа, окисленный разъём, протёртый кабель, масса или предохранитель.'], parts: ['electrical-pigtail', 'headlight', 'rear-light', 'marker-light', 'vpdm', 'ground-connection', 'wiring-harness', 'fog-light'],
-    send: 'road', sendWhy: ['Quick roadside job in most cases.', 'Обычно быстрый ремонт на месте.'], src: ['49CFR393.9'],
+    send: 'road', sendWhy: ['Quick roadside job in most cases.', 'Обычно быстрый ремонт на месте.'], call: 'trailer-lights', src: ['49CFR393.9'],
   },
   {
     id: 'no-crank', sys: 'electrical', urgency: 'call', title: ['Will not start: clicks or silence', 'Не заводится: щелчок или тишина'], words: 'no crank dead battery click jump start starter blocked не крутит сел аккумулятор прикурить',
@@ -94,7 +94,7 @@ export const ISSUES: Issue[] = [
     now: [['Look at both fuel gauges and both tanks', 'Проверить указатели и оба бака'], ['Stop after 20 seconds, wait about 60 seconds', 'Через 20 секунд остановиться, ждать около 60 секунд'], ['Check for a water-in-fuel message', 'Посмотреть, нет ли сообщения о воде в топливе']],
     ask: [['How cold was it last night, and where did you fuel?', 'Какой был мороз и где заправлялись?'], ['Did the truck run out of fuel?', 'Топливо не заканчивалось?'], ['Any white smoke from the exhaust while cranking?', 'Идёт белый дым при прокрутке?'], ['Was a fuel filter changed today?', 'Сегодня меняли топливный фильтр?']],
     could: ['Air in the fuel after running dry or a filter change, gelled fuel, a clogged filter or a sensor.', 'Воздух после пустого бака или замены фильтра, замёрзшее топливо, забитый фильтр или датчик.'], parts: ['fuel-filter', 'fuel-water-separator', 'fuel-line', 'fuel-tank', 'hp-fuel-pump', 'crank-sensor', 'fuel-gauge'],
-    send: 'road', sendWhy: ['He can prime the system with the hand pump, change filters and treat gelled fuel.', 'Прокачает ручным насосом, поменяет фильтры, обработает замёрзшее топливо.'], never: ['No starting fluid and no open flame to warm the tanks.', 'Никакого эфира и открытого огня для прогрева баков.'], src: ['DDC-SVC-MAN-0189', 'NC-DM'],
+    send: 'road', sendWhy: ['He can prime the system with the hand pump, change filters and treat gelled fuel.', 'Прокачает ручным насосом, поменяет фильтры, обработает замёрзшее топливо.'], never: ['No starting fluid and no open flame to warm the tanks.', 'Никакого эфира и открытого огня для прогрева баков.'], call: 'crank-no-start', src: ['DDC-SVC-MAN-0189', 'NC-DM'],
   },
   {
     id: 'charging', sys: 'electrical', urgency: 'call', title: ['Battery light, low voltage', 'Лампа АКБ, низкое напряжение'], words: 'broken belt, belt snapped, belt broke, порвался ремень, alternator belt not charging 11.9 volts voltage генератор ремень не заряжает вольт',
@@ -121,7 +121,7 @@ export const ISSUES: Issue[] = [
     now: [['Engine off if the level is under MIN', 'Заглушить, если уровень ниже MIN'], ['Photo of the tank level and of the puddle', 'Фото уровня в бачке и лужи'], ['Wait until it is cold before anyone touches the cap', 'Ждать, пока остынет, до этого крышку не трогать']],
     ask: [['How much did you add, and how often?', 'Сколько доливали и как часто?'], ['Where is the puddle: front, middle, driver side?', 'Где лужа: спереди, посередине, со стороны водителя?'], ['What coolant is in the truck?', 'Какой антифриз залит?']],
     could: ['Hose, clamp, water pump, radiator, heater line, EGR cooler or cap.', 'Патрубок, хомут, помпа, радиатор, линия печки, EGR-кулер или крышка.'], parts: ['coolant-reservoir', 'coolant-line', 'upper-radiator-hose', 'lower-radiator-hose', 'hose-clamp', 'water-pump', 'radiator', 'egr-cooler', 'radiator-cap'],
-    send: 'road', sendWhy: ['Small leaks are found with a pressure test.', 'Маленькие течи находят опрессовкой.'], src: ['DDC-SVC-MAN-0189', 'NC-DM'],
+    send: 'road', sendWhy: ['Small leaks are found with a pressure test.', 'Маленькие течи находят опрессовкой.'], call: 'coolant-leak', src: ['DDC-SVC-MAN-0189', 'NC-DM'],
   },
   {
     id: 'oil-low', sys: 'engine', urgency: 'stop', title: ['Low oil pressure, red STOP', 'Низкое давление масла, красная STOP'], words: 'oil pressure zero stop engine light red shutdown масло давление ноль стоп',
@@ -148,7 +148,7 @@ export const ISSUES: Issue[] = [
     now: [['Flashers on and leave the highway', 'Аварийка и съехать с трассы'], ['Photo of every warning light and message', 'Фото всех ламп и сообщений'], ['Engine off, then look at the blue boots on the big silver pipes', 'Заглушить и посмотреть синие муфты на больших трубах']],
     ask: [['Sudden or little by little?', 'Сразу или постепенно?'], ['Check engine, DEF or DPF light?', 'Горит CHECK, DEF или DPF?'], ['Black smoke?', 'Чёрный дым?']],
     could: ['A popped boost boot, clogged air or fuel filter, turbo, or a derate from DEF, DPF or heat.', 'Слетевший патрубок наддува, забитый фильтр, турбина или ограничение из-за DEF, DPF, перегрева.'], parts: ['boost-hose', 'hose-clamp', 'charge-air-cooler', 'turbocharger', 'air-filter', 'fuel-filter', 'boost-sensor', 'dpf'],
-    send: 'road', sendWhy: ['A boot is a quick fix. With codes, ask for a mechanic who can read them.', 'Патрубок чинят быстро. Если есть коды, нужен механик со сканером.'], src: ['DDC-SVC-MAN-0189'],
+    send: 'road', sendWhy: ['A boot is a quick fix. With codes, ask for a mechanic who can read them.', 'Патрубок чинят быстро. Если есть коды, нужен механик со сканером.'], call: 'uphill-power', src: ['DDC-SVC-MAN-0189'],
   },
   {
     id: 'smoke', sys: 'engine', urgency: 'call', title: ['Smoke from the exhaust', 'Дым из выхлопа'], words: 'black white blue smoke exhaust stack дымит чёрный белый синий',
@@ -157,7 +157,7 @@ export const ISSUES: Issue[] = [
     now: [['Say the color and send a 10-second video', 'Назвать цвет и прислать видео 10 секунд'], ['Check oil and coolant levels, engine cold', 'Проверить уровни масла и антифриза на холодном']],
     ask: [['Only at a cold start, or all the time?', 'Только на холодную или всегда?'], ['Is coolant or oil going down?', 'Уходит антифриз или масло?'], ['Is a regen running?', 'Идёт регенерация?']],
     could: ['Black: too much fuel or too little air. White: coolant or unburnt fuel. Blue: oil.', 'Чёрный: много топлива или мало воздуха. Белый: антифриз или несгоревшее топливо. Синий: масло.'], parts: ['tailpipe', 'turbocharger', 'egr-cooler', 'fuel-injector', 'air-filter', 'dpf', 'piston'],
-    send: 'dealer', sendWhy: ['Smoke needs a proper diagnosis with a scan tool.', 'Дым требует диагностики со сканером.'], src: ['DDC-SVC-MAN-0189'],
+    send: 'dealer', sendWhy: ['Smoke needs a proper diagnosis with a scan tool.', 'Дым требует диагностики со сканером.'], call: 'white-smoke', src: ['DDC-SVC-MAN-0189'],
   },
   {
     id: 'regen', sys: 'aftertreatment', urgency: 'call', title: ['DPF light, needs a regen', 'Лампа DPF, нужна регенерация'], words: 'regen dpf soot hest parked regeneration filter реген сажевый прожиг',
@@ -184,7 +184,7 @@ export const ISSUES: Issue[] = [
     now: [['Check four numbers: oil pressure, temperature, voltage, air', 'Проверить четыре цифры: масло, температура, вольты, воздух'], ['Photo of the dash with the engine running', 'Фото панели на заведённом'], ['Write down the code if the display shows one', 'Записать код, если он есть на экране']],
     ask: [['Any change in power, sound or smell?', 'Изменились тяга, звук, запах?'], ['Solid or on and off?', 'Горит постоянно или то есть, то нет?'], ['Does the telematics portal show the code?', 'В телематике виден код?']],
     could: ['Hundreds of faults use this lamp. The code decides, not a guess.', 'Эту лампу зажигают сотни ошибок. Решает код, а не догадка.'], parts: ['warning-lights', 'instrument-cluster', 'mcm', 'wiring-harness'],
-    send: 'dealer', sendWhy: ['Send the code first. The shop can say if the truck should wait.', 'Сначала отправьте код. Сервис скажет, стоять ли грузовику.'], src: ['DDC-SVC-MAN-0189'],
+    send: 'dealer', sendWhy: ['Send the code first. The shop can say if the truck should wait.', 'Сначала отправьте код. Сервис скажет, стоять ли грузовику.'], call: 'check-engine', src: ['DDC-SVC-MAN-0189'],
   },
   {
     id: 'water', sys: 'fuel', urgency: 'call', title: ['Water in fuel', 'Вода в топливе'], words: 'water in fuel wif separator drain вода сепаратор слить',
@@ -202,7 +202,7 @@ export const ISSUES: Issue[] = [
     now: [['Engine off, no smoking', 'Заглушить, не курить'], ['Away from drains and traffic if it can be done safely', 'Дальше от ливнёвки и движения, если это безопасно'], ['A lot of fuel on the ground: call 911 and tell safety', 'Много топлива на земле: 911 и сообщить safety']],
     ask: [['Tank, line under the truck, or engine?', 'Бак, трубка под машиной или двигатель?'], ['Drops or a stream?', 'Капли или струя?'], ['Any fuel near a storm drain?', 'Топливо рядом с ливнёвкой?']],
     could: ['A punctured tank, a rubbed line, a loose filter or a cracked fitting.', 'Пробитый бак, протёртая трубка, слабый фильтр или треснувший фитинг.'], parts: ['fuel-tank', 'fuel-line', 'fuel-filter', 'fuel-rail', 'tank-strap'],
-    send: 'road', sendWhy: ['A technician closes the leak. A big spill needs a clean-up company.', 'Механик закроет течь. Большой разлив убирает спецкомпания.'], never: ['Never feel for a leak with a bare hand on a running engine.', 'Не искать течь рукой на работающем двигателе.'], src: ['DDC-SVC-MAN-0189', '49CFR396.7'],
+    send: 'road', sendWhy: ['A technician closes the leak. A big spill needs a clean-up company.', 'Механик закроет течь. Большой разлив убирает спецкомпания.'], never: ['Never feel for a leak with a bare hand on a running engine.', 'Не искать течь рукой на работающем двигателе.'], call: 'fuel-leak', src: ['DDC-SVC-MAN-0189', '49CFR396.7'],
   },
   {
     id: 'steering', sys: 'steering', urgency: 'stop', title: ['Hard steering or a strong pull', 'Тяжёлый руль или уводит'], words: 'steering heavy wander pulling loose play power steering fluid руль тянет люфт гидроусилитель',
@@ -220,7 +220,7 @@ export const ISSUES: Issue[] = [
     now: [['Stop and walk around: tires, wheels, lug nuts', 'Остановиться и обойти: шины, колёса, гайки'], ['Rust streaks from a lug nut mean it may be loose', 'Ржавые подтёки от гайки: возможно, ослабла'], ['Any wheel warmer than the others? Do not touch, look for smoke', 'Какое-то колесо горячее? Не трогать, смотреть дым']],
     ask: [['In the steering wheel or in the seat?', 'В руле или в сиденье?'], ['At which speed? Does it stop when coasting?', 'На какой скорости? Проходит накатом?'], ['Were wheels or tires changed lately?', 'Недавно меняли колёса?']],
     could: ['Steering wheel shakes: front tire or wheel. Seat shakes: driveshaft, U-joint or drive tires.', 'Трясёт руль: передняя шина или колесо. Трясёт сиденье: кардан, крестовина или ведущие шины.'], parts: ['lug-nut', 'wheel-rim', 'steer-tire', 'drive-tire', 'driveshaft', 'u-joint', 'carrier-bearing', 'shock-absorber'],
-    send: 'road', sendWhy: ['Loose nuts and U-joints can be checked where the truck stands.', 'Гайки и крестовины проверят на месте.'], src: ['49CFR396.7'],
+    send: 'road', sendWhy: ['Loose nuts and U-joints can be checked where the truck stands.', 'Гайки и крестовины проверят на месте.'], call: 'vibration', src: ['49CFR396.7'],
   },
   {
     id: 'seal', sys: 'driveline', urgency: 'stop', title: ['Oil on a wheel, wheel seal', 'Масло на колесе, сальник ступицы'], words: 'wheel seal hub oil leaking gear oil сальник ступица течёт масло колесо',
@@ -256,7 +256,7 @@ export const ISSUES: Issue[] = [
     now: [['Check the air: wait for 100–120 psi', 'Проверить воздух: ждать 100–120 psi'], ['Foot on the brake, engine at idle, select again', 'Нога на тормозе, холостые, выбрать снова'], ['Engine off, count to 60, start again, once', 'Заглушить, досчитать до 60, завести снова, один раз'], ['Photo of the message', 'Фото сообщения']],
     ask: [['Air pressure now?', 'Какое давление воздуха?'], ['Any burnt clutch smell?', 'Пахнет сцеплением?'], ['Does reverse work?', 'Задняя работает?']],
     could: ['Low air, a hot clutch, the shift unit, or a wiring fault.', 'Мало воздуха, перегретое сцепление, блок переключения или проводка.'], parts: ['transmission', 'shift-actuator', 'shift-stalk', 'clutch', 'air-tank', 'air-line'],
-    send: 'dealer', sendWhy: ['Gearbox codes need the maker’s software.', 'Коды коробки читают программой производителя.'], src: ['NC-DM'],
+    send: 'dealer', sendWhy: ['Gearbox codes need the maker’s software.', 'Коды коробки читают программой производителя.'], call: 'no-gear', src: ['NC-DM'],
   },
   {
     id: 'lean', sys: 'suspension', urgency: 'call', title: ['Truck leans or rides hard', 'Грузовик накренился, жёстко едет'], words: 'air bag suspension lean low ride height leveling подушка пневмо накренился клапан',
@@ -265,7 +265,7 @@ export const ISSUES: Issue[] = [
     now: [['Check both air gauges', 'Проверить манометры'], ['Look at the black rubber bags by the drive axles', 'Посмотреть чёрные подушки у ведущих осей'], ['Listen for hissing', 'Послушать шипение']],
     ask: [['Which side is low?', 'Какая сторона ниже?'], ['Is the suspension dump switch off?', 'Кнопка сброса подвески выключена?'], ['Loaded or empty?', 'Гружёный или пустой?']],
     could: ['Air bag, height control valve or its rod, or a broken spring in front.', 'Подушка, кран уровня или его тяга, сломанная рессора спереди.'], parts: ['air-spring', 'height-control-valve', 'leaf-spring', 'shock-absorber', 'trailing-arm'],
-    send: 'road', sendWhy: ['Bags and valves are changed on site.', 'Подушки и краны меняют на месте.'], src: ['49CFR396.7'],
+    send: 'road', sendWhy: ['Bags and valves are changed on site.', 'Подушки и краны меняют на месте.'], call: 'air-bag', src: ['49CFR396.7'],
   },
   {
     id: 'hvac', sys: 'cooling', urgency: 'plan', title: ['No AC or no heat', 'Не работает кондиционер или печка'], words: 'ac air conditioning warm heater cold cab кондиционер печка холодно жарко',
@@ -274,7 +274,7 @@ export const ISSUES: Issue[] = [
     now: [['Fan speed and temperature: tried both?', 'Скорость и температура: пробовали обе?'], ['No heat: check the coolant temperature and level', 'Нет тепла: проверить температуру и уровень антифриза'], ['Is there a bunk heater or APU that works?', 'Работает ли спальный отопитель или APU?']],
     ask: [['How hot or cold is it there?', 'Какая там погода?'], ['Does the fan blow at all?', 'Вентилятор дует?'], ['Since when?', 'С какого времени?']],
     could: ['AC: leak, compressor, belt or dirty condenser. Heat: low coolant or a stuck thermostat.', 'Кондиционер: утечка, компрессор, ремень, грязный конденсер. Печка: мало антифриза или термостат.'], parts: ['ac-compressor', 'ac-condenser', 'ac-line', 'hvac-control', 'thermostat', 'coolant-line', 'bunk-heater', 'apu'],
-    send: 'dealer', sendWhy: ['Refrigerant work needs certified equipment.', 'С хладагентом работают только сертифицированные.'], src: ['NC-DM'],
+    send: 'dealer', sendWhy: ['Refrigerant work needs certified equipment.', 'С хладагентом работают только сертифицированные.'], call: 'ac-warm', src: ['NC-DM'],
   },
   {
     id: 'oos', sys: 'body', urgency: 'stop', title: ['Put out of service at an inspection', 'Поставили out of service на инспекции'], words: 'dot inspection oos violation officer scale house level 1 инспекция дот нарушение весовая',
@@ -292,6 +292,7 @@ export const FAQ: { q: T; a: T; words: string; src?: string }[] = [
   { q: ['The driver asks: can I keep driving?', 'Водитель спрашивает: можно ехать дальше?'], words: 'keep driving safe allowed permission ехать можно', src: '49CFR396.7', a: ['You never give that permission by phone. A truck in a condition likely to cause an accident or a breakdown may not be driven. The driver stops, a technician decides.', 'По телефону такое разрешение не даём. Нельзя ехать на грузовике, который может сломаться или попасть в аварию. Водитель останавливается, решает механик.'] },
   { q: ['What do I write down on every breakdown call?', 'Что записывать при каждой поломке?'], words: 'checklist information photos call записать данные', a: ['Unit number, trailer number, exact place with mile marker and direction, loaded or empty, delivery time, what he sees, hears and smells, warning lights, and photos. Then the time you called the shop and who answered.', 'Номер тягача и прицепа, точное место с милей и направлением, гружёный или пустой, время доставки, что видит, слышит и чувствует, лампы, фото. Потом время звонка в сервис и кто ответил.'] },
   { q: ['Driver side or passenger side: which is which?', 'Driver side и passenger side: где что?'], words: 'left right side сторона лево право', a: ['Driver side is the left when you sit in the driver’s seat. Passenger side is the right. On this truck the fuel filters are on the driver side and the turbo is on the passenger side.', 'Driver side: слева, если сидеть на месте водителя. Passenger side: справа. У этого грузовика топливные фильтры на стороне водителя, турбина на стороне пассажира.'] },
+  { q: ['Battery, starter, alternator: who does what?', 'АКБ, стартер, генератор: кто за что отвечает?'], words: 'difference electrical charge start разница зарядка запуск', a: ['The batteries store power. The starter uses that power for a few seconds to turn the engine. The alternator makes new power while the engine runs and fills the batteries again. Click but no start: think batteries, cables or starter. Starts, then dies again and again: think charging.', 'АКБ хранят энергию. Стартер берёт её на несколько секунд, чтобы провернуть двигатель. Генератор вырабатывает новую, пока двигатель работает, и снова заряжает АКБ. Щёлкает и не заводится: АКБ, кабели или стартер. Заводится, но снова и снова садится: зарядка.'] },
   { q: ['Tractor, truck, trailer, bobtail: what is the difference?', 'Tractor, truck, trailer, bobtail: в чём разница?'], words: 'terms words слова термины', a: ['The tractor (people also say truck or power unit) pulls. The trailer carries the freight. Bobtail means the tractor is driving without a trailer.', 'Tractor (говорят и truck, power unit) тянет. Trailer везёт груз. Bobtail: тягач едет без прицепа.'] },
   { q: ['Where do I find the model year?', 'Где найти год выпуска?'], words: 'vin year model 10th tenth вин год', src: '49CFR565.15', a: ['Look at the 10th character of the VIN. For our fleet: F 2015, G 2016, H 2017, J 2018, K 2019, L 2020, M 2021, N 2022, P 2023, R 2024, S 2025, T 2026. Type the VIN in “Trucks by year” and the simulator picks the right truck.', 'Смотрите 10-й символ VIN. Для нашего парка: F 2015, G 2016, H 2017, J 2018, K 2019, L 2020, M 2021, N 2022, P 2023, R 2024, S 2025, T 2026. Введите VIN в разделе «Грузовики по годам», и симулятор выберет нужный.'] },
   { q: ['How soon must the triangles be out?', 'Когда надо выставить знаки?'], words: 'triangles warning devices flares shoulder знаки обочина аварийка', src: '49CFR392.22', a: ['Flashers at once, warning devices within 10 minutes. Two-way road: 10 feet and 100 feet towards oncoming traffic, 100 feet the other way. Divided highway: 10, 100 and 200 feet behind.', 'Аварийка сразу, знаки в течение 10 минут. Двусторонняя дорога: 10 и 100 футов навстречу движению и 100 футов в другую сторону. Разделённая трасса: 10, 100 и 200 футов позади.'] },

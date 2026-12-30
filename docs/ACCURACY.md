@@ -22,7 +22,7 @@ Nobody qualified has reviewed this content yet. Suggested reviewers: a diesel te
 
 - [ ] All 10 safety questions and their answers
 - [ ] The "stop or go" advice in all 30 common problems
-- [ ] The right and wrong answers in all 10 driver calls
+- [ ] The right and wrong answers in all 30 driver calls
 - [ ] Company rules: who approves a tow, who calls the shop, spending limits
 - [ ] Two or three real trucks from the fleet compared with the model, with photos
 - [ ] Unit numbers and years of the trucks that are not Freightliner (their years were not in the data)
@@ -35,7 +35,7 @@ Nobody qualified has reviewed this content yet. Suggested reviewers: a diesel te
 - A symptom is never shown as a diagnosis. The app lists what it could be and what to check.
 - No screen tells a driver that a truck is safe to keep driving.
 - Repair times and costs are not given, because no source for them was checked. All prices in the estimates are invented and labelled as training samples.
-- 10 of the 30 driver calls in the brief are written as calls. The other topics are covered in the common problems, some of them together on one page.
+- There are no photos of real parts, because we have none with a licence. Each part has a link that opens a Google Images search for it instead.
 
 ## Trucks and years
 

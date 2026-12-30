@@ -29,7 +29,7 @@ c: Load on the kingpin = Нагрузка на шкворень ; Rust or dirt =
 r: locking-jaw, fifth-wheel, fifth-wheel-slide
 w: none
 # fifth-wheel-slide | coupling | r* | coupling | Fifth wheel slide | Механизм сдвига седла
-t: slider, sliding fifth wheel | slider
+t: sliding mechanism, slider, sliding fifth wheel | slider
 l: Rails under the fifth wheel = Направляющие под седлом
 p: Moves the fifth wheel to share weight between the axles = Сдвигает седло и распределяет вес между осями
 h: Air pulls two locking plungers out of the teeth = Воздух вытягивает два фиксатора из зубьев
