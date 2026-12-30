@@ -43,15 +43,20 @@ input[type=range] { accent-color: var(--blue); width: 100%; height: 26px; }
 .shell { display: grid; height: 100%; grid-template: 54px minmax(0, 1fr) / 262px minmax(0, 1fr); grid-template-areas: 'top top' 'left main'; } .top { grid-area: top; } .left { grid-area: left; } .main { grid-area: main; position: relative; overflow: hidden; }
 .right { position: absolute; top: 0; right: 0; bottom: 0; width: 372px; background: var(--pan); border-left: 1px solid var(--line); overflow-y: auto; z-index: 20; }
 .bar { position: absolute; left: 12px; bottom: 12px; right: 12px; z-index: 15; display: flex; justify-content: center; pointer-events: none; container-type: inline-size; } .bar.shift { right: 384px; }
-.bar > div { pointer-events: auto; display: flex; gap: 2px; background: rgba(28,31,36,.96); border: 1px solid var(--line); border-radius: 8px; padding: 4px; max-width: 100%; }
+.barbox { pointer-events: auto; position: relative; background: rgba(28,31,36,.96); border: 1px solid var(--line); border-radius: 8px; max-width: 100%; }
+.track { display: flex; gap: 2px; padding: 4px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.edge { position: absolute; top: 0; bottom: 0; z-index: 2; width: 46px; border: 0; padding: 0 6px; display: flex; align-items: center; color: #e8edf2; cursor: pointer; }
+.edge.r { right: 0; justify-content: flex-end; border-radius: 0 7px 7px 0; background: linear-gradient(90deg, rgba(28,31,36,0), #1c1f24 55%); }
+.edge.l { left: 0; border-radius: 7px 0 0 7px; background: linear-gradient(270deg, rgba(28,31,36,0), #1c1f24 55%); }
+.spin { animation: spin 1s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } }
 /* The toolbar follows the width it really has: full labels, two-line labels, then icons with a tooltip. */
 @container (max-width: 1010px) { .tool { min-width: 0; width: 54px; padding: 5px 0; font-size: 11.5px; letter-spacing: -.01em; } .tool span { max-width: 54px; } }
 @container (max-width: 766px) { .tool { width: 49px; font-size: 11px; letter-spacing: -.02em; } }
 @container (max-width: 688px) { .tool { width: 39px; min-height: 42px; padding: 0; } .tool span { display: none; } .sep { margin: 8px 1px; } }
 /* Phones have no tooltips, so the names stay and the row scrolls. */
-@container (max-width: 572px) { .bar > div { overflow-x: auto; justify-content: flex-start; scrollbar-width: none; overscroll-behavior-x: contain; } .tool { width: 66px; min-height: 54px; font-size: 12px; padding: 5px 2px; } .tool span { display: block; max-width: 62px; } }
+@container (max-width: 572px) { .tool { width: 66px; min-height: 54px; font-size: 12px; padding: 5px 2px; } .tool span { display: block; max-width: 62px; } }
 /* Tablets: no tooltips either, so the same scrolling row with names. */
-@media (hover: none) { @container (max-width: 688px) { .bar > div { overflow-x: auto; justify-content: flex-start; scrollbar-width: none; overscroll-behavior-x: contain; } .tool { width: 66px; min-height: 54px; font-size: 12px; padding: 5px 2px; } .tool span { display: block; max-width: 62px; } } }
+@media (hover: none) { @container (max-width: 688px) { .tool { width: 66px; min-height: 54px; font-size: 12px; padding: 5px 2px; } .tool span { display: block; max-width: 62px; } } }
 .sec > p + .btn, .sec > ul + .btn, .sec > p + .flex { margin-top: 12px; }
 @media (max-width: 1340px) { .shell { grid-template-columns: 228px minmax(0, 1fr); } .right { width: 326px; } .bar.shift { right: 338px; } }
 @media (max-width: 1023px) {
@@ -75,3 +80,5 @@ input[type=range] { accent-color: var(--blue); width: 100%; height: 26px; }
   .opt:hover:not(:disabled, .sel) { border-color: var(--blue); background: #2a2f37; }
   .lbl:hover span { background: #2378d6; }
 }
+.recall { border-radius: 6px; background: #23272d; } .recall summary { display: flex; gap: 10px; align-items: baseline; padding: 9px 12px; cursor: pointer; list-style: none; border-radius: 6px; } .recall summary::-webkit-details-marker { display: none; } .recall summary::before { content: ''; flex: none; width: 6px; height: 6px; border: solid var(--mut); border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(-45deg); } .recall[open] summary::before { transform: translateY(-3px) rotate(45deg); }
+@media (hover:hover) { .recall summary:hover { background: #2a2f36; } }

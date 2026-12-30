@@ -5,7 +5,7 @@ import { GEN } from './data/fleet';
 import { TOURS } from './data/tours';
 import { PARKED, type Gauges } from './scene/cluster';
 
-export type Mode = 'learn' | 'find' | 'name' | 'symptom' | 'vocab' | 'call' | 'estimate' | 'exam' | 'progress' | 'accuracy' | 'fleet' | 'help';
+export type Mode = 'learn' | 'find' | 'name' | 'symptom' | 'vocab' | 'call' | 'estimate' | 'exam' | 'progress' | 'accuracy' | 'fleet' | 'help' | 'vin';
 export type Quality = 'auto' | 'low' | 'medium' | 'high';
 export interface Sel { id: string; inst: string | null }
 export type Effect = { type: 'steam' | 'smoke' | 'drip' | 'hiss' | 'glow' | 'flat' | 'puddle'; at: readonly [number, number, number]; color?: string; dir?: readonly [number, number, number]; part?: string; inst?: string; size?: number };
@@ -26,7 +26,7 @@ export interface State {
   sel: Sel | null; hood: boolean; doors: boolean; xray: boolean; explode: number; explodeScope: string | null; isolate: 'part' | 'system' | null; isolateSys: string | null;
   hideBody: boolean; clearCab: boolean; labels: boolean; removed: Record<string, boolean>; walk: boolean; view: { id: string; n: number };
   hiw: { id: string; step: number | null; playing: boolean; speed: number; n: number } | null;
-  effects: Effect[]; faults: string[]; mark: { id: string; look: 'hi' | 'fault' } | null; glow: string[]; gone: Sel[]; tour: { id: string; i: number } | null; practice: string | null; lamps: LampId[]; gauges: Gauges; dashMsg: string | null;
+  effects: Effect[]; faults: string[]; mark: { id: string; look: 'hi' | 'fault' } | null; glow: string[]; gone: Sel[]; tour: { id: string; i: number } | null; vin: string; vinGo: boolean; practice: string | null; lamps: LampId[]; gauges: Gauges; dashMsg: string | null;
   progress: Progress; leftOpen: boolean; rightOpen: boolean; pickHandler: ((id: string) => void) | null; focusN: number;
   set: (p: Partial<State>) => void;
   t: (x: T) => string;
@@ -48,7 +48,7 @@ export interface State {
 const saved = load();
 const clean = { sel: null, hood: false, doors: false, xray: false, explode: 0, explodeScope: null, isolate: null, isolateSys: null, hideBody: false, clearCab: false, removed: {}, walk: false, hiw: null, effects: [], faults: [], mark: null, glow: [] as string[], gone: [] as Sel[], tour: null, lamps: [] as LampId[], gauges: PARKED, dashMsg: null } satisfies Partial<State>;
 
-export const useApp = create<State>((set, get) => ({
+export const useApp = create<State>((set, get) => ({ vin: '', vinGo: false,
   lang: saved.lang ?? 'en', quality: saved.quality ?? 'auto', mode: 'learn', gen: saved.gen && GEN[saved.gen] ? saved.gen : 'cascadia-new', year: saved.gen && GEN[saved.gen] ? (saved.year ?? 2020) : 2020, swapping: false, notice: null, welcomed: saved.welcomed ?? false, issue: null, practice: null, ready: false, loadPct: 0, error: null, ...clean,
   labels: true, view: { id: 'start', n: 0 }, progress: { ...fresh(), ...saved.progress }, leftOpen: false, rightOpen: !saved.welcomed, pickHandler: null, focusN: 0,
   set: (p) => set(p),

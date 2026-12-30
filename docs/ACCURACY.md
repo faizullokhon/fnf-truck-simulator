@@ -34,6 +34,7 @@ Nobody qualified has reviewed this content yet. Suggested reviewers: a diesel te
 
 - A symptom is never shown as a diagnosis. The app lists what it could be and what to check.
 - No screen tells a driver that a truck is safe to keep driving.
+- VIN facts and recalls come live from NHTSA. Recalls are listed by model and year, so the list does not prove that one truck is affected or already repaired. A VIN does not hold options, mileage, owner or service history.
 - Repair times and costs are not given, because no source for them was checked. All prices in the estimates are invented and labelled as training samples.
 - There are no photos of real parts, because we have none with a licence. Each part has a link that opens a Google Images search for it instead.
 

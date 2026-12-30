@@ -9,6 +9,7 @@ Chrome, headless, driving the real page like a user:
 | Check | Result |
 | --- | --- |
 | Search, toolbar, views, shortcuts, hide and undo, 5 tours, 3 estimates, exam, certificate, VIN, truck change, links, saved progress, reset | 86 checks, 0 failed |
+| VIN lookup (facts, recalls, typing mistakes, unknown VIN, no internet, Russian), toolbar arrows, menus on a phone | 27 checks, 0 failed. Uses recorded NHTSA answers |
 | All 30 driver calls played to the end | 182 checks, 0 failed |
 | Every page of all 212 parts in English and Russian, 8 animations, quizzes, 30 problems | 0 failed |
 | Exam with one safety mistake at a high score | fails, as it should |

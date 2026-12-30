@@ -3,7 +3,8 @@
 An interactive 3D truck for people who help US drivers by phone and have never stood next to a semi. English and Russian.
 
 - 212 parts on a 3D tractor: open the hood, X-ray, take it apart, isolate, hide, search, walk around, sit in the cab
-- 13 truck bodies by make and year (2015 to 2026), plus a VIN reader for make and year
+- 13 truck bodies by make and year (2015 to 2026), chosen by hand or from a VIN
+- VIN lookup for any US truck or trailer: year, make, model, cab, engine, plant, and the recalls for that model and year
 - 5 guided tours, 8 system animations, 30 common driver problems with first steps, 13 frequent questions
 - 30 driver calls, 3 repair estimates, 4 quizzes, a final exam (85% and every safety question right) and a PDF certificate
 
@@ -36,7 +37,8 @@ It is a static site. No server, database or keys.
 | --- | --- |
 | `src/data/components/` | the part database, one file per system |
 | `src/data/issues.ts`, `scenarios.ts`, `scenarios-more.ts`, `estimates.ts`, `quiz.ts`, `training.ts`, `tours.ts` | problems, calls, estimates, tests, tours |
-| `src/data/fleet.ts` | trucks, years, how to tell them apart, VIN reader |
+| `src/data/fleet.ts` | trucks, years, how to tell them apart, VIN check without internet |
+| `src/data/vin.ts` | VIN lookup and recalls from NHTSA (free, no key) |
 | `src/data/reference.ts` | systems, accuracy levels, 38 sources |
 | `src/scene/` | the 3D viewer |
 | `src/ui/` | panels and toolbar |
@@ -61,6 +63,6 @@ It is a static site. No server, database or keys.
 
 ## Progress and users
 
-Progress, name and exam results stay in each person's browser. Nothing is sent anywhere, and a manager cannot see results from here. A shared database with logins would be the next step for tracking a team.
+Progress, name and exam results stay in each person's browser. The only thing sent out is a VIN, to the US government service NHTSA, and only when someone presses the lookup button. It is not saved. A manager cannot see results from here. A shared database with logins would be the next step for tracking a team.
 
 See `docs/` for accuracy, licences and test results.

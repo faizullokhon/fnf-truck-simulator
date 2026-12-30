@@ -11,6 +11,7 @@ import { EstimatePanel } from './ui/EstimatePanel';
 import { AccuracyPanel, ProgressPanel } from './ui/ProgressPanel';
 import { HelpPanel } from './ui/HelpPanel';
 import { FleetPanel } from './ui/FleetPanel';
+import { VinPanel } from './ui/VinPanel';
 import { StartPanel } from './ui/StartPanel';
 import { TourPanel } from './ui/TourPanel';
 import { TOURS } from './data/tours';
@@ -43,7 +44,7 @@ export default function App() {
         {show && <aside className={`right ${tall ? 'tall' : ''}`} aria-live="off" key={learn ? (hiw ? 'hiw' : onTour ? 'tour' : sel?.id ?? 'start') : mode}>
           <button className="grip" aria-label={tall ? t(['Make the panel smaller', 'Уменьшить панель']) : t(['Make the panel bigger', 'Увеличить панель'])} onClick={() => setTall(!tall)}>{tall ? <ChevronDown size={18} /> : <ChevronUp size={18} />}</button>
           {learn && hiw && <><PanelHead title={t(FLOWS.find((f) => f.id === hiw.id)!.name)} onClose={() => useApp.getState().startHiw(null)} /><HiwPlayer /></>}
-          {learn && !hiw && sel && (onTour ? <TourPanel /> : <PartPanel />)}{learn && !hiw && !sel && start && <StartPanel />}{mode === 'help' && <HelpPanel />}{mode === 'fleet' && <FleetPanel />}
+          {learn && !hiw && sel && (onTour ? <TourPanel /> : <PartPanel />)}{learn && !hiw && !sel && start && <StartPanel />}{mode === 'help' && <HelpPanel />}{mode === 'fleet' && <FleetPanel />}{mode === 'vin' && <VinPanel />}
           {(mode === 'find' || mode === 'name' || mode === 'symptom' || mode === 'vocab') && <QuizPanel kind={mode} />}
           {mode === 'exam' && <ExamPanel />}{mode === 'call' && <CallPanel />}{mode === 'estimate' && <EstimatePanel />}{mode === 'progress' && <ProgressPanel />}{mode === 'accuracy' && <AccuracyPanel />}
         </aside>}
