@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Lightbulb, Volume2 } from 'lucide-react';
 import { useApp } from '../store';
-import { BY_ID } from '../data/components';
+import { BY_ID, rigOf } from '../data/components';
 import { SYSTEMS } from '../data/reference';
 import { EXAM_PLAN, make, PASS, type QKind, type Question } from '../data/quiz';
 import type { SystemId, T } from '../types';
@@ -21,8 +21,8 @@ export function Ask({ q, onDone, exam }: { q: Question; onDone: (a: Ans) => void
   }, [q, exam]);
   useEffect(() => {
     const st = useApp.getState(); done.current = false; setA(null); setHint(false);
-    if (q.kind === 'find') st.set({ sel: null, mark: null, hood: false, isolate: null, isolateSys: null, xray: false, view: { id: 'start', n: st.view.n + 1 }, pickHandler: (id) => finish({ ok: id === q.id || (q.id === 'tire-tread' && /tire/.test(id)), key: id }) });
-    else if (q.kind === 'name') st.set({ pickHandler: () => undefined, mark: { id: q.id, look: 'hi' }, sel: { id: q.id, inst: null }, focusN: st.focusN + 1, hood: false });
+    if (q.kind === 'find') st.set({ rig: rigOf(q.id), sel: null, mark: null, hood: false, isolate: null, isolateSys: null, xray: false, view: { id: 'start', n: st.view.n + 1 }, pickHandler: (id) => finish({ ok: id === q.id || (q.id === 'tire-tread' && /tire/.test(id)), key: id }) });
+    else if (q.kind === 'name') st.set({ rig: rigOf(q.id), pickHandler: () => undefined, mark: { id: q.id, look: 'hi' }, sel: { id: q.id, inst: null }, focusN: st.focusN + 1, hood: false });
     else st.set({ pickHandler: null, mark: null, sel: null });
     return () => useApp.getState().set({ pickHandler: null, mark: null });
   }, [q, finish]);
@@ -30,7 +30,7 @@ export function Ask({ q, onDone, exam }: { q: Question; onDone: (a: Ans) => void
   return <div className="sec !border-t-0 !pt-0">
     <p className="mt-0 mb-2 text-[15px]">{t(q.q)}</p>
     {q.big && <div className="mb-3 flex items-start gap-2"><h2 className="m-0 flex-1 text-[25px] whitespace-pre-line">{t(q.big)}{q.kind === 'find' && s.lang === 'ru' && <span className="ruen text-[15px]">{q.big[0]}</span>}</h2>{canSpeak && (q.kind === 'symptom' || q.kind === 'find' || q.kind === 'purpose') && <button className="btn sm !w-[34px] !p-0" aria-label={t(['Say it in English', 'Произнести по-английски'])} onClick={() => speak(q.big![0].replace(/\(.*?\)/g, ''))}><Volume2 size={15} /></button>}</div>}
-    {q.kind === 'find' && !a && <div className="flex flex-wrap items-center gap-2"><button className="btn sm" onClick={() => s.set({ hood: !s.hood })}>{s.hood ? t(['Close hood', 'Закрыть капот']) : t(['Open hood', 'Открыть капот'])}</button><button className="btn sm" onClick={() => s.goView('under')}>{t(['Look underneath', 'Посмотреть снизу'])}</button><button className="btn sm" onClick={() => s.set({ hideBody: !s.hideBody })}>{s.hideBody ? t(['Show body', 'Показать кузов']) : t(['Hide body', 'Скрыть кузов'])}</button>{!exam && <button className="btn sm" onClick={() => setHint(true)}><Lightbulb size={15} />{t(['Hint', 'Подсказка'])}</button>}{hint && <p className="m-0 w-full text-[var(--mut)]">{t(c.location)}.</p>}<button className="link border-0 bg-transparent p-0" onClick={() => finish({ ok: false, key: '-' })}>{t(['I do not know', 'Не знаю'])}</button></div>}
+    {q.kind === 'find' && !a && <div className="flex flex-wrap items-center gap-2">{s.rig === 'truck' && <button className="btn sm" onClick={() => s.set({ hood: !s.hood })}>{s.hood ? t(['Close hood', 'Закрыть капот']) : t(['Open hood', 'Открыть капот'])}</button>}<button className="btn sm" onClick={() => s.goView('under')}>{t(['Look underneath', 'Посмотреть снизу'])}</button><button className="btn sm" onClick={() => s.set({ hideBody: !s.hideBody })}>{s.hideBody ? t(['Show body', 'Показать кузов']) : t(['Hide body', 'Скрыть кузов'])}</button>{!exam && <button className="btn sm" onClick={() => setHint(true)}><Lightbulb size={15} />{t(['Hint', 'Подсказка'])}</button>}{hint && <p className="m-0 w-full text-[var(--mut)]">{t(c.location)}.</p>}<button className="link border-0 bg-transparent p-0" onClick={() => finish({ ok: false, key: '-' })}>{t(['I do not know', 'Не знаю'])}</button></div>}
     {q.options.length > 0 && <div className="grid gap-[7px]">{q.options.map((o) => <Option key={o.key} done={!!a} st={{ picked: a?.key === o.key, ok: o.ok }} why={o.why && t(o.why)} onClick={() => finish({ ok: o.ok, key: o.key })}>{t(o.t)}</Option>)}</div>}
     {a && <div className="mt-3 rounded-[6px] p-3" role="status" style={{ background: a.ok ? 'rgba(67,207,134,.12)' : 'rgba(255,98,87,.12)' }}><b className="font-[620]">{a.ok ? t(U.correct) : t(U.wrong)}</b>{q.kind === 'find' && !a.ok && BY_ID[a.key] && <p className="mt-1 mb-0">{t(['You clicked', 'Вы нажали'])}: {t(BY_ID[a.key].name)}</p>}<p className="mt-1 mb-0">{t(q.why)}</p></div>}
   </div>;
@@ -52,7 +52,7 @@ export function QuizPanel({ kind }: { kind: 'find' | 'name' | 'symptom' | 'vocab
 
 export function ExamPanel() {
   const t = useT(), s = useApp(), [run, setRun] = useState<{ i: number; res: { ok: boolean; critical: boolean; kind: QKind }[]; t0: number } | null>(null), [q, setQ] = useState<Question | null>(null), [done, setDone] = useState(false), used = useRef<string[]>([]);
-  const load = (i: number) => { const x = make(EXAM_PLAN[i], { ...useApp.getState().progress, rec: {} }, used.current); used.current.push(x.id); setQ(x); setDone(false); };
+  const load = (i: number) => { const x = make(EXAM_PLAN[i], { ...useApp.getState().progress, rec: {} }, used.current, null, true); used.current.push(x.id); setQ(x); setDone(false); };
   const start = () => { used.current = []; setRun({ i: 0, res: [], t0: Date.now() }); load(0); };
   const N = EXAM_PLAN.length, over = run && run.i >= N, summary = useMemo(() => { if (!run) return null; const ok = run.res.filter((r) => r.ok).length, crit = run.res.filter((r) => r.critical).every((r) => r.ok); return { ok, score: ok / N, crit, passed: ok / N >= PASS && crit }; }, [run, N]);
   const nextQ = () => { const i = run!.i + 1; setRun({ ...run!, i }); if (i < N) load(i); else { setQ(null); const ok = run!.res.filter((r) => r.ok).length / N, crit = run!.res.filter((r) => r.critical).every((r) => r.ok); s.patchProgress((p) => ({ ...p, exams: [{ at: Date.now(), score: ok, criticalOk: crit, passed: ok >= PASS && crit, seconds: Math.round((Date.now() - run!.t0) / 1000) }, ...p.exams].slice(0, 20) })); s.set({ sel: null, mark: null, hood: false }); } };

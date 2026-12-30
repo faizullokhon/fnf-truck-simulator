@@ -15,6 +15,7 @@ export const SYSTEMS: { id: SystemId; name: T; blurb: T }[] = [
   { id: 'coupling', name: ['Fifth wheel and lines', 'Седло и соединения'], blurb: ['Where the trailer joins', 'Соединение с прицепом'] },
   { id: 'cabin', name: ['Cabin', 'Кабина'], blurb: ['Gauges, controls, sleeper', 'Приборы, управление, спальник'] },
   { id: 'body', name: ['Body and frame', 'Кузов и рама'], blurb: ['Hood, fairings, lights, frame', 'Капот, обтекатели, свет, рама'] },
+  { id: 'trailer', name: ['Trailer (53 ft dry van)', 'Прицеп (53 фута, фургон)'], blurb: ['Tandem axles, springs, brakes, landing gear, doors', 'Тандем, рессоры, тормоза, опоры, двери'] },
 ];
 export const sysName = (id: SystemId): T => SYSTEMS.find((s) => s.id === id)!.name;
 
@@ -180,5 +181,14 @@ export const SOURCES: { id: string; title: string; url: string; used: T }[] = [
   { id: 'TT-LT', title: 'Transport Topics: LT Series history', url: 'https://www.ttnews.com/articles/traton-teases-cab-overhaul', used: ['LT replaced the ProStar, engine options', 'LT сменил ProStar, варианты моторов'] },
   { id: 'CCJ-LT', title: 'CCJ: LT update and S13', url: 'https://www.ccjdigital.com/test-drives/article/15295615/international-debuts-newlook-lt-series', used: ['New front end, X15 more common than A26', 'Новый перёд, X15 чаще, чем A26'] },
   { id: 'HDT-LT', title: 'Heavy Duty Trucking: LT with the S13 powertrain', url: 'https://www.truckinginfo.com/news/navistar-updates-international-lt-series', used: ['13-liter S13, 14-speed gearbox, own aftertreatment', 'S13 13 л, коробка 14 ступеней, своя очистка'] },
+  { id: 'GD-OM', title: 'Great Dane Operator’s Manual for Van and Platform Trailers (2024)', url: 'https://greatdane.com/gd-opera-man-2024_digital', used: ['Slider locking pins, landing gear, wheel nut torque, hub oil, ABS lamp test, leaf springs', 'Пальцы слайдера, опоры, момент гаек, масло ступиц, проверка лампы ABS, рессоры'] },
+  { id: 'GD-MM', title: 'Great Dane Maintenance Manual for Van and Platform Trailers', url: 'https://greatdane.com/great-dane-maintenance-manual', used: ['Axle alignment limits, wheel bearings, tire care, service intervals, rear impact guard', 'Допуски выставления осей, подшипники, уход за шинами, интервалы ТО, отбойник'] },
+  { id: '49CFR393.207', title: '49 CFR 393.207 Suspension systems', url: 'https://www.ecfr.gov/current/title-49/section-393.207', used: ['Axle positioning parts and locking pins must be in place', 'Детали крепления оси и стопорные пальцы должны быть на месте'] },
+  { id: '49CFR393.86', title: '49 CFR 393.86 Rear impact guards', url: 'https://www.ecfr.gov/current/title-49/section-393.86', used: ['Height of the rear impact guard', 'Высота заднего отбойника'] },
+  { id: '49CFR393.55', title: '49 CFR 393.55 Antilock brake systems', url: 'https://www.ecfr.gov/current/title-49/section-393.55', used: ['ABS malfunction lamp on trailers', 'Лампа неисправности ABS на прицепе'] },
+  { id: 'OD-WEAR', title: 'Overdrive: Where’s the Wear?', url: 'https://www.overdriveonline.com/wheres-the-wear', used: ['Which wear pattern points to which cause', 'Какой рисунок износа на что указывает'] },
+  { id: 'HDT-WEAR', title: 'Heavy Duty Trucking: suspensions and tire wear', url: 'https://www.truckinginfo.com/articles/tire-report-suspensions-tire-wear', used: ['Loose bearings and worn bushings as causes of wear', 'Слабые подшипники и втулки как причины износа'] },
+  { id: 'DD15-G5', title: 'Detroit DD15 Gen 5 on-highway technical specs', url: 'https://dtnacontent-dtna.prd.freightliner.com/content/dam/enterprise/documents/DDCPWR%2015903%20-%20DD15%20Gen%205%20Engine%20OH%20Spec%20Sheet-4.0.pdf', used: ['Power, torque, oil fill, service intervals', 'Мощность, момент, объём масла, интервалы ТО'] },
+  { id: 'DT12-TS', title: 'Detroit DT12 on-highway technical specs', url: 'https://dtnacontent-dtna.prd.freightliner.com/content/dam/enterprise/documents/DETROIT-DT12-ON-HIGHWAY-TECHNICAL-SPECS.pdf', used: ['Transmission oil change interval', 'Интервал замены масла в коробке'] },
   { id: 'HDT-LTD', title: 'Heavy Duty Trucking: LT test drive', url: 'https://www.truckinginfo.com/articles/test-drive-internationals-driver-centric-lt', used: ['LT looks like the ProStar it replaces', 'LT похож на ProStar, который сменил'] },
 ];

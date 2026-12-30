@@ -11,18 +11,33 @@ What is confirmed, what is not, and what a qualified person still has to check. 
 
 | Level | Parts | Meaning |
 | --- | --- | --- |
-| Location verified | 32 | The side or position is stated in a Detroit or Freightliner manual. The shape is still our own model. |
-| Representative | 173 | Typical shape and position for this type of truck. Check the real truck before relying on it. |
+| Location verified | 34 | The side or position is stated in a Detroit or Freightliner manual. The shape is still our own model. |
+| Representative | 212 | Typical shape and position for this type of truck. Check the real truck before relying on it. |
 | Simplified | 7 | Simplified on purpose to explain how it works. |
-| Varies by truck | 24 | Counted above as well. Place or presence depends on how the truck was ordered. |
+| Varies by truck | 28 | Counted above as well. Place or presence depends on how the truck was ordered. |
+
+## What the 3D trailer is
+
+- Our own geometry: a typical 53 ft dry van with a sliding tandem on leaf springs, drum brakes, spring brakes on both axles, tire inflation and side skirts. It is not one maker’s trailer.
+- Many trailers in service have air-ride suspension, disc brakes or another slider design. The text says so where it matters.
+- The numbers for trailer care come from the Great Dane manuals. Another maker’s trailer follows its own manual.
+
+## The reference pages
+
+- **Tire wear:** a pattern is a lead. The page names what a shop should measure and never a confirmed cause.
+- **Pre-trip checklist:** a shortened version of the lists in the New Cascadia Driver’s Manual, with coupling and trailer lines added. It does not replace the driver’s own inspection or the written report.
+- **Numbers and service:** Detroit DD15 Gen 5 and DT12, and Great Dane trailers. Older DD15 engines and other makes have other numbers. Valve lash is left out because its row in the maker’s table could not be read without doubt.
+- **Rear sway bar:** not shown. No source at hand confirms it for this truck and suspension.
 
 ## To be checked by a person before staff rely on it
 
 Nobody qualified has reviewed this content yet. Suggested reviewers: a diesel technician for parts and symptoms, the safety manager for the rules.
 
 - [ ] All 10 safety questions and their answers
-- [ ] The "stop or go" advice in all 30 common problems
+- [ ] The "stop or go" advice in all 35 common problems
 - [ ] The right and wrong answers in all 30 driver calls
+- [ ] The pre-trip lines, the "stays parked" advice and the seven tire wear patterns
+- [ ] Which engines, gearboxes and trailers our fleet really has, and their own service plans
 - [ ] Company rules: who approves a tow, who calls the shop, spending limits
 - [ ] Two or three real trucks from the fleet compared with the model, with photos
 - [ ] Unit numbers and years of the trucks that are not Freightliner (their years were not in the data)
@@ -305,6 +320,7 @@ Nobody qualified has reviewed this content yet. Suggested reviewers: a diesel te
 | Sleeper cabinets | Representative | yes |
 | Bunk heater | Representative | yes |
 | APU / battery HVAC unit | Representative | yes |
+| Windshield safety camera | Location verified | yes |
 
 ### Body and frame
 
@@ -339,6 +355,51 @@ Nobody qualified has reviewed this content yet. Suggested reviewers: a diesel te
 | Frame rails | Representative |  |
 | Crossmembers | Representative |  |
 | Mud flaps | Representative |  |
+| Front radar sensor | Location verified | yes |
+
+### Trailer (53 ft dry van)
+
+| Part | Level | Varies |
+| --- | --- | --- |
+| Trailer axles (tandem) | Representative |  |
+| Trailer leaf springs | Representative |  |
+| Spring hangers | Representative |  |
+| Equalizer | Representative |  |
+| Radius rods (torque arms) | Representative |  |
+| Trailer suspension bushings | Representative |  |
+| Trailer U-bolts | Representative |  |
+| Sliding tandem frame (slider) | Representative |  |
+| Slider locking pins | Representative |  |
+| Tandem release handle | Representative |  |
+| Tandem slide rails | Representative |  |
+| Trailer tires (duals) | Representative |  |
+| Trailer wheels (rims) | Representative |  |
+| Trailer lug nuts and studs | Representative |  |
+| Trailer hub and oil cap | Representative |  |
+| Trailer wheel bearings | Representative |  |
+| Trailer wheel seals | Representative |  |
+| Trailer brake drums | Representative |  |
+| Trailer brake shoes | Representative |  |
+| Trailer S-cam and camshaft | Representative |  |
+| Trailer slack adjusters | Representative |  |
+| Trailer brake chambers (spring brakes) | Representative |  |
+| Trailer ABS valve and sensors | Representative |  |
+| Trailer ABS lamp (yellow) | Representative |  |
+| Trailer air tank | Representative |  |
+| Trailer air lines and wiring | Representative |  |
+| Automatic tire inflation | Representative | yes |
+| Landing gear | Representative |  |
+| Landing gear crank | Representative |  |
+| Upper coupler and kingpin | Representative |  |
+| Trailer front connections | Representative |  |
+| Trailer body (dry van) | Representative |  |
+| Trailer floor and crossmembers | Representative |  |
+| Rear doors and lock rods | Representative |  |
+| Rear impact guard (ICC bumper) | Representative |  |
+| Trailer lights | Representative |  |
+| Reflective tape | Representative |  |
+| Trailer mud flaps | Representative |  |
+| Trailer side skirts | Representative | yes |
 
 ## Sources
 
@@ -379,4 +440,13 @@ Nobody qualified has reviewed this content yet. Suggested reviewers: a diesel te
 - **TT-LT**: [Transport Topics: LT Series history](https://www.ttnews.com/articles/traton-teases-cab-overhaul). Used for: LT replaced the ProStar, engine options
 - **CCJ-LT**: [CCJ: LT update and S13](https://www.ccjdigital.com/test-drives/article/15295615/international-debuts-newlook-lt-series). Used for: New front end, X15 more common than A26
 - **HDT-LT**: [Heavy Duty Trucking: LT with the S13 powertrain](https://www.truckinginfo.com/news/navistar-updates-international-lt-series). Used for: 13-liter S13, 14-speed gearbox, own aftertreatment
+- **GD-OM**: [Great Dane Operator’s Manual for Van and Platform Trailers (2024)](https://greatdane.com/gd-opera-man-2024_digital). Used for: Slider locking pins, landing gear, wheel nut torque, hub oil, ABS lamp test, leaf springs
+- **GD-MM**: [Great Dane Maintenance Manual for Van and Platform Trailers](https://greatdane.com/great-dane-maintenance-manual). Used for: Axle alignment limits, wheel bearings, tire care, service intervals, rear impact guard
+- **49CFR393.207**: [49 CFR 393.207 Suspension systems](https://www.ecfr.gov/current/title-49/section-393.207). Used for: Axle positioning parts and locking pins must be in place
+- **49CFR393.86**: [49 CFR 393.86 Rear impact guards](https://www.ecfr.gov/current/title-49/section-393.86). Used for: Height of the rear impact guard
+- **49CFR393.55**: [49 CFR 393.55 Antilock brake systems](https://www.ecfr.gov/current/title-49/section-393.55). Used for: ABS malfunction lamp on trailers
+- **OD-WEAR**: [Overdrive: Where’s the Wear?](https://www.overdriveonline.com/wheres-the-wear). Used for: Which wear pattern points to which cause
+- **HDT-WEAR**: [Heavy Duty Trucking: suspensions and tire wear](https://www.truckinginfo.com/articles/tire-report-suspensions-tire-wear). Used for: Loose bearings and worn bushings as causes of wear
+- **DD15-G5**: [Detroit DD15 Gen 5 on-highway technical specs](https://dtnacontent-dtna.prd.freightliner.com/content/dam/enterprise/documents/DDCPWR%2015903%20-%20DD15%20Gen%205%20Engine%20OH%20Spec%20Sheet-4.0.pdf). Used for: Power, torque, oil fill, service intervals
+- **DT12-TS**: [Detroit DT12 on-highway technical specs](https://dtnacontent-dtna.prd.freightliner.com/content/dam/enterprise/documents/DETROIT-DT12-ON-HIGHWAY-TECHNICAL-SPECS.pdf). Used for: Transmission oil change interval
 - **HDT-LTD**: [Heavy Duty Trucking: LT test drive](https://www.truckinginfo.com/articles/test-drive-internationals-driver-centric-lt). Used for: LT looks like the ProStar it replaces

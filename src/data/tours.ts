@@ -48,4 +48,14 @@ export const TOURS: Tour[] = [
       { part: 'spring-brake', inst: 'L2', say: ['The strong spring inside holds the parked truck. Never open it.', 'Сильная пружина внутри держит грузовик на стоянке. Не вскрывать.'] }, { part: 'glad-hand', say: ['Air for the trailer. Red is emergency, blue is service.', 'Воздух для прицепа. Красный аварийный, синий рабочий.'] },
     ],
   },
+  {
+    id: 'trailer', name: ['Walk around the trailer', 'Обход прицепа'], about: ['The parts trailer shops and drivers talk about most.', 'О чём чаще всего говорят водители и сервисы прицепов.'],
+    stops: [
+      { part: 'trailer-nose', say: ['Air and electricity come in here. Red supply, blue signal, the round plug for lights and ABS.', 'Здесь входят воздух и электричество. Красный запас, синий сигнал, круглая вилка для света и ABS.'] }, { part: 'landing-gear', say: ['The legs. All the way up before driving, always.', 'Ноги прицепа. Перед поездкой всегда полностью вверх.'] },
+      { part: 'slider-pin', say: ['Four pins hold the axles in place. The driver must see all four.', 'Четыре пальца держат оси на месте. Водитель должен увидеть все четыре.'] }, { part: 'trailer-tire', inst: 'L1o', say: ['Eight tires. The driver cannot feel a soft one, so they get checked at every stop.', 'Восемь шин. Спущенную водитель не чувствует, поэтому их проверяют на каждой остановке.'] },
+      { part: 'trailer-hub', inst: 'L1', say: ['Look at the oil in the little window. Oil on the wheel means a leaking seal.', 'Смотрим масло в окошке. Масло на колесе: течёт сальник.'] }, { part: 'trailer-spring', inst: 'L1', say: ['Leaf springs. A broken leaf lets the axle move.', 'Рессоры. Сломанный лист: ось смещается.'] },
+      { part: 'radius-rod', inst: 'L1', say: ['Keeps the axle straight. When it is worn, the tires wear on one edge.', 'Держит ось ровно. Износ: шины стираются с одного края.'] }, { part: 'trailer-chamber', inst: 'L1', say: ['Air holds the spring back. No air, the trailer will not roll.', 'Воздух держит пружину. Нет воздуха: прицеп не катится.'] },
+      { part: 'trailer-abs-light', say: ['Yellow ABS lamp, driver side near the rear. It must go out after a moment.', 'Жёлтая лампа ABS, со стороны водителя у зада. Через мгновение должна погаснуть.'] }, { part: 'rear-guard', say: ['ICC bumper. Bent or missing, and the trailer can be put out of service.', 'ICC bumper. Погнут или нет его: прицеп могут поставить OOS.'] },
+    ],
+  },
 ];

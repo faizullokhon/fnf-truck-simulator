@@ -1,11 +1,12 @@
-import type { SystemId, T, V3 } from '../types';
+import type { Rig, SystemId, T, V3 } from '../types';
 
 export type FlowColor = 'blue' | 'green' | 'yellow' | 'orange' | 'red' | 'purple';
 export const FLOW_HEX: Record<FlowColor, string> = { blue: '#3aa0ff', green: '#35d07f', yellow: '#ffd23a', orange: '#ff8a2b', red: '#ff3b30', purple: '#b06bff' };
 export interface Path { c: FlowColor; w: number; p: V3[]; closed?: boolean; label?: T }
 export interface Step { t: T; d: T; paths: string[]; hi: string[]; view?: [V3, V3] }
+export type Run = 'engine' | 'fan' | 'turbo' | 'wheels' | 'steer' | 'ride' | 'couple' | 'rock';
 export interface HowItWorks {
-  id: string; name: T; sys: SystemId; hood?: boolean; view: [V3, V3]; solid: string[]; internal?: string[]; run?: ('engine' | 'fan' | 'turbo' | 'wheels')[];
+  id: string; name: T; sys: SystemId; rig?: Rig; hood?: boolean; view: [V3, V3]; solid: string[]; internal?: string[]; run?: Run[];
   legend: { c: FlowColor; t: T }[]; paths: Record<string, Path>; steps: Step[];
 }
 const m = (p: V3[]): V3[] => p.map(([x, y, z]) => [x, y, -z] as const);
@@ -161,6 +162,109 @@ export const FLOWS: HowItWorks[] = [
       { t: ['High pressure', 'Высокое давление'], d: ['The pump feeds the rail at a pressure that can cut skin. Nobody touches a leaking line.', 'Насос подаёт топливо в рампу под давлением, которое режет кожу. Текущую трубку не трогать.'], paths: ['hp0', 'hp'], hi: ['hp-fuel-pump', 'fuel-rail'], view: [[0.5, 1.9, -2.3], [-0.2, 1.35, -0.2]] },
       { t: ['Injectors', 'Форсунки'], d: ['The computer opens each injector for a few thousandths of a second.', 'Компьютер открывает форсунку на тысячные доли секунды.'], paths: ['hp', 'inj'], hi: ['fuel-injector'], view: [[0.9, 2.1, -1.9], [-0.05, 1.45, 0]] },
       { t: ['Return', 'Обратка'], d: ['Extra fuel goes back to the tank and carries heat away.', 'Лишнее топливо возвращается в бак и уносит тепло.'], paths: ['ret'], hi: ['fuel-line'] },
+    ],
+  },
+  {
+    id: 'network', name: ['Data network (multiplexing)', 'Сеть данных (мультиплекс)'], sys: 'electrical', view: [[3.4, 3.4, -5.6], [-1.6, 1.3, 0]],
+    solid: ['ssam', 'vpdm', 'mcm', 'instrument-cluster', 'steering-column', 'headlight', 'rear-light', 'abs-modulator', 'abs-sensor', 'shift-actuator', 'battery', 'radar-sensor', 'front-camera', 'nox-sensor'],
+    legend: [{ c: 'blue', t: ['Messages between computers', 'Сообщения между блоками'] }, { c: 'yellow', t: ['Battery power', 'Питание от АКБ'] }, { c: 'green', t: ['Power switched on to a lamp', 'Питание на лампу'] }],
+    paths: {
+      ask: { c: 'blue', w: 0.013, p: [[-0.93, 1.72, -0.5], [-0.85, 1.6, -0.2], [-0.76, 1.6, 0.3], [-0.69, 1.66, 0.62]] },
+      pow1: { c: 'yellow', w: 0.018, p: [[-1.4, 0.72, -0.66], [-1.05, 0.95, -0.5], [-0.62, 1.2, -0.62], [-0.5, 1.42, -0.76]] }, pow2: { c: 'yellow', w: 0.018, p: [[-0.5, 1.46, -0.7], [-0.6, 1.5, -0.2], [-0.62, 1.52, 0.3], [-0.67, 1.6, 0.66]] },
+      lampF: { c: 'green', w: 0.013, p: [[-0.64, 1.6, 0.76], [-0.3, 1.35, 0.82], [0.3, 1.2, 0.86], [0.78, 1.12, 0.88]] }, lampFL: { c: 'green', w: 0.013, p: [[0.3, 1.2, 0.86], [0.72, 0.98, 0.45], [0.72, 0.98, -0.45], [0.8, 1.1, -0.86]] }, lampR: { c: 'green', w: 0.013, p: [[-0.66, 1.58, 0.72], [-0.95, 1.05, 0.42], [-2.6, 0.95, 0.4], [-5.6, 0.92, 0.36], [-7.3, 0.82, 0.3]] },
+      sens: { c: 'blue', w: 0.011, p: [[0.38, 1.56, -0.06], [0.2, 1.5, -0.24], [-0.05, 1.32, -0.33], [-0.24, 1.2, -0.33]] },
+      bus1: { c: 'blue', w: 0.013, p: [[-0.24, 1.2, -0.33], [-0.52, 1.38, -0.45], [-0.76, 1.62, -0.5], [-0.89, 1.88, -0.5]] }, bus2: { c: 'blue', w: 0.013, p: [[-1.34, 1.16, -0.16], [-1.0, 1.25, -0.25], [-0.8, 1.5, -0.42], [-0.89, 1.86, -0.48]] },
+      bus3: { c: 'blue', w: 0.013, p: [[-5.84, 0.92, -0.13], [-3.6, 0.97, -0.3], [-1.6, 0.98, -0.32], [-0.95, 1.2, -0.36], [-0.8, 1.55, -0.44], [-0.88, 1.86, -0.5]] }, bus4: { c: 'blue', w: 0.013, p: [[1.26, 0.63, 0], [0.7, 0.72, -0.3], [-0.1, 0.85, -0.4], [-0.62, 1.25, -0.5], [-0.86, 1.84, -0.52]] }, bus5: { c: 'blue', w: 0.011, p: [[-1.06, 2.68, -0.08], [-0.93, 2.35, -0.1], [-0.84, 2.05, -0.25], [-0.88, 1.96, -0.45]] },
+      bus6: { c: 'blue', w: 0.013, p: [[-1.66, 0.74, 0.95], [-1.3, 0.95, 0.5], [-0.9, 1.25, 0.1], [-0.8, 1.6, -0.3], [-0.88, 1.86, -0.47]] },
+    },
+    steps: [
+      { t: ['A switch only asks', 'Кнопка только просит'], d: ['The driver turns on the headlights. The switch does not feed the lamp. It sends a short message: “lights on, please”.', 'Водитель включает фары. Кнопка не питает лампу. Она отправляет короткое сообщение: «включи свет».'], paths: ['ask'], hi: ['steering-column'], view: [[-2.3, 2.5, 0.9], [-0.8, 1.7, 0]] },
+      { t: ['A module does the work', 'Блок выполняет'], d: ['Battery power goes to the fuse box (VPDM) and to the cab module (sSAM). The sSAM reads the message and switches the lamp on. There are fuses here, but also electronics that can shut off a shorted lamp.', 'Питание от АКБ идёт в блок предохранителей (VPDM) и в кабинный модуль (sSAM). sSAM читает сообщение и включает лампу. Здесь есть предохранители и электроника, которая сама отключит замкнувшую лампу.'], paths: ['pow1', 'pow2', 'lampF', 'lampFL', 'lampR'], hi: ['vpdm', 'ssam', 'headlight', 'rear-light'] },
+      { t: ['Sensors report to their computer', 'Датчики докладывают блоку'], d: ['Engine sensors talk to the engine computer (MCM). The gearbox, the ABS and the exhaust system each have a computer of their own.', 'Датчики двигателя говорят с блоком двигателя (MCM). У коробки, ABS и выхлопа свои блоки.'], paths: ['sens'], hi: ['mcm'], view: [[1.7, 2.3, -2.4], [-0.1, 1.3, -0.1]] },
+      { t: ['All computers share the same wires', 'Все блоки на одних проводах'], d: ['Many messages travel over one pair of wires, called a CAN bus. This saves hundreds of wires. It also means one bad ground or one rubbed wire can light up several lamps that seem to have nothing in common.', 'Много сообщений идёт по одной паре проводов, это шина CAN. Она заменяет сотни проводов. Но одна плохая масса или перетёртый провод могут зажечь сразу несколько ламп, вроде бы не связанных между собой.'], paths: ['bus1', 'bus2', 'bus3', 'bus4', 'bus5', 'bus6'], hi: ['shift-actuator', 'abs-modulator', 'radar-sensor', 'front-camera', 'nox-sensor'] },
+      { t: ['The dash names the computer', 'Панель называет блок'], d: ['A fault shows as the name of the computer and a number, for example “ABS” or “MCM”. Ask for a photo of that screen before you call the shop. It tells them where to start.', 'Ошибка показывается как имя блока и число, например “ABS” или “MCM”. Просите фото этого экрана до звонка в сервис. Оно подскажет, откуда начать.'], paths: ['bus1', 'bus2', 'bus3', 'bus6'], hi: ['instrument-cluster'], view: [[-2.1, 2.35, -0.45], [-0.89, 1.92, -0.48]] },
+    ],
+  },
+  {
+    id: 'steering', name: ['Steering', 'Рулевое управление'], sys: 'steering', view: [[3.1, 2.7, -3.7], [-0.1, 0.95, -0.15]], run: ['steer'],
+    solid: ['steering-wheel', 'steering-shaft', 'steering-gearbox', 'pitman-arm', 'drag-link', 'steering-knuckle', 'tie-rod', 'steer-axle', 'steer-tire', 'tire-tread', 'wheel-rim', 'ps-pump', 'ps-reservoir', 'ps-hose'],
+    legend: [{ c: 'orange', t: ['Oil under pressure', 'Масло под давлением'] }, { c: 'blue', t: ['Oil going back', 'Масло возвращается'] }],
+    paths: {
+      feed: { c: 'blue', w: 0.013, p: [[0.11, 1.18, -0.55], [-0.2, 1.05, -0.52], [-0.55, 1.03, -0.45], [-0.75, 1.06, -0.41]] }, press: { c: 'orange', w: 0.014, p: [[-0.75, 1.1, -0.42], [-0.4, 1.17, -0.5], [0.1, 1.08, -0.6], [0.45, 1.02, -0.56], [0.6, 0.98, -0.53]] }, back: { c: 'blue', w: 0.013, p: [[0.62, 1.0, -0.5], [0.42, 1.18, -0.54], [0.22, 1.28, -0.56], [0.11, 1.32, -0.55]] },
+    },
+    steps: [
+      { t: ['Wheel and shaft', 'Руль и вал'], d: ['The steering wheel turns a jointed shaft that runs down past the engine.', 'Руль крутит вал с шарнирами, он идёт вниз мимо двигателя.'], paths: [], hi: ['steering-wheel', 'steering-shaft'] },
+      { t: ['Oil does the heavy work', 'Тяжёлую работу делает масло'], d: ['The engine drives the pump. Oil under pressure helps the gearbox turn the wheels. If the engine stops, the help is gone and the wheel gets very heavy.', 'Насос крутит двигатель. Масло под давлением помогает редуктору поворачивать колёса. Двигатель заглох: помощи нет, руль очень тяжёлый.'], paths: ['feed', 'press', 'back'], hi: ['steering-gearbox', 'ps-pump', 'ps-reservoir'], view: [[2.0, 2.0, -2.9], [0, 1.05, -0.4]] },
+      { t: ['Arm and drag link', 'Сошка и продольная тяга'], d: ['The arm on the gearbox swings and pushes a rod to the driver-side wheel.', 'Сошка на редукторе качается и толкает тягу к колесу со стороны водителя.'], paths: ['press'], hi: ['pitman-arm', 'drag-link'], view: [[1.6, 1.2, -2.8], [0.3, 0.72, -0.6]] },
+      { t: ['The tie rod joins both wheels', 'Поперечная тяга соединяет колёса'], d: ['It turns the other wheel by the same amount. Its length sets the toe. A wrong toe scrubs the steer tires.', 'Она поворачивает второе колесо на столько же. Её длина задаёт схождение. Неверное схождение стирает передние шины.'], paths: [], hi: ['tie-rod', 'steering-knuckle'], view: [[-2.0, 0.9, -1.7], [-0.1, 0.45, 0]] },
+      { t: ['What the driver feels', 'Что чувствует водитель'], d: ['Free play, wandering or a pull to one side point to worn joints, tires or alignment. Loose steering is a reason to park the truck, not to finish the trip.', 'Люфт, рыскание или увод в сторону указывают на шарниры, шины или углы. Болтающийся руль это повод встать, а не доехать рейс.'], paths: [], hi: ['pitman-arm', 'drag-link', 'tie-rod'] },
+    ],
+  },
+  {
+    id: 'suspension', name: ['Rear air suspension', 'Задняя пневмоподвеска'], sys: 'suspension', view: [[-2.9, 2.5, -4.9], [-5.9, 0.65, 0]], run: ['ride'],
+    solid: ['air-spring', 'trailing-arm', 'shock-absorber', 'height-control-valve', 'axle-housing', 'torque-rod'],
+    legend: [{ c: 'blue', t: ['Air from the tank', 'Воздух из ресивера'] }, { c: 'green', t: ['Air to the bags', 'Воздух в баллоны'] }],
+    paths: {
+      sup: { c: 'blue', w: 0.013, p: [[-4.4, 0.92, -0.42], [-5.2, 0.94, -0.36], [-5.8, 0.94, -0.33], [-6.05, 0.84, -0.31]] },
+      b1: { c: 'green', w: 0.013, p: [[-6.08, 0.77, -0.32], [-5.95, 0.78, -0.37], [-5.75, 0.78, -0.42], [-5.71, 0.7, -0.43]] }, b2: { c: 'green', w: 0.013, p: [[-6.08, 0.77, -0.32], [-6.5, 0.8, -0.38], [-6.95, 0.78, -0.42], [-7.03, 0.7, -0.43]] },
+      b3: { c: 'green', w: 0.013, p: [[-6.08, 0.77, -0.3], [-6.05, 0.86, 0], [-5.9, 0.8, 0.36], [-5.71, 0.7, 0.43]] }, b4: { c: 'green', w: 0.013, p: [[-6.05, 0.86, 0], [-6.5, 0.84, 0.3], [-6.95, 0.79, 0.41], [-7.03, 0.7, 0.43]] },
+    },
+    steps: [
+      { t: ['Bags carry the weight', 'Баллоны держат вес'], d: ['Four rubber air bags hold up the back of the truck. The air for them comes from the same system as the brakes.', 'Четыре резиновых баллона держат зад грузовика. Воздух для них из той же системы, что и для тормозов.'], paths: ['sup', 'b1', 'b2', 'b3', 'b4'], hi: ['air-spring'] },
+      { t: ['A bump', 'Кочка'], d: ['The axle moves up, the arm swings and the bag squeezes. The frame stays almost level.', 'Ось идёт вверх, рычаг качается, баллон сжимается. Рама остаётся почти ровной.'], paths: [], hi: ['trailing-arm', 'air-spring'], view: [[-3.9, 1.35, -3.1], [-5.9, 0.6, -0.4]] },
+      { t: ['The shocks calm it', 'Амортизаторы гасят'], d: ['Without shocks the truck keeps bouncing and the tires wear in patches.', 'Без амортизаторов грузовик качается дальше, шины стираются пятнами.'], paths: [], hi: ['shock-absorber'], view: [[-3.9, 1.35, -3.1], [-5.9, 0.6, -0.4]] },
+      { t: ['The valve keeps the height', 'Клапан держит высоту'], d: ['A small rod follows the axle. Loaded: the valve adds air. Empty: it lets air out. If the rod breaks, the bags stay flat or fill too much.', 'Маленькая тяга следит за осью. Гружёный: клапан добавляет воздух. Пустой: спускает. Если тяга сломана, баллоны пустые или перекачаны.'], paths: ['sup', 'b1', 'b2', 'b3', 'b4'], hi: ['height-control-valve'], view: [[-4.7, 1.9, -2.4], [-6.1, 0.8, -0.3]] },
+      { t: ['Rods keep the axles straight', 'Тяги держат оси ровно'], d: ['Torque rods stop the axles from twisting. In front most Cascadias have leaf springs. Air in front is an option.', 'Реактивные тяги не дают осям скручиваться. Спереди у большинства Cascadia рессоры. Пневматика спереди это опция.'], paths: [], hi: ['torque-rod'], view: [[-4.0, 2.6, -2.2], [-5.9, 0.8, 0]] },
+    ],
+  },
+  {
+    id: 'coupling', name: ['Coupling to a trailer', 'Сцепка с прицепом'], sys: 'coupling', view: [[-4.35, 2.45, -2.1], [-5.85, 1.12, 0]], run: ['couple'],
+    solid: ['fifth-wheel', 'locking-jaw', 'release-handle', 'fifth-wheel-bracket', 'fifth-wheel-slide', 'glad-hand', 'emergency-line', 'service-line', 'electrical-pigtail'], internal: ['kingpin'],
+    legend: [{ c: 'orange', t: ['Trailer pin moves in', 'Шкворень входит'] }, { c: 'red', t: ['Supply air', 'Запас воздуха'] }, { c: 'blue', t: ['Brake signal', 'Сигнал тормоза'] }],
+    paths: {
+      pin: { c: 'orange', w: 0.018, p: [[-7.1, 1.24, 0], [-6.7, 1.24, 0], [-6.2, 1.24, 0], [-5.88, 1.24, 0]] }, red: { c: 'red', w: 0.012, p: [[-3.78, 1.4, -0.22], [-3.87, 1.3, -0.2], [-3.93, 1.18, -0.19], [-3.99, 1.3, -0.2], [-4.0, 1.55, -0.22], [-3.97, 1.68, -0.22]] }, blue: { c: 'blue', w: 0.012, p: [[-3.78, 1.4, 0.02], [-3.87, 1.3, 0.04], [-3.93, 1.18, 0.05], [-3.99, 1.3, 0.04], [-4.0, 1.55, 0.02], [-3.97, 1.68, 0.02]] },
+    },
+    steps: [
+      { t: ['Back up slowly', 'Медленно назад'], d: ['Trailer wheels chocked, jaws open, plate tilted down. The truck backs straight under the trailer. A standard fifth wheel has to touch the trailer and lift it a little.', 'Колёса прицепа с башмаками, захваты открыты, плита наклонена вниз. Тягач едет ровно под прицеп. Обычное седло должно коснуться прицепа и чуть приподнять его.'], paths: ['pin'], hi: ['fifth-wheel'] },
+      { t: ['The jaws close', 'Захваты закрываются'], d: ['The pin pushes into the jaws and they close around it. The handle goes back in by itself.', 'Шкворень входит в захваты, они закрываются вокруг него. Ручка сама уходит на место.'], paths: [], hi: ['locking-jaw', 'release-handle'], view: [[-4.9, 1.75, -1.25], [-5.8, 1.13, -0.1]] },
+      { t: ['Get out and look', 'Выйти и посмотреть'], d: ['No gap between the trailer and the plate. Jaws closed behind the pin. Handle in. Freightliner’s manual says a bad lock can pass a pull test and the sound proves nothing, so the look is a must.', 'Нет щели между прицепом и плитой. Захваты закрыты за шкворнем. Ручка на месте. В руководстве Freightliner сказано: плохой замок может пройти проверку рывком, а звук ничего не доказывает. Смотреть обязательно.'], paths: [], hi: ['locking-jaw', 'release-handle', 'kingpin'], view: [[-6.9, 1.02, -0.75], [-5.8, 1.14, 0]] },
+      { t: ['Tug test', 'Проверка рывком'], d: ['Trailer still chocked. The driver releases the truck brakes and pulls forward gently. Nothing may move.', 'Прицеп на башмаках. Водитель отпускает тормоза тягача и осторожно тянет вперёд. Ничего не должно сдвинуться.'], paths: [], hi: ['kingpin', 'locking-jaw'], view: [[-4.9, 1.75, -1.25], [-5.8, 1.13, -0.1]] },
+      { t: ['Air, plug, legs up', 'Воздух, вилка, опоры вверх'], d: ['Red to red, blue to blue, the electric cord in, no hissing. Then the landing gear goes all the way up and the chocks come out.', 'Красный к красному, синий к синему, кабель вставлен, ничего не шипит. Потом опоры полностью вверх и убрать башмаки.'], paths: ['red', 'blue'], hi: ['glad-hand', 'electrical-pigtail'], view: [[-6.0, 2.6, -2.2], [-4.0, 1.5, 0]] },
+    ],
+  },
+  {
+    id: 'trailer-brakes', rig: 'trailer', name: ['Trailer air brakes', 'Тормоза прицепа'], sys: 'trailer', view: [[3.6, 5.0, -5.6], [-5.4, 0.9, 0]],
+    solid: ['trailer-nose', 'trailer-air-line', 'trailer-tank', 'trailer-abs', 'trailer-abs-light', 'trailer-chamber', 'trailer-slack', 'trailer-cam', 'trailer-axle'], internal: ['trailer-shoe'],
+    legend: [{ c: 'red', t: ['Supply air (red hose)', 'Запас воздуха (красный шланг)'] }, { c: 'blue', t: ['Brake signal (blue hose)', 'Сигнал тормоза (синий шланг)'] }, { c: 'yellow', t: ['Air holding the springs off', 'Воздух держит пружины'] }, { c: 'green', t: ['Air pushing the brakes on', 'Воздух включает тормоза'] }],
+    paths: {
+      sup: { c: 'red', w: 0.02, p: [[5.1, 1.71, -0.26], [4.95, 1.12, -0.26], [2.85, 1.055, -0.1], [-3, 1.055, -0.1], [-5.0, 1.04, -0.1], [-5.4, 0.93, -0.1]] }, sup2: { c: 'red', w: 0.018, p: [[-5.5, 0.9, -0.1], [-6.2, 0.92, -0.08], [-7.15, 0.905, -0.06], [-7.38, 0.85, -0.045]] },
+      sig: { c: 'blue', w: 0.018, p: [[5.1, 1.71, 0.26], [4.95, 1.12, 0.26], [2.85, 1.055, 0.1], [-3, 1.055, 0.1], [-5.38, 0.97, 0.1], [-7.15, 0.905, 0.06], [-7.38, 0.85, 0.045]] },
+      h1: { c: 'yellow', w: 0.013, p: [[-7.5, 0.86, -0.03], [-6.6, 0.9, -0.2], [-6.65, 0.82, -0.3], [-6.7, 0.72, -0.33]] }, h2: { c: 'yellow', w: 0.013, p: [[-7.5, 0.86, -0.03], [-7.75, 0.9, -0.2], [-7.88, 0.82, -0.3], [-7.94, 0.72, -0.33]] }, h3: { c: 'yellow', w: 0.013, p: [[-7.5, 0.86, 0.03], [-6.6, 0.9, 0.2], [-6.65, 0.82, 0.3], [-6.7, 0.72, 0.33]] }, h4: { c: 'yellow', w: 0.013, p: [[-7.5, 0.86, 0.03], [-7.75, 0.9, 0.2], [-7.88, 0.82, 0.3], [-7.94, 0.72, 0.33]] },
+      g1: { c: 'green', w: 0.014, p: [[-7.5, 0.83, -0.045], [-6.6, 0.86, -0.16], [-6.8, 0.8, -0.26], [-6.82, 0.73, -0.33]] }, g2: { c: 'green', w: 0.014, p: [[-7.5, 0.83, -0.045], [-7.8, 0.86, -0.16], [-8.04, 0.8, -0.26], [-8.06, 0.73, -0.33]] }, g3: { c: 'green', w: 0.014, p: [[-7.5, 0.83, 0.045], [-6.6, 0.86, 0.16], [-6.8, 0.8, 0.26], [-6.82, 0.73, 0.33]] }, g4: { c: 'green', w: 0.014, p: [[-7.5, 0.83, 0.045], [-7.8, 0.86, 0.16], [-8.04, 0.8, 0.26], [-8.06, 0.73, 0.33]] },
+    },
+    steps: [
+      { t: ['Red hose: the supply', 'Красный шланг: запас'], d: ['The driver pushes the red knob in. Air flows through the red hose and fills the trailer tank.', 'Водитель нажимает красную ручку. Воздух идёт по красному шлангу и наполняет ресивер прицепа.'], paths: ['sup', 'sup2'], hi: ['trailer-nose', 'trailer-tank'] },
+      { t: ['Air releases the parked trailer', 'Воздух отпускает прицеп'], d: ['The same air squeezes the strong springs in the brake chambers. Now the wheels can roll.', 'Тот же воздух сжимает мощные пружины в камерах. Теперь колёса могут катиться.'], paths: ['sup2', 'h1', 'h2', 'h3', 'h4'], hi: ['trailer-chamber'], view: [[-4.2, 2.5, -3.6], [-7.3, 0.75, 0]] },
+      { t: ['Blue hose: the brake signal', 'Синий шланг: сигнал'], d: ['The driver presses the pedal. A small amount of air in the blue hose tells the valve on the trailer how hard to brake.', 'Водитель жмёт педаль. Немного воздуха в синем шланге говорит клапану прицепа, как сильно тормозить.'], paths: ['sig'], hi: ['trailer-nose', 'trailer-abs'] },
+      { t: ['The valve does the braking', 'Клапан тормозит'], d: ['It takes air from the trailer tank and sends it to all four chambers. The rods turn the S-cams and the shoes press on the drums. The ABS box can let air out if a wheel locks.', 'Он берёт воздух из ресивера прицепа и подаёт во все четыре камеры. Штоки крутят S-cam, колодки прижимаются. Блок ABS спускает воздух, если колесо блокируется.'], paths: ['g1', 'g2', 'g3', 'g4'], hi: ['trailer-abs', 'trailer-chamber', 'trailer-slack', 'trailer-cam'], view: [[-4.2, 2.5, -3.6], [-7.3, 0.75, 0]] },
+      { t: ['Red hose lost: the trailer stops', 'Нет красного: прицеп встал'], d: ['If the red hose breaks or comes off, the springs lock the trailer wheels. A trailer that “will not move” often just has no supply air.', 'Красный шланг лопнул или слетел: пружины блокируют колёса прицепа. Прицеп, который «не едет», часто просто без воздуха.'], paths: [], view: [[-4.2, 2.5, -3.6], [-7.3, 0.75, 0]], hi: ['trailer-chamber', 'trailer-nose'] },
+    ],
+  },
+  {
+    id: 'trailer-tandem', rig: 'trailer', name: ['Trailer tandem and axle alignment', 'Тандем прицепа и выставление осей'], sys: 'trailer', view: [[-3.9, 2.6, -4.9], [-7.4, 0.72, 0]], run: ['rock'],
+    solid: ['trailer-axle', 'trailer-spring', 'spring-hanger', 'equalizer', 'radius-rod', 'trailer-u-bolt', 'slider', 'slider-pin'], internal: ['trailer-bushing'],
+    legend: [{ c: 'orange', t: ['Weight of the load', 'Вес груза'] }, { c: 'green', t: ['Rods holding the axle straight', 'Тяги держат ось ровно'] }],
+    paths: {
+      w1: { c: 'orange', w: 0.02, p: [[-6.2, 1.25, -0.485], [-6.2, 1.0, -0.485], [-6.2, 0.75, -0.485]] }, w2: { c: 'orange', w: 0.02, p: [[-7.44, 1.25, -0.485], [-7.44, 1.0, -0.485], [-7.44, 0.76, -0.485]] }, w3: { c: 'orange', w: 0.02, p: [[-8.68, 1.25, -0.485], [-8.68, 1.0, -0.485], [-8.68, 0.75, -0.485]] },
+      w4: { c: 'orange', w: 0.02, p: [[-6.2, 1.25, 0.485], [-6.2, 1.0, 0.485], [-6.2, 0.75, 0.485]] }, w5: { c: 'orange', w: 0.02, p: [[-7.44, 1.25, 0.485], [-7.44, 1.0, 0.485], [-7.44, 0.76, 0.485]] }, w6: { c: 'orange', w: 0.02, p: [[-8.68, 1.25, 0.485], [-8.68, 1.0, 0.485], [-8.68, 0.75, 0.485]] },
+      r1: { c: 'green', w: 0.016, p: [[-6.2, 0.555, -0.485], [-6.45, 0.515, -0.485], [-6.71, 0.47, -0.485]] }, r2: { c: 'green', w: 0.016, p: [[-7.44, 0.545, -0.485], [-7.7, 0.51, -0.485], [-7.95, 0.47, -0.485]] }, r3: { c: 'green', w: 0.016, p: [[-6.2, 0.555, 0.485], [-6.45, 0.515, 0.485], [-6.71, 0.47, 0.485]] }, r4: { c: 'green', w: 0.016, p: [[-7.44, 0.545, 0.485], [-7.7, 0.51, 0.485], [-7.95, 0.47, 0.485]] },
+    },
+    steps: [
+      { t: ['Three hangers carry the load', 'Три кронштейна несут груз'], d: ['The weight goes from the slider into the hangers, through the leaf springs and onto the two axles.', 'Вес идёт от слайдера в кронштейны, через рессоры и на две оси.'], paths: ['w1', 'w2', 'w3', 'w4', 'w5', 'w6'], hi: ['spring-hanger', 'trailer-spring'] },
+      { t: ['The equalizer shares it', 'Балансир делит нагрузку'], d: ['One axle goes up over a bump, the equalizer tips and gives part of the load to the other axle. If it sticks, one axle works for two.', 'Одна ось поднялась на кочке, балансир наклоняется и отдаёт часть нагрузки второй. Если он заклинил, одна ось работает за две.'], paths: [], hi: ['equalizer'], view: [[-6.2, 1.25, -2.3], [-7.44, 0.68, -0.4]] },
+      { t: ['Radius rods hold it straight', 'Тяги держат ровно'], d: ['Each axle must stand exactly across the trailer. Great Dane allows only 1/8 inch difference from the kingpin to each end of the front axle, and 1/16 inch between the two axles.', 'Каждая ось должна стоять ровно поперёк прицепа. Great Dane допускает только 1/8 дюйма разницы от шкворня до концов передней оси и 1/16 дюйма между осями.'], paths: ['r1', 'r2', 'r3', 'r4'], hi: ['radius-rod'], view: [[-4.6, 0.95, -3.0], [-7.1, 0.55, -0.4]] },
+      { t: ['Out of line: tires scrub', 'Не ровно: шины стираются'], d: ['Worn bushings or loose U-bolts let the axle point sideways. The tires are dragged and one edge wears fast. New tires alone will not fix it.', 'Изношенные втулки или слабые стремянки: ось смотрит вбок. Шины волочатся, один край быстро стирается. Одни новые шины не помогут.'], paths: [], hi: ['trailer-bushing', 'trailer-u-bolt', 'trailer-axle'], view: [[-5.0, 1.2, -2.9], [-7.0, 0.6, -0.4]] },
+      { t: ['The pins lock the slider', 'Пальцы запирают слайдер'], d: ['The whole tandem slides to share the weight. Before driving, all four pins must be all the way through the rails.', 'Весь тандем двигается, чтобы разделить вес. Перед поездкой все четыре пальца должны пройти рельсы насквозь.'], paths: [], hi: ['slider', 'slider-pin'], view: [[-4.4, 2.0, -3.4], [-7.2, 0.95, -0.3]] },
     ],
   },
 ];

@@ -288,3 +288,13 @@ s: Torn or missing flap = Порван или отсутствует ; Bent hang
 c: Backing over a curb = Заехал на бордюр ; Tire blowout = Взрыв шины
 r: drive-tire, rear-light
 w: none
+# radar-sensor | body | v* | wiring | Front radar sensor | Передний радар
+t: radar, distance sensor, ACC sensor | radar
+l: Middle of the front bumper = Посередине переднего бампера
+p: Measures the distance to the vehicle ahead for cruise control and automatic braking = Измеряет расстояние до машины впереди для круиза и автоторможения
+h: On a Cascadia with Detroit Assurance it can track vehicles up to about 820 feet ahead. It warns first, then can brake = На Cascadia с Detroit Assurance видит машины примерно до 250 метров. Сначала предупреждает, потом может тормозить
+f: Adaptive cruise and automatic braking switch off. Normal brakes and steering still work = Адаптивный круиз и автоторможение отключаются. Обычные тормоза и руль работают
+s: “Active Brake Assist not available” on the dash = На панели “Active Brake Assist not available” ; Cruise control will not set = Круиз не включается ; Brakes by itself with nothing ahead = Тормозит сам, хотя впереди пусто
+c: Snow, ice or mud on the cover = Снег, лёд или грязь на крышке ; Bumper moved after a hit = Бампер сдвинут после удара ; Not calibrated after a repair = Не откалиброван после ремонта
+r: bumper, front-camera, instrument-cluster
+w: none

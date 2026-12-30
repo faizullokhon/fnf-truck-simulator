@@ -13,7 +13,7 @@
     "model:pack": "node scripts/pack-model.mjs",
     "check:data": "vite-node scripts/check-data.ts",
     "docs": "vite-node scripts/write-docs.ts",
-    "test": "npm run check:data && node tests/flows.mjs && node tests/pages.mjs && node tests/calls.mjs && node tests/vin.mjs"
+    "test": "npm run check:data && node tests/flows.mjs && node tests/pages.mjs && node tests/calls.mjs && node tests/vin.mjs && node tests/trailer.mjs && node tests/places.mjs"
   },
   "dependencies": {
     "@fontsource-variable/golos-text": "^6.0.0",

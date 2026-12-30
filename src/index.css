@@ -50,13 +50,13 @@ input[type=range] { accent-color: var(--blue); width: 100%; height: 26px; }
 .edge.l { left: 0; border-radius: 7px 0 0 7px; background: linear-gradient(270deg, rgba(28,31,36,0), #1c1f24 55%); }
 .spin { animation: spin 1s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } }
 /* The toolbar follows the width it really has: full labels, two-line labels, then icons with a tooltip. */
-@container (max-width: 1010px) { .tool { min-width: 0; width: 54px; padding: 5px 0; font-size: 11.5px; letter-spacing: -.01em; } .tool span { max-width: 54px; } }
-@container (max-width: 766px) { .tool { width: 49px; font-size: 11px; letter-spacing: -.02em; } }
-@container (max-width: 688px) { .tool { width: 39px; min-height: 42px; padding: 0; } .tool span { display: none; } .sep { margin: 8px 1px; } }
+@container (max-width: 1128px) { .tool { min-width: 0; width: 54px; padding: 5px 0; font-size: 11.5px; letter-spacing: -.01em; } .tool span { max-width: 54px; } }
+@container (max-width: 822px) { .tool { width: 48px; font-size: 11px; letter-spacing: -.02em; } .track { gap: 0; } .sep { margin: 9px 2px; } :lang(ru) .tool { font-size: 10.5px; letter-spacing: -.04em; } }
+@container (max-width: 698px) { .tool { width: 39px; min-height: 42px; padding: 0; } .tool span { display: none; } .sep { margin: 8px 1px; } }
 /* Phones have no tooltips, so the names stay and the row scrolls. */
 @container (max-width: 572px) { .tool { width: 66px; min-height: 54px; font-size: 12px; padding: 5px 2px; } .tool span { display: block; max-width: 62px; } }
 /* Tablets: no tooltips either, so the same scrolling row with names. */
-@media (hover: none) { @container (max-width: 688px) { .tool { width: 66px; min-height: 54px; font-size: 12px; padding: 5px 2px; } .tool span { display: block; max-width: 62px; } } }
+@media (hover: none) { @container (max-width: 698px) { .tool { width: 66px; min-height: 54px; font-size: 12px; padding: 5px 2px; } .tool span { display: block; max-width: 62px; } } }
 .sec > p + .btn, .sec > ul + .btn, .sec > p + .flex { margin-top: 12px; }
 @media (max-width: 1340px) { .shell { grid-template-columns: 228px minmax(0, 1fr); } .right { width: 326px; } .bar.shift { right: 338px; } }
 @media (max-width: 1023px) {

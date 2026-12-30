@@ -177,4 +177,4 @@ def main():
         for ob in oo: bpy.data.objects.remove(ob)
 
 
-main()
+if '--import-only' not in sys.argv: main()

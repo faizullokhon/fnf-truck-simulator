@@ -105,7 +105,7 @@ STYLES = {
         drl=[(.575, 1.10), (.70, 1.045), (.90, 1.115), (1.11, 1.13)], amber=[(1.0, 1.215), (1.085, 1.185)], hood=dict(front=.03, narrow=.91, lip=.05),
         bumper=dict(x=1.375, sweep=.48, power=2.5, opening=[(.44, .52), (.48, .71)], fog=[(.78, .53), (.96, .54), (.95, .70), (.80, .72)], skin='paint', slats=(.56, .60, .64, .68)), roof=dict(front=-2.75, curve=1.72, fall=.84, visor=True)),
 }
-VARIES = {'hood', 'fender', 'grille', 'headlight', 'bumper', 'fog-light', 'hood-mirror', 'roof-fairing', 'sun-visor'}
+VARIES = {'hood', 'fender', 'grille', 'headlight', 'bumper', 'fog-light', 'hood-mirror', 'roof-fairing', 'sun-visor', 'radar-sensor'}
 
 
 def varies(p): return p['id'] in VARIES or (p['id'] == 'marker-light' and p['inst'] == 'roof')

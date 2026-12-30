@@ -154,6 +154,7 @@ def build(name='cascadia-2020'):
     hooks = [J(cyl(.03, .012, 'x', 18, .002, 'plastic').t(bx(max(.52, op[0][0] + .07)) + .01, .63, s * max(.52, op[0][0] + .07))) for s in (-1, 1)]
     brk = [box(.36, .16, .012, .003, 'frame').t(BU['x'] - .225, .66, s * .42) for s in (-1, 1)]
     P('bumper', J(b1, b2, ins, slats, hooks, brk), 'chassis', ex=(.9, -.05, 0), asm='body')
+    yr = (op[0][1] + op[1][1]) / 2; P('radar-sensor', J(rbox(.040, .095, .115, .012, 3, 'gloss').t(BU['x'] - .016, yr, 0), box(.030, .115, .145, .006, 'plastic').t(BU['x'] - .045, yr, 0), box(.03, .06, .06, .004, 'frame').t(BU['x'] - .072, yr, 0)), 'chassis', ex=(1.25, -.05, 0), asm='body')
     def fogl():
         F = BU['fog']; zc = [sum(p[0] for p in F) / 4, sum(p[1] for p in F) / 4]; wz = max(p[0] for p in F) - min(p[0] for p in F); zz = [zc[0] - .06, zc[0] + .06] if wz > .19 else [zc[0]]
         back = extr(rpoly(inset(ccw(F), -.012), .03), bx(zc[0]) - .13, bx(zc[0]) - .12, 'x', 0, 'gloss')

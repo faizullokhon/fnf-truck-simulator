@@ -46,16 +46,17 @@ async function fetchParts(name: string, onPct: (p: number) => void, size: number
     const prims: RawPart['prims'] = []; inv.makeTranslation(-node.p[0], -node.p[1], -node.p[2]);
     o.traverse((c) => {
       if (!(c instanceof THREE.Mesh)) return;
-      const src = c.geometry as THREE.BufferGeometry; let geo = shared.get(src.uuid);
+      // Two parts can share one shape and still stand in different places, so the place is part of the key.
+      M.multiplyMatrices(inv, c.matrixWorld); const src = c.geometry as THREE.BufferGeometry, key = src.uuid + M.elements.map((x) => x.toFixed(5)).join(); let geo = shared.get(key);
       if (!geo) {
         // Undo quantisation so that every part is in metres around its own pivot.
-        geo = new THREE.BufferGeometry(); M.multiplyMatrices(inv, c.matrixWorld); const p = src.getAttribute('position'), a = new Float32Array(p.count * 3), v = new THREE.Vector3();
+        geo = new THREE.BufferGeometry(); const p = src.getAttribute('position'), a = new Float32Array(p.count * 3), v = new THREE.Vector3();
         for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(M); a[i * 3] = v.x; a[i * 3 + 1] = v.y; a[i * 3 + 2] = v.z; }
-        geo.setAttribute('position', new THREE.BufferAttribute(a, 3)); geo.setAttribute('normal', src.getAttribute('normal')); geo.setIndex(src.getIndex());
+        geo.setAttribute('position', new THREE.BufferAttribute(a, 3)); geo.setAttribute('normal', src.getAttribute('normal')); geo.setIndex(src.getIndex()!.clone()); // its own copy: the click test sorts this list in place, and the file shares lists between parts
         // Baked ambient occlusion, softened so that the engine bay stays readable.
         const col = src.getAttribute('color'), ao = new Uint8Array(p.count * 3).fill(255); if (col) for (let i = 0; i < p.count; i++) ao.fill(255 * (0.3 + 0.7 * Math.pow(col.getX(i), 0.8)), i * 3, i * 3 + 3); geo.setAttribute('color', new THREE.BufferAttribute(ao, 3, true));
         const uv = src.getAttribute('uv'); if (uv) geo.setAttribute('uv', uv);
-        geo.computeBoundingSphere(); geo.computeBoundingBox(); shared.set(src.uuid, geo);
+        geo.computeBoundingSphere(); geo.computeBoundingBox(); shared.set(key, geo);
       }
       prims.push({ geo, mat: ((c.material as THREE.Material).name || 'steel').replace(/\.\d+$/, '') });
     });

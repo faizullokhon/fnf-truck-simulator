@@ -4,7 +4,9 @@ export type T = readonly [en: string, ru: string];
 
 export type SystemId =
   | 'engine' | 'cooling' | 'fuel' | 'intake' | 'electrical' | 'steering' | 'brakes' | 'suspension'
-  | 'driveline' | 'aftertreatment' | 'wheels' | 'coupling' | 'cabin' | 'body';
+  | 'driveline' | 'aftertreatment' | 'wheels' | 'coupling' | 'cabin' | 'body' | 'trailer';
+/** What stands on the floor: the tractor, or the 53 ft trailer on its own. */
+export type Rig = 'truck' | 'trailer';
 
 /** v = location confirmed in a manufacturer manual, r = representative, s = simplified geometry. */
 export type Status = 'v' | 'r' | 's';

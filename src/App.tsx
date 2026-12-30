@@ -12,6 +12,9 @@ import { AccuracyPanel, ProgressPanel } from './ui/ProgressPanel';
 import { HelpPanel } from './ui/HelpPanel';
 import { FleetPanel } from './ui/FleetPanel';
 import { VinPanel } from './ui/VinPanel';
+import { WearPanel } from './ui/WearPanel';
+import { PretripPanel } from './ui/PretripPanel';
+import { SpecsPanel } from './ui/SpecsPanel';
 import { StartPanel } from './ui/StartPanel';
 import { TourPanel } from './ui/TourPanel';
 import { TOURS } from './data/tours';
@@ -33,7 +36,7 @@ export default function App() {
       if (e.key === 'Escape' && learn) { if (s.tour) s.startTour(null); else if (s.hiw) s.startHiw(null); else if (s.sel) s.select(null); return; }
       if (e.key === '/') { e.preventDefault(); s.set({ leftOpen: true }); document.querySelector<HTMLInputElement>('nav.left input')?.focus(); return; } if (s.walk) return;
       if (s.tour && e.key === 'ArrowRight') { const n = TOURS.find((x) => x.id === s.tour!.id)!.stops.length; if (s.tour.i < n - 1) s.startTour(s.tour.id, s.tour.i + 1); return; } if (s.tour && e.key === 'ArrowLeft') { if (s.tour.i > 0) s.startTour(s.tour.id, s.tour.i - 1); return; }
-      if (e.key === 'Delete' && learn) s.hidePart(); else if (e.code === 'KeyH') s.set({ hood: !s.hood }); else if (e.code === 'KeyX' && free) s.set({ xray: !s.xray, explodeScope: null }); else if (e.code === 'KeyL' && learn) s.set({ labels: !s.labels }); else if (e.code === 'KeyR') s.reset(); else if (e.code === 'KeyC') s.goView(s.view.id === 'cabin' ? 'start' : 'cabin');
+      if (e.key === 'Delete' && learn) s.hidePart(); else if (e.code === 'KeyH') { if (s.rig === 'truck') s.set({ hood: !s.hood }); } else if (e.code === 'KeyX' && free) s.set({ xray: !s.xray, explodeScope: null }); else if (e.code === 'KeyL' && learn) s.set({ labels: !s.labels }); else if (e.code === 'KeyR') s.reset(); else if (e.code === 'KeyC' && s.rig === 'truck') s.goView(s.view.id === 'cabin' ? 'start' : 'cabin');
     }; window.addEventListener('keydown', f); return () => window.removeEventListener('keydown', f);
   }, []);
   return (
@@ -44,7 +47,7 @@ export default function App() {
         {show && <aside className={`right ${tall ? 'tall' : ''}`} aria-live="off" key={learn ? (hiw ? 'hiw' : onTour ? 'tour' : sel?.id ?? 'start') : mode}>
           <button className="grip" aria-label={tall ? t(['Make the panel smaller', 'Уменьшить панель']) : t(['Make the panel bigger', 'Увеличить панель'])} onClick={() => setTall(!tall)}>{tall ? <ChevronDown size={18} /> : <ChevronUp size={18} />}</button>
           {learn && hiw && <><PanelHead title={t(FLOWS.find((f) => f.id === hiw.id)!.name)} onClose={() => useApp.getState().startHiw(null)} /><HiwPlayer /></>}
-          {learn && !hiw && sel && (onTour ? <TourPanel /> : <PartPanel />)}{learn && !hiw && !sel && start && <StartPanel />}{mode === 'help' && <HelpPanel />}{mode === 'fleet' && <FleetPanel />}{mode === 'vin' && <VinPanel />}
+          {learn && !hiw && sel && (onTour ? <TourPanel /> : <PartPanel />)}{learn && !hiw && !sel && start && <StartPanel />}{mode === 'help' && <HelpPanel />}{mode === 'fleet' && <FleetPanel />}{mode === 'vin' && <VinPanel />}{mode === 'wear' && <WearPanel />}{mode === 'pretrip' && <PretripPanel />}{mode === 'specs' && <SpecsPanel />}
           {(mode === 'find' || mode === 'name' || mode === 'symptom' || mode === 'vocab') && <QuizPanel kind={mode} />}
           {mode === 'exam' && <ExamPanel />}{mode === 'call' && <CallPanel />}{mode === 'estimate' && <EstimatePanel />}{mode === 'progress' && <ProgressPanel />}{mode === 'accuracy' && <AccuracyPanel />}
         </aside>}

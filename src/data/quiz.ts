@@ -1,6 +1,6 @@
 import type { Component, SystemId, T } from '../types';
 import type { Progress } from '../store';
-import { COMPONENTS, comp, low } from './components';
+import { COMPONENTS, comp, low, rigOf } from './components';
 import { SAFETY, SLANG } from './training';
 
 export type QKind = 'find' | 'name' | 'symptom' | 'purpose' | 'vocab' | 'safety';
@@ -8,8 +8,8 @@ export interface Question { kind: QKind; id: string; q: T; big?: T; options: { k
 
 export const shuffle = <X,>(a: readonly X[]): X[] => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 /** Parts too small, hidden or generic to be a fair "point at it" question. */
-const SKIP = new Set(['cab-floor', 'cab-shell', 'dashboard', 'cabinet', 'overhead-console', 'sleeper-window', 'brake-spider', 'ps-hose', 'bushing', 'wheel-stud', 'ground-connection', 'fifth-wheel-switch', 'pedals', 'steering-column', 'hood-hinge', 'reflective-tape', 'ssam', 'crank-sensor', 'oil-pressure-sensor']);
-const INSIDE = new Set(['air-filter', 'brake-shoe', 'brake-pad', 'camshaft', 'clutch', 'connecting-rod', 'crankshaft', 'cylinder-liner', 'diff-gears', 'doc', 'dpf', 'flywheel', 'fuel-injector', 'kingpin', 'piston', 'scr', 'transmission-gears', 'turbo-rotor', 'valve', 'wheel-bearing', 'wheel-seal']);
+const SKIP = new Set(['cab-floor', 'cab-shell', 'dashboard', 'cabinet', 'overhead-console', 'sleeper-window', 'brake-spider', 'ps-hose', 'bushing', 'wheel-stud', 'ground-connection', 'fifth-wheel-switch', 'pedals', 'steering-column', 'hood-hinge', 'reflective-tape', 'ssam', 'crank-sensor', 'oil-pressure-sensor', 'trailer-tape', 'trailer-floor', 'trailer-bushing', 'trailer-u-bolt', 'trailer-air-line']);
+const INSIDE = new Set(['air-filter', 'brake-shoe', 'brake-pad', 'camshaft', 'clutch', 'connecting-rod', 'crankshaft', 'cylinder-liner', 'diff-gears', 'doc', 'dpf', 'flywheel', 'fuel-injector', 'kingpin', 'piston', 'scr', 'transmission-gears', 'turbo-rotor', 'valve', 'wheel-bearing', 'wheel-seal', 'trailer-bearing', 'trailer-seal', 'trailer-shoe', 'trailer-cam', 'trailer-abs']);
 const CABIN = new Set(COMPONENTS.filter((c) => c.sys === 'cabin' && c.id !== 'apu').map((c) => c.id));
 export const FINDABLE = COMPONENTS.filter((c) => !SKIP.has(c.id) && !INSIDE.has(c.id) && !CABIN.has(c.id));
 const NAMEABLE = COMPONENTS.filter((c) => !SKIP.has(c.id) && !CABIN.has(c.id));
@@ -23,11 +23,12 @@ export function pickNext(pool: Component[], p: Progress, last: string[], sys?: S
 const others = (c: Component, n: number, ok: (x: Component) => boolean = () => true) => { const same = shuffle(COMPONENTS.filter((x) => x.sys === c.sys && x.id !== c.id && ok(x))), far = shuffle(COMPONENTS.filter((x) => x.sys !== c.sys && ok(x))); return [...same, ...far].slice(0, n); };
 const whyPart = (c: Component): T => [`${c.name[0]}: ${c.purpose[0]}. ${c.location[0]}.`, `${c.name[1]}: ${c.purpose[1]}. ${c.location[1]}.`];
 
-export function make(kind: QKind, p: Progress, last: string[] = [], sys?: SystemId | null): Question {
+/** `truckOnly` keeps questions that are answered on the 3D model on one vehicle, as in the exam. */
+export function make(kind: QKind, p: Progress, last: string[] = [], sys?: SystemId | null, truckOnly = false): Question {
   if (kind === 'safety') { const c = SAFETY.filter((x) => !last.includes(x.id)), s = shuffle(c.length ? c : SAFETY)[0]; return { kind, id: s.id, q: s.q, options: shuffle(s.a).map((a, i) => ({ key: String(i), t: a.t, ok: a.ok, why: a.why })), critical: true, why: s.a.find((a) => a.ok)!.why }; }
   if (kind === 'vocab' && Math.random() < 0.35 && !sys) { const c = SLANG.filter((x) => !last.includes('slang:' + x.term)), s = shuffle(c)[0], o = shuffle([s, ...shuffle(SLANG.filter((x) => x !== s)).slice(0, 3)]); return { kind, id: 'slang:' + s.term, q: ['What does this trucking word mean?', 'Что значит это слово?'], big: [s.term, s.term], options: o.map((x) => ({ key: x.term, t: [x.en, `${x.ru} · ${x.en}`] as const, ok: x === s })), why: [`“${s.term}” = ${s.en}`, `«${s.term}» = ${s.ru}`] }; }
-  const c = pickNext(kind === 'find' ? FINDABLE : kind === 'name' ? NAMEABLE : COMPONENTS, p, last, sys);
-  if (kind === 'find') return { kind, id: c.id, q: ['Click this part on the truck', 'Нажмите на эту деталь на грузовике'], big: c.name, options: [], why: whyPart(c) };
+  const on3d = kind === 'find' ? FINDABLE : kind === 'name' ? NAMEABLE : null, c = pickNext(on3d ? (truckOnly ? on3d.filter((x) => rigOf(x.id) === 'truck') : on3d) : COMPONENTS, p, last, sys);
+  if (kind === 'find') return { kind, id: c.id, q: rigOf(c.id) === 'trailer' ? ['Click this part on the trailer', 'Нажмите на эту деталь на прицепе'] : ['Click this part on the truck', 'Нажмите на эту деталь на грузовике'], big: c.name, options: [], why: whyPart(c) };
   if (kind === 'name') return { kind, id: c.id, q: ['What is the blue part called?', 'Как называется синяя деталь?'], options: shuffle([c, ...others(c, 3)]).map((x) => ({ key: x.id, t: x.name, ok: x === c })), why: whyPart(c) };
   if (kind === 'symptom') { const s = shuffle(c.symptoms)[0], bad = others(c, 3, (x) => x.sys !== c.sys && !x.symptoms.some((y) => y[0] === s[0]) && !c.related.includes(x.id)); return { kind, id: c.id, q: ['A driver says this. Which part could be involved?', 'Водитель говорит это. Какая деталь может быть причиной?'], big: [`“${s[0]}”`, `«${s[1]}»\n“${s[0]}”`], options: shuffle([c, ...bad]).map((x) => ({ key: x.id, t: x.name, ok: x === c })), why: [`This can come from the ${low(c.name[0])}. It is a lead, not a diagnosis.`, `Причиной может быть: ${low(c.name[1])}. Это версия, а не диагноз.`] }; }
   if (kind === 'purpose') return { kind, id: c.id, q: ['What does this part do?', 'Для чего нужна эта деталь?'], big: c.name, options: shuffle([c, ...others(c, 3)]).map((x) => ({ key: x.id, t: x.purpose, ok: x === c })), why: whyPart(c) };

@@ -1,4 +1,4 @@
-import type { Component, FamilyId, LampId, Status, SystemId, T } from '../types';
+import type { Component, FamilyId, LampId, Rig, Status, SystemId, T } from '../types';
 
 // The database is plain text so that a trainer can edit it without touching code.
 const files = import.meta.glob('./components/*.txt', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
@@ -25,9 +25,11 @@ export function parseComponents(text: string): Component[] {
   });
 }
 
-const order = ['engine', 'cooling', 'fuel_intake', 'electrical_steering', 'brakes', 'suspension_driveline', 'aftertreatment_wheels', 'coupling_cabin', 'body'];
+const order = ['engine', 'cooling', 'fuel_intake', 'electrical_steering', 'brakes', 'suspension_driveline', 'aftertreatment_wheels', 'coupling_cabin', 'body', 'trailer'];
 export const COMPONENTS: Component[] = order.flatMap((n) => parseComponents(files[`./components/${n}.txt`]));
 export const BY_ID: Record<string, Component> = Object.fromEntries(COMPONENTS.map((c) => [c.id, c]));
+/** Which vehicle a part belongs to. */
+export const rigOf = (id: string): Rig => (BY_ID[id]?.sys === 'trailer' ? 'trailer' : 'truck');
 export const comp = (id: string): Component => BY_ID[id];
 
 /** Lower case for use inside a sentence. Abbreviations (CB, DPF, DT12) and single letters (U-bolt, S-cam) keep their capitals. */

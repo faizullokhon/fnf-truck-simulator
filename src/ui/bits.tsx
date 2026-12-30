@@ -1,8 +1,9 @@
 import { useState, type ReactNode } from 'react';
 import { Check, Link2, X } from 'lucide-react';
 import { canLink, linkTo } from '../link';
-import { useApp } from '../store';
-import { LAMPS } from '../data/reference';
+import { useApp, type State } from '../store';
+import { rigOf } from '../data/components';
+import { LAMPS, SOURCES } from '../data/reference';
 import type { LampId, T } from '../types';
 
 export const useT = () => { const lang = useApp((s) => s.lang); return (x: T) => x[lang === 'ru' ? 1 : 0]; };
@@ -27,6 +28,12 @@ export const mins = (s: number) => (s >= 3600 ? `${Math.floor(s / 3600)} h ${Mat
 /** Two or three choices that switch what is shown below. */
 export function Seg({ items, value, onChange, className = '' }: { items: readonly (readonly [string, T])[]; value: string; onChange: (v: string) => void; className?: string }) {
   const t = useT(); return <div className={`seg ${className}`} role="tablist">{items.map(([k, n]) => <button key={k} role="tab" aria-selected={value === k} onClick={() => onChange(k)}>{t(n)}</button>)}</div>;
+}
+/** Shows a part from a reference page. The page stays open, and the truck or the trailer rolls in by itself. */
+export const showPart = (id: string, inst?: string, more: Partial<State> = {}) => useApp.setState((s) => ({ rig: rigOf(id), sel: { id, inst: inst ?? null }, focusN: s.focusN + 1, ...more }));
+/** Linked list of the documents a page is based on. */
+export function Src({ ids }: { ids: readonly string[] }) {
+  const t = useT(); return <section className="sec text-[13px] text-[var(--mut)]"><b className="font-[600] text-[var(--ink)]">{t(['Based on', 'На основе'])}:</b> {ids.map((k, n) => { const x = SOURCES.find((y) => y.id === k)!; return <span key={k}>{n > 0 && '; '}<a className="link" href={x.url} target="_blank" rel="noreferrer">{x.title}</a></span>; })}. {t(['A qualified technician should review this page before you use it with drivers.', 'Перед работой с водителями страницу должен проверить квалифицированный механик.'])}</section>;
 }
 /** Copies an address that opens this part, problem or tour on the same truck. */
 export function CopyLink({ what, button }: { what: Parameters<typeof linkTo>[0]; button?: boolean }) {

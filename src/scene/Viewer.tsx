@@ -6,8 +6,8 @@ import * as THREE from 'three';
 import { create } from 'zustand';
 import { useApp, type Quality, type State } from '../store';
 import { BY_ID } from '../data/components';
-import { EXPLODE, VIEWS } from '../data/trucks';
-import { GEN } from '../data/fleet';
+import { EXPLODE, START as CAM, viewsOf } from '../data/trucks';
+import { GEN, GENERATIONS } from '../data/fleet';
 import { FLOWS } from '../data/flows';
 import { EffectLayer, FlowLayer } from './flow';
 import { loadParts } from './loadModel';
@@ -19,14 +19,18 @@ export const walkKeys = new Set<string>();
 
 /** Width the open panel takes from the side of the canvas; 0 when it sits below the truck (portrait phones and tablets). Matches index.css. */
 const sidePanel = () => { const w = window.innerWidth; return w > 1340 ? 372 : w > 1023 ? 326 : window.innerHeight > w ? 0 : w > 767 ? 326 : w * 0.52; };
-const START = { pos: new THREE.Vector3(6.6, 2.35, -6.2), target: new THREE.Vector3(-1.7, 1.55, 0) };
+/** First camera of what stands on the floor now. */
+/** On an upright phone the long trailer is seen more from the end, or its ends would be cut off. */
+const START = { get pos() { const r = useApp.getState().rig; return new THREE.Vector3(...(r === 'trailer' && window.innerWidth < window.innerHeight * 0.75 ? CAM.narrow : CAM[r]).pos); }, get target() { return new THREE.Vector3(...CAM[useApp.getState().rig].target); } };
+/** Which vehicle the last picture showed. After a change the camera starts fresh instead of staying where it was. */
+let shown: string | null = null;
 const FOV = { orbit: 36, walk: 58, cabin: 68 };
 type CamMode = keyof typeof FOV;
 /** Changing quality rebuilds the canvas, so the camera is kept here and put back where the learner left it. */
 let keep: { pos: THREE.Vector3; target: THREE.Vector3; fov: number; mode: CamMode; yaw: number; pitch: number } | null = null;
 
 function Stage({ level }: { level: Exclude<Quality, 'auto'> }) {
-  const lone = useApp((s) => (!!s.explodeScope && s.explodeScope !== 'all') || s.isolate === 'part');
+  const lone = useApp((s) => (!!s.explodeScope && s.explodeScope !== 'all') || s.isolate === 'part'), trailer = useApp((s) => s.rig === 'trailer');
   const scene = useThree((s) => s.scene);
   const floor = useMemo(() => {
     const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d')!; g.fillStyle = '#4b5158'; g.fillRect(0, 0, 1024, 1024); g.strokeStyle = 'rgba(255,255,255,.07)'; g.lineWidth = 1.5; for (let i = 0; i <= 32; i++) { const k = i * 32; g.beginPath(); g.moveTo(k, 0); g.lineTo(k, 1024); g.moveTo(0, k); g.lineTo(1024, k); g.stroke(); }
@@ -45,11 +49,11 @@ function Stage({ level }: { level: Exclude<Quality, 'auto'> }) {
         <Lightformer form="rect" intensity={1.1} position={[-15, 5, 0]} rotation-y={Math.PI / 2} scale={[9, 4, 1]} />
         <Lightformer form="rect" intensity={0.5} color="#8d9299" position={[0, -5, 0]} rotation-x={-Math.PI / 2} scale={[20, 12, 1]} />
       </Environment>
-      <directionalLight position={[5, 11, -6.5]} intensity={1.5} castShadow={level !== 'low'} shadow-mapSize={level === 'high' ? [3072, 3072] : [1536, 1536]} shadow-camera-left={-9} shadow-camera-right={8} shadow-camera-top={7} shadow-camera-bottom={-7} shadow-camera-near={2} shadow-camera-far={24} shadow-bias={-0.0004} shadow-normalBias={0.03} shadow-radius={5} />
+      <directionalLight position={[5, 11, -6.5]} intensity={1.5} castShadow={level !== 'low'} shadow-mapSize={level === 'high' ? [3072, 3072] : [1536, 1536]} shadow-camera-left={-11} shadow-camera-right={8} shadow-camera-top={7} shadow-camera-bottom={-7} shadow-camera-near={2} shadow-camera-far={24} shadow-bias={-0.0004} shadow-normalBias={0.03} shadow-radius={5} />
       <directionalLight position={[-6, 6, 8]} intensity={0.55} />
       <hemisphereLight args={['#e6edf5', '#3a3f46', 0.35]} />
       <mesh rotation-x={-Math.PI / 2} position={[-3, 0, 0]} receiveShadow><planeGeometry args={[40, 40]} /><meshStandardMaterial map={floor} transparent depthWrite={false} roughness={0.86} metalness={0} envMapIntensity={0.25} /></mesh>
-      <mesh rotation-x={-Math.PI / 2} position={[-3.05, 0.002, 0]} renderOrder={1} visible={!lone}><planeGeometry args={[11.4, 4.3]} /><meshBasicMaterial map={contact} transparent opacity={0.72} depthWrite={false} /></mesh>
+      <mesh rotation-x={-Math.PI / 2} position={[-3.05, 0.002, 0]} renderOrder={1} visible={!lone} scale={trailer ? [1.62, 1.08, 1] : 1}><planeGeometry args={[11.4, 4.3]} /><meshBasicMaterial map={contact} transparent opacity={0.72} depthWrite={false} /></mesh>
     </>
   );
 }
@@ -88,8 +92,16 @@ function Rig({ model, level, setLevel }: { model: TruckModel; level: Exclude<Qua
     const cab = ps[0].node.asm === 'cabin' && ps[0].id !== 'apu'; fly(v.pos, v.target, 'orbit', cab ? 1.1 : 0.95);
   };
 
+  const lit = (s: State) => { model.setOccluders([]); const ps = model.parts.filter((p) => s.glow.includes(p.id)); if (ps.length) frame(model.worldBox(ps), new THREE.Vector3(0.62, 0.5, ps.reduce((a, p) => a + p.center.z, 0) > 0.4 * ps.length ? 1 : -1)); };
+  const toView = (s: State) => {
+    const v = viewsOf(s.rig).find((x) => x.id === s.view.id);
+    if (!v) fly(stepBack(START.pos, START.target), START.target); else if (v.cabin) { const d = new THREE.Vector3(...v.target).sub(CAB_HEAD); fly(CAB_HEAD, CAB_HEAD.clone().add(d.normalize()), 'cabin', 1.3, () => { const e = new THREE.Euler().setFromQuaternion(cam.quaternion, 'YXZ'); R.current.yaw = e.y; R.current.pitch = e.x; }); } else { const g = new THREE.Vector3(...v.target); fly(stepBack(new THREE.Vector3(...v.pos), g), g); }
+  };
+
   useEffect(() => {
-    scene.add(model.root, flow.root, fx.root, lamp); let s0 = useApp.getState(); model.apply(s0); { const k = keep, r = R.current; cam.position.copy(k?.pos ?? stepBack(START.pos, START.target)); cam.fov = k?.fov ?? FOV.orbit; cam.updateProjectionMatrix(); if (k) { r.mode = k.mode; r.yaw = k.yaw; r.pitch = k.pitch; } if (orbit.current) { orbit.current.target.copy(k?.target ?? START.target); orbit.current.enabled = r.mode === 'orbit'; if (r.mode === 'orbit') orbit.current.update(); } if (s0.hiw) flow.setSystem(s0.hiw.id); fx.set(s0.effects); }
+    scene.add(model.root, flow.root, fx.root, lamp); let s0 = useApp.getState(); model.apply(s0); const fresh = shown !== null && shown !== s0.rig; shown = s0.rig; if (fresh) keep = null; { const k = keep, r = R.current; cam.position.copy(k?.pos ?? stepBack(START.pos, START.target)); cam.fov = k?.fov ?? FOV.orbit; cam.updateProjectionMatrix(); if (k) { r.mode = k.mode; r.yaw = k.yaw; r.pitch = k.pitch; } if (orbit.current) { orbit.current.target.copy(k?.target ?? START.target); orbit.current.enabled = r.mode === 'orbit'; if (r.mode === 'orbit') orbit.current.update(); } if (s0.hiw) flow.setSystem(s0.hiw.id); fx.set(s0.effects); }
+    // A part, an animation or a problem on the other vehicle was opened: go to it now that this vehicle is here.
+    if (fresh) { if (s0.hiw) whole(FLOWS.find((f) => f.id === s0.hiw!.id)!); else if (s0.sel) focus(s0, s0.sel.id, s0.sel.inst, true); else if (s0.glow.length) lit(s0); else if (s0.view.id !== 'start') toView(s0); }
     const un = useApp.subscribe((s) => {
       const o = s0; s0 = s; R.current.dirty = true;
       if (s.sel !== o.sel && !s.sel) model.setOccluders([]);
@@ -99,13 +111,12 @@ function Rig({ model, level, setLevel }: { model: TruckModel; level: Exclude<Qua
       if (s.effects !== o.effects) fx.set(s.effects);
       if (s.explodeScope !== o.explodeScope && s.explodeScope) { const e = EXPLODE.find((x) => x.id === s.explodeScope)!; model.setOccluders([]); frame(model.explodedBox(e.id), new THREE.Vector3(...e.pos).sub(new THREE.Vector3(...e.target))); }
       model.apply(s);
-      if (s.glow.length && !s.sel && (s.glow !== o.glow || o.sel)) { model.setOccluders([]); const ps = model.parts.filter((p) => s.glow.includes(p.id)); frame(model.worldBox(ps), new THREE.Vector3(0.62, 0.5, ps.reduce((a, p) => a + p.center.z, 0) > 0.4 * ps.length ? 1 : -1)); }
+      if (s.glow.length && !s.sel && (s.glow !== o.glow || o.sel)) lit(s);
       if (s.focusN !== o.focusN && s.sel) { focus(s, s.sel.id, s.sel.inst, true); }
       if (s.isolate !== o.isolate && s.sel && s.isolate !== 'system') { model.setOccluders([]); focus(s, s.sel.id, s.sel.inst, false); }
       if (s.isolate === 'system' && s.isolateSys && (s.isolateSys !== o.isolateSys || o.isolate !== 'system')) { frame(model.worldBox(model.parts.filter((p) => p.sys === s.isolateSys && !p.node.int)), new THREE.Vector3(0.75, 0.5, -1)); }
       if (s.view !== o.view) {
-        model.setOccluders([]); model.apply(s); const v = VIEWS.find((x) => x.id === s.view.id);
-        if (!v) fly(stepBack(START.pos, START.target), START.target); else if (v.cabin) { const d = new THREE.Vector3(...v.target).sub(CAB_HEAD); fly(CAB_HEAD, CAB_HEAD.clone().add(d.normalize()), 'cabin', 1.3, () => { const e = new THREE.Euler().setFromQuaternion(cam.quaternion, 'YXZ'); R.current.yaw = e.y; R.current.pitch = e.x; }); } else { const g = new THREE.Vector3(...v.target); fly(stepBack(new THREE.Vector3(...v.pos), g), g); }
+        model.setOccluders([]); model.apply(s); if (s.rig === o.rig) toView(s);
       }
       if (s.walk !== o.walk) { if (s.walk) { const p = new THREE.Vector3(4.6, 1.72, -4.2); fly(p, new THREE.Vector3(0.6, 1.5, 0).sub(p).normalize().add(p), 'walk', 1.1, () => { const e = new THREE.Euler().setFromQuaternion(cam.quaternion, 'YXZ'); R.current.yaw = e.y; R.current.pitch = e.x; }); } else if (R.current.mode === 'walk' && s.view === o.view && s.focusN === o.focusN) { const d = cam.getWorldDirection(new THREE.Vector3()); fly(cam.position.clone(), cam.position.clone().addScaledVector(d, 4)); } }
       invalidate();
@@ -163,7 +174,7 @@ function Rig({ model, level, setLevel }: { model: TruckModel; level: Exclude<Qua
     const side = sidePanel(), tx = s.rightOpen ? side / 2 : 0, ty = s.rightOpen && !side ? size.height * 0.28 : 0; if (Math.abs(r.ox - tx) + Math.abs(r.oy - ty) > 0.5) { r.ox += (tx - r.ox) * Math.min(1, dt * 9); r.oy += (ty - r.oy) * Math.min(1, dt * 9); if (Math.abs(r.ox - tx) + Math.abs(r.oy - ty) <= 0.5) { r.ox = tx; r.oy = ty; } cam.setViewOffset(size.width, size.height, r.ox, r.oy, size.width, size.height); busy = true; r.dirty = true; }
     if (model.prepare(4)) busy = true; const moving = model.update(dt, s); if (moving) { busy = true; r.dirty = true; } if (flow.update(dt, s)) busy = true; if (fx.update(dt, size.height)) busy = true;
     if (moving || r.up < 3) { gl.shadowMap.needsUpdate = true; r.up++; }
-    const near = cam.position.distanceTo(new THREE.Vector3(THREE.MathUtils.clamp(cam.position.x, -7.3, 1.2), THREE.MathUtils.clamp(cam.position.y, 0.5, 3), THREE.MathUtils.clamp(cam.position.z, -1.1, 1.1))); lamp.position.copy(cam.position).add(new THREE.Vector3(0, 0.25, 0)); lamp.intensity = r.mode === 'cabin' ? 3.2 : 5 * Math.max(0, 1 - near / 5);
+    const tr = s.rig === 'trailer', near = cam.position.distanceTo(new THREE.Vector3(THREE.MathUtils.clamp(cam.position.x, tr ? -11 : -7.3, tr ? 5 : 1.2), THREE.MathUtils.clamp(cam.position.y, 0.5, 3), THREE.MathUtils.clamp(cam.position.z, -1.1, 1.1))); lamp.position.copy(cam.position).add(new THREE.Vector3(0, 0.25, 0)); lamp.intensity = r.mode === 'cabin' ? 3.2 : 5 * Math.max(0, 1 - near / 5);
     // Frame timing while animating; on "Auto" the quality steps down when the machine is slow.
     if (busy && dt0 < 0.5) { r.frames++; r.clock += dt0; if (r.clock > 1) { const fps = r.frames / r.clock; useOverlay.setState({ fps: Math.round(fps) }); r.frames = r.clock = 0; if (s.quality === 'auto' && s.ready) { r.slow = fps < 26 ? r.slow + 1 : 0; if (r.slow >= 2 && level !== 'low') { r.slow = 0; setLevel(level === 'high' ? 'medium' : 'low'); } } } }
     if (r.dirty) { r.dirty = false; r.rest = 0.16; if (!useOverlay.getState().moving) useOverlay.setState({ moving: true }); }
@@ -171,7 +182,7 @@ function Rig({ model, level, setLevel }: { model: TruckModel; level: Exclude<Qua
     if (r.dirty || r.rest > 0) busy = true; if (busy) invalidate();
   });
   useEffect(() => { R.current.dirty = true; if (cam.view?.enabled) cam.setViewOffset(size.width, size.height, R.current.ox, R.current.oy, size.width, size.height); invalidate(); }, [size, level, invalidate, cam]);
-  useEffect(() => { window.__sim = { model, cam, app: useApp, overlay: useOverlay, R: R.current, gl }; }, [model, cam, gl]);
+  useEffect(() => { window.__sim = { model, cam, app: useApp, overlay: useOverlay, R: R.current, gl, trucks: GENERATIONS.map((g) => [g.id, g.years[0], g.body]) }; }, [model, cam, gl]);
   return <OrbitControls ref={orbit as never} makeDefault enableDamping dampingFactor={0.12} minDistance={0.12} maxDistance={26} maxPolarAngle={Math.PI * 0.97} zoomSpeed={0.9} onChange={() => { R.current.dirty = true; }} />;
 }
 
@@ -190,11 +201,11 @@ class Boundary extends ReactComponent<{ children: ReactNode }, { err: string | n
 export default function Viewer() {
   const quality = useApp((s) => s.quality); const [model, setModel] = useState<TruckModel | null>(null); const [auto, setAuto] = useState<Exclude<Quality, 'auto'>>(() => (window.innerWidth < 1024 ? 'low' : 'medium')); const level = quality === 'auto' ? auto : quality; const dpr = level === 'low' ? 1 : level === 'medium' ? Math.min(1.5, window.devicePixelRatio) : Math.min(2, window.devicePixelRatio);
   useEffect(() => { useOverlay.setState({ level }); }, [level]);
-  const body = useApp((s) => GEN[s.gen].body);
+  const body = useApp((s) => (s.rig === 'trailer' ? 'trailer' : GEN[s.gen].body));
   // The shared chassis, engine and cabin load once. A truck change only fetches its own hood, grille, lamps, bumper and roof (about 0.5 MB).
   useEffect(() => {
     let live = true; const first = !useApp.getState().ready; useApp.setState({ swapping: !first });
-    Promise.all([loadParts('common', (p) => live && first && useApp.setState({ loadPct: p })), loadParts(body, undefined, 0.55e6)]).then(([common, own]) => { if (!live) return; setModel(new TruckModel(common, own)); useApp.setState({ ready: true, swapping: false }); }).catch((e: Error) => { console.error(e); if (live) useApp.setState(first ? { error: e.message } : { swapping: false, notice: ['This truck did not load. Check the connection and pick it again.', 'Этот грузовик не загрузился. Проверьте связь и выберите снова.'] }); });
+    Promise.all([body === 'trailer' ? [] : loadParts('common', (p) => live && first && useApp.setState({ loadPct: p })), loadParts(body, (p) => live && first && body === 'trailer' && useApp.setState({ loadPct: p }), body === 'trailer' ? 1.3e6 : 0.55e6)]).then(([common, own]) => { if (!live) return; setModel(new TruckModel(common, own)); useApp.setState({ ready: true, swapping: false }); }).catch((e: Error) => { console.error(e); if (live) useApp.setState(first ? { error: e.message } : { swapping: false, ...(body === 'trailer' ? { rig: 'truck' as const } : {}), notice: body === 'trailer' ? ['The trailer did not load. Check the connection and open it again.', 'Прицеп не загрузился. Проверьте связь и откройте снова.'] : ['This truck did not load. Check the connection and pick it again.', 'Этот грузовик не загрузился. Проверьте связь и выберите снова.'] }); });
     return () => { live = false; };
   }, [body]);
   return (

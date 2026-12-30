@@ -368,3 +368,13 @@ s: APU will not start = APU не запускается ; Blows warm = Дует 
 c: Weak batteries = Слабые АКБ ; Overdue service = Просрочено ТО ; Low refrigerant = Мало фреона
 r: battery, sleeper-berth, hvac-control
 w: battery
+# front-camera | cabin | v* | wiring | Windshield safety camera | Камера безопасности на лобовом
+t: multipurpose camera, MPC, lane camera | lane camera
+l: Top of the windshield, in the middle = Вверху лобового стекла, посередине
+p: Sees the lane lines and helps the radar = Видит линии разметки и помогает радару
+h: It warns when the truck leaves its lane. On newer trucks it also reads speed signs = Предупреждает, когда грузовик уходит с полосы. На новых читает и знаки скорости
+f: Lane warnings stop. Driving is still possible with full attention = Предупреждения о полосе пропадают. Ехать можно, но с полным вниманием
+s: Lane departure warning not available = Система полосы недоступна ; Warnings in the wrong moment = Предупреждает не вовремя
+c: Dirty or cracked windshield = Грязное или треснутое стекло ; Windshield replaced without calibration = Стекло заменили без калибровки ; Something mounted in front of it = Что-то закреплено перед ней
+r: windshield, radar-sensor, dash-camera
+w: none

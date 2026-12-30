@@ -1,11 +1,15 @@
 import { create } from 'zustand';
-import type { Lang, LampId, T } from './types';
-import { COMPONENTS } from './data/components';
+import type { Lang, LampId, Rig, T } from './types';
+import { COMPONENTS, rigOf } from './data/components';
+import { FLOWS } from './data/flows';
 import { GEN } from './data/fleet';
+import { ISSUES } from './data/issues';
 import { TOURS } from './data/tours';
 import { PARKED, type Gauges } from './scene/cluster';
 
-export type Mode = 'learn' | 'find' | 'name' | 'symptom' | 'vocab' | 'call' | 'estimate' | 'exam' | 'progress' | 'accuracy' | 'fleet' | 'help' | 'vin';
+export type Mode = 'learn' | 'find' | 'name' | 'symptom' | 'vocab' | 'call' | 'estimate' | 'exam' | 'progress' | 'accuracy' | 'fleet' | 'help' | 'vin' | 'wear' | 'pretrip' | 'specs';
+/** Modes that only work on the tractor. The others keep whatever stands on the floor. */
+const TRACTOR = new Set<Mode>(['call', 'estimate', 'exam', 'fleet', 'help']);
 export type Quality = 'auto' | 'low' | 'medium' | 'high';
 export interface Sel { id: string; inst: string | null }
 export type Effect = { type: 'steam' | 'smoke' | 'drip' | 'hiss' | 'glow' | 'flat' | 'puddle'; at: readonly [number, number, number]; color?: string; dir?: readonly [number, number, number]; part?: string; inst?: string; size?: number };
@@ -22,7 +26,7 @@ interface Saved { lang: Lang; quality: Quality; progress: Progress; gen: string;
 function load(): Partial<Saved> { try { return JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Saved>; } catch { return {}; } }
 
 export interface State {
-  lang: Lang; quality: Quality; mode: Mode; gen: string; year: number; swapping: boolean; notice: T | null; welcomed: boolean; issue: string | null; ready: boolean; loadPct: number; error: string | null;
+  lang: Lang; quality: Quality; mode: Mode; rig: Rig; gen: string; year: number; swapping: boolean; notice: T | null; welcomed: boolean; issue: string | null; ready: boolean; loadPct: number; error: string | null;
   sel: Sel | null; hood: boolean; doors: boolean; xray: boolean; explode: number; explodeScope: string | null; isolate: 'part' | 'system' | null; isolateSys: string | null;
   hideBody: boolean; clearCab: boolean; labels: boolean; removed: Record<string, boolean>; walk: boolean; view: { id: string; n: number };
   hiw: { id: string; step: number | null; playing: boolean; speed: number; n: number } | null;
@@ -32,6 +36,7 @@ export interface State {
   t: (x: T) => string;
   select: (id: string | null, inst?: string | null) => void;
   setMode: (m: Mode) => void;
+  setRig: (r: Rig) => void;
   goView: (id: string) => void;
   startHiw: (id: string | null) => void;
   reset: () => void;
@@ -48,7 +53,7 @@ export interface State {
 const saved = load();
 const clean = { sel: null, hood: false, doors: false, xray: false, explode: 0, explodeScope: null, isolate: null, isolateSys: null, hideBody: false, clearCab: false, removed: {}, walk: false, hiw: null, effects: [], faults: [], mark: null, glow: [] as string[], gone: [] as Sel[], tour: null, lamps: [] as LampId[], gauges: PARKED, dashMsg: null } satisfies Partial<State>;
 
-export const useApp = create<State>((set, get) => ({ vin: '', vinGo: false,
+export const useApp = create<State>((set, get) => ({ vin: '', vinGo: false, rig: 'truck',
   lang: saved.lang ?? 'en', quality: saved.quality ?? 'auto', mode: 'learn', gen: saved.gen && GEN[saved.gen] ? saved.gen : 'cascadia-new', year: saved.gen && GEN[saved.gen] ? (saved.year ?? 2020) : 2020, swapping: false, notice: null, welcomed: saved.welcomed ?? false, issue: null, practice: null, ready: false, loadPct: 0, error: null, ...clean,
   labels: true, view: { id: 'start', n: 0 }, progress: { ...fresh(), ...saved.progress }, leftOpen: false, rightOpen: !saved.welcomed, pickHandler: null, focusN: 0,
   set: (p) => set(p),
@@ -56,19 +61,20 @@ export const useApp = create<State>((set, get) => ({ vin: '', vinGo: false,
   select: (id, inst = null) => {
     if (!id) return set({ sel: null, isolate: get().isolate === 'part' ? null : get().isolate });
     const p = get().progress, r = p.rec[id] ?? { box: 0, ok: 0, bad: 0, due: 0, seen: false };
-    set({ sel: { id, inst }, focusN: get().focusN + 1, rightOpen: true, welcomed: true, walk: false, progress: r.seen || get().mode !== 'learn' ? p : { ...p, rec: { ...p.rec, [id]: { ...r, seen: true } } } });
+    set({ rig: rigOf(id), sel: { id, inst }, focusN: get().focusN + 1, rightOpen: true, welcomed: true, walk: false, progress: r.seen || get().mode !== 'learn' ? p : { ...p, rec: { ...p.rec, [id]: { ...r, seen: true } } } });
   },
-  setMode: (mode) => set({ ...clean, mode, issue: null, pickHandler: null, hood: false, labels: mode === 'learn', rightOpen: mode !== 'learn', leftOpen: false, view: { id: 'start', n: get().view.n + 1 } }),
+  setRig: (rig) => set({ ...clean, rig, welcomed: true, labels: get().mode === 'learn', rightOpen: get().mode !== 'learn', leftOpen: false, view: { id: 'start', n: get().view.n + 1 } }),
+  setMode: (mode) => set({ ...clean, mode, rig: mode === 'wear' ? 'trailer' : TRACTOR.has(mode) || mode === 'pretrip' ? 'truck' : get().rig, issue: null, pickHandler: null, hood: false, labels: mode === 'learn', rightOpen: mode !== 'learn', leftOpen: false, view: { id: 'start', n: get().view.n + 1 } }),
   goView: (id) => set({ view: { id, n: get().view.n + 1 }, walk: false, sel: null, isolate: get().isolate === 'part' ? null : get().isolate, ...(id === 'engine' ? { hood: true } : {}) }),
-  startHiw: (id) => set(id ? { ...clean, welcomed: true, hiw: { id, step: null, playing: true, speed: 1, n: Date.now() }, rightOpen: true, labels: false } : { hiw: null, labels: true, hood: get().hood }),
+  startHiw: (id) => set(id ? { ...clean, rig: FLOWS.find((f) => f.id === id)?.rig ?? 'truck', welcomed: true, hiw: { id, step: null, playing: true, speed: 1, n: Date.now() }, rightOpen: true, labels: false } : { hiw: null, labels: true, hood: get().hood }),
   reset: () => set({ ...clean, labels: get().mode === 'learn', view: { id: 'start', n: get().view.n + 1 }, ...(get().mode === 'learn' ? {} : { effects: get().effects, faults: get().faults, lamps: get().lamps, gauges: get().gauges, dashMsg: get().dashMsg, mark: get().mark, hood: get().hood }) }),
-  pickTruck: (gen, year) => set({ gen, year, sel: null, view: { id: 'start', n: get().view.n + 1 } }),
+  pickTruck: (gen, year) => set({ rig: 'truck', gen, year, sel: null, view: { id: 'start', n: get().view.n + 1 } }),
   startTour: (id, i = 0) => {
     const stop = TOURS.find((x) => x.id === id)?.stops[i]; if (!id || !stop) return set({ tour: null, sel: null, hood: false, view: { id: 'start', n: get().view.n + 1 } });
     if (get().mode !== 'learn') get().setMode('learn'); set({ tour: { id, i }, isolate: null, isolateSys: null, xray: false, explodeScope: null, hiw: null }); get().select(stop.part, stop.inst ?? null);
   },
   hidePart: () => { const x = get().sel; if (x) set({ gone: [...get().gone, x], sel: null, isolate: null }); },
-  openIssue: (id) => { if (get().mode !== 'help') get().setMode('help'); set({ issue: id }); },
+  openIssue: (id) => { if (get().mode !== 'help') get().setMode('help'); const i = ISSUES.find((x) => x.id === id); set({ issue: id, rig: i ? rigOf(i.parts[0]) : get().rig }); },
   toggleWheel: (g) => set({ removed: { ...get().removed, [g]: !get().removed[g] } }),
   answer: (id, ok) => get().patchProgress((p) => {
     const r = p.rec[id] ?? { box: 0, ok: 0, bad: 0, due: 0, seen: true }, box = ok ? Math.min(4, r.box + 1) : 0;

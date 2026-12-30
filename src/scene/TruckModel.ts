@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { acceleratedRaycast, computeBoundsTree, disposeBoundsTree } from 'three-mesh-bvh';
 import { BY_ID } from '../data/components';
-import { FLOWS } from '../data/flows';
+import { FLOWS, type Run } from '../data/flows';
 import { EXPLODE, RIG } from '../data/trucks';
 import type { State } from '../store';
 import type { PartNode, SystemId } from '../types';
@@ -18,11 +18,13 @@ export interface Part { key: string; id: string; inst: string; node: PartNode; s
 
 const TAU = Math.PI * 2;
 /** Outer skin kept as a faint outline when a system is shown on its own. */
-const SHELL = new Set(['cab-shell', 'roof-fairing', 'hood', 'door', 'frame-rail', 'steer-tire', 'drive-tire', 'fuel-tank', 'bumper', 'side-extender', 'engine-block', 'cylinder-head', 'valve-cover', 'transmission', 'aftertreatment', 'axle-housing']);
+const SHELL = new Set(['cab-shell', 'roof-fairing', 'hood', 'door', 'frame-rail', 'steer-tire', 'drive-tire', 'fuel-tank', 'bumper', 'side-extender', 'engine-block', 'cylinder-head', 'valve-cover', 'transmission', 'aftertreatment', 'axle-housing', 'trailer-box', 'trailer-door', 'trailer-axle', 'trailer-tire', 'slider']);
 /** Long parts behind a panel read best from straight beside the truck, with the panel see-through. */
 const SIDE_ON: Record<string, [number, number]> = { 'fuel-tank': [0.35, 0.32], 'air-tank': [-0.25, 0.4], battery: [0.15, 0.55], 'aftertreatment': [0.3, 0.3] };
-const SKIN = new Set(['cab-shell', 'roof-fairing', 'windshield', 'door', 'mirror', 'side-extender', 'side-skirt', 'sun-visor', 'sleeper-window', 'wiper', 'hood', 'fender', 'grille', 'headlight', 'hood-mirror', 'bumper', 'fog-light', 'marker-light', 'hood-latch', 'step', 'reflective-tape']);
-const CASES = new Set(['engine-block', 'cylinder-head', 'valve-cover', 'oil-pan', 'transmission', 'aftertreatment', 'axle-housing', 'differential', 'air-filter-housing', 'wheel-hub', 'brake-drum']);
+/** Parts spread over the whole trailer are shown from the end where people look for them. */
+const LOOK: Record<string, [[number, number, number], [number, number, number]]> = { 'trailer-light': [[-16.2, 2.3, -3.4], [-11, 2.0, 0]], 'trailer-tape': [[-17.2, 2.4, -5.4], [-9.6, 1.6, 0]], 'trailer-axle': [[-3.5, 0.36, -0.5], [-7.4, 0.66, 0.02]] };
+const SKIN = new Set(['cab-shell', 'roof-fairing', 'windshield', 'door', 'mirror', 'side-extender', 'side-skirt', 'sun-visor', 'sleeper-window', 'wiper', 'hood', 'fender', 'grille', 'headlight', 'hood-mirror', 'bumper', 'fog-light', 'marker-light', 'hood-latch', 'step', 'reflective-tape', 'radar-sensor', 'trailer-box', 'trailer-door', 'trailer-floor', 'trailer-skirt', 'trailer-tape', 'trailer-light', 'trailer-nose']);
+const CASES = new Set(['engine-block', 'cylinder-head', 'valve-cover', 'oil-pan', 'transmission', 'aftertreatment', 'axle-housing', 'differential', 'air-filter-housing', 'wheel-hub', 'brake-drum', 'trailer-hub', 'trailer-drum', 'trailer-wheel']);
 const FIRE = [1, 5, 3, 6, 2, 4];
 export const CAB_HEAD = new THREE.Vector3(-1.78, 2.4, -0.3);
 
@@ -65,7 +67,7 @@ export class TruckModel {
       const part = this.parts.find((p) => p.id === id && p.inst === inst); if (!part) return; const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.42, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
       m.position.set(at[0] - part.node.p[0], at[1] - part.node.p[1], at[2] * side - part.node.p[2]); m.rotation.set(-tilt * side, side > 0 ? 0 : Math.PI, 0, 'XYZ'); m.receiveShadow = true; m.renderOrder = 1; m.raycast = () => undefined; part.obj.add(m); this.decals.push({ mesh: m, part });
     };
-    const door = doorDecal(), side = logoDecal(); for (const [i, s] of [['R', 1], ['L', -1]] as const) { add('door', i, s, 0.62, 0.36, [-1.34, 1.585, 1.1325], door); add('cab-shell', '', s, 0.98, 0.374, [-2.72, 2.69, 1.1085], side, 0.05); }
+    const door = doorDecal(), side = logoDecal(); for (const [i, s] of [['R', 1], ['L', -1]] as const) { add('door', i, s, 0.62, 0.36, [-1.34, 1.585, 1.1325], door); add('cab-shell', '', s, 0.98, 0.374, [-2.72, 2.69, 1.1085], side, 0.05); add('trailer-box', '', s, 4.4, 1.68, [-1.6, 2.72, 1.3015], side); }
   }
 
   /** Build a few bounds trees; returns true while there is work left. */
@@ -81,6 +83,8 @@ export class TruckModel {
       const f = FLOWS.find((x) => x.id === s.hiw!.id)!, st = s.hiw.step === null ? null : f.steps[s.hiw.step];
       if (this.hiwSet.solid.has(p.id) || this.hiwSet.internal.has(p.id)) {
         if (f.id === 'driveline' && ['drive-tire', 'tire-tread', 'wheel-rim'].includes(p.id) && !p.inst.startsWith('R')) return ['ghost', 'base'];
+        if (f.id === 'suspension' && p.center.x > -2) return ['hidden', 'base']; // this one is about the rear
+        if (f.id === 'steering' && ['tire-tread', 'wheel-rim'].includes(p.id) && !p.inst.startsWith('steer')) return ['hidden', 'base'];
         if (f.id === 'driveline' && ['engine-block', 'transmission', 'axle-housing', 'differential'].includes(p.id)) return ['ghost', 'base'];
         return [internal || this.hiwSet.solid.has(p.id) ? 'solid' : 'ghost', st?.hi.includes(p.id) ? 'hi' : 'base'];
       }
@@ -90,7 +94,7 @@ export class TruckModel {
       if (!this.inScope(p, s.explodeScope)) return ['hidden', 'base'];
       return ['solid', isSel ? 'hi' : sel ? 'dim' : 'base'];
     }
-    if (s.glow.length && !sel) return s.glow.includes(p.id) ? ['solid', 'hi'] : [SHELL.has(p.id) ? 'ghost' : 'hidden', 'base'];
+    if (s.glow.length && !sel) return s.glow.includes(p.id) ? ['solid', 'hi'] : [p.node.asm === 'tr-susp' ? 'solid' : SHELL.has(p.id) ? 'ghost' : 'hidden', 'base']; // the trailer's axles stay visible, or its small parts would float
     if (isMark) return ['solid', s.mark!.look];
     if (s.isolate === 'part' && sel) return isSel ? ['solid', 'base'] : ['hidden', 'base'];
     if (s.isolate === 'system' && s.isolateSys) return p.sys === s.isolateSys ? ['solid', isSel ? 'hi' : sel ? 'dim' : 'base'] : [SHELL.has(p.id) ? 'ghost' : 'hidden', 'base'];
@@ -149,11 +153,48 @@ export class TruckModel {
       if (p.node.grp.startsWith('wheel') && s.removed[p.node.grp]) z += (p.node.grp.endsWith('i') ? 0.85 : p.node.grp.endsWith('o') ? 1.75 : 1.0) * (p.node.grp[6] === 'L' ? -1 : 1);
       if (Math.abs(p.off.x - x) + Math.abs(p.off.y - y) + Math.abs(p.off.z - z) > 1e-4) { p.off.set(go(p.off.x, x, 6), go(p.off.y, y, 6), go(p.off.z, z, 6)); p.obj.position.copy(p.rest).add(p.off); }
     }
-    const run = s.hiw ? FLOWS.find((f) => f.id === s.hiw!.id)!.run ?? [] : [], sp = s.hiw?.playing ? s.hiw.speed : 0; this.runEngine(run.includes('engine'), dt * sp, s);
+    const run = s.hiw ? FLOWS.find((f) => f.id === s.hiw!.id)!.run ?? [] : [], sp = s.hiw?.playing ? s.hiw.speed : 0; this.motion(run, dt * sp, s.hiw?.step ?? null); this.runEngine(run.includes('engine'), dt * sp, s);
     if (run.length && sp) busy = true; this.spinA = (this.spinA + dt * sp * 5) % TAU;
     if (run.includes('fan')) this.setSpin('cooling-fan', 'x', this.spinA); if (run.includes('turbo')) this.setSpin('turbo-rotor', 'x', this.spinA * 3);
     if (run.includes('wheels')) for (const id of ['drive-tire', 'tire-tread', 'wheel-rim', 'tire-sidewall']) for (const p of this.byId.get(id) ?? []) if (/^[LR][23]/.test(p.inst)) p.obj.rotation.z = -this.spinA * 0.4;
     this.moving = busy; return busy;
+  }
+
+  private posed = new Set<Part>(); private mt = 0; private lastRun = '';
+  /** Turn or shift a part for a demonstration. `a` radians about `axis` through `about`, then moved by `d`. Undone when the demonstration ends. */
+  private pose3(p: Part, about: THREE.Vector3 | null, axis: THREE.Vector3 | null, a: number, d?: THREE.Vector3) {
+    this.posed.add(p); const q = p.obj.quaternion; if (about && axis) { q.setFromAxisAngle(axis, a); p.obj.position.copy(p.rest).sub(about).applyQuaternion(q).add(about).add(p.off); } else p.obj.position.copy(p.rest).add(p.off); if (d) p.obj.position.add(d);
+  }
+  private each(ids: string[], ok: (inst: string) => boolean, f: (p: Part) => void) { for (const id of ids) for (const p of this.byId.get(id) ?? []) if (ok(p.inst)) f(p); }
+  private motion(run: Run[], dt: number, step: number | null) {
+    const kind = run.find((r) => r === 'steer' || r === 'ride' || r === 'couple' || r === 'rock') ?? '', X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1), V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z); void X;
+    if (kind !== this.lastRun) { for (const p of this.posed) { p.obj.quaternion.identity(); p.obj.scale.setScalar(1); p.obj.position.copy(p.rest).add(p.off); } this.posed.clear(); this.lastRun = kind; this.mt = 0; } if (!kind) return; this.mt += dt; const t = this.mt;
+    if (kind === 'steer') {
+      const a = 0.4 * Math.sin(t * 0.9);
+      for (const [S, s] of [['R', 1], ['L', -1]] as const) { const k = V(0, 0, 0.82 * s); this.each(['steer-tire', 'steering-knuckle'], (i) => i === S, (p) => this.pose3(p, k, Y, a)); this.each(['tire-tread', 'tire-sidewall', 'wheel-rim', 'lug-nut', 'wheel-stud', 'valve-stem', 'wheel-hub', 'wheel-bearing', 'wheel-seal', 'brake-rotor', 'brake-caliper', 'brake-pad', 'brake-chamber', 'abs-sensor'], (i) => i === 'steer' + S, (p) => this.pose3(p, k, Y, a)); }
+      const arm = V(0.16, 0, 0.148), go = arm.clone().applyAxisAngle(Y, a).sub(arm), tie = V(-0.215, 0, 0.05), gt = tie.clone().applyAxisAngle(Y, a).sub(tie);
+      this.each(['pitman-arm'], () => true, (p) => this.pose3(p, V(0.6, 0.86, 0), Z, Math.asin(go.x / 0.17))); this.each(['drag-link'], () => true, (p) => this.pose3(p, V(0.6, 0.69, -0.7), Y, Math.asin(go.z / 0.44), V(go.x, 0, 0))); this.each(['tie-rod'], () => true, (p) => this.pose3(p, null, null, 0, gt));
+      this.each(['steering-wheel'], () => true, (p) => this.pose3(p, V(-1.115, 1.865, p.center.z), V(-0.62, 0.78, 0).normalize(), -a * 6));
+    } else if (kind === 'ride') {
+      for (const [n, x, ph] of [['2', -5.25, 0], ['3', -6.57, 1.3]] as const) {
+        const h = 0.034 * Math.sin(t * 2.1 - ph), mine = (i: string) => i.replace(/[LRoi]/g, '') === n, up = V(0, h, 0);
+        this.each(['drive-tire', 'tire-tread', 'tire-sidewall', 'wheel-rim', 'lug-nut', 'wheel-stud', 'valve-stem', 'wheel-hub', 'wheel-bearing', 'wheel-seal', 'axle-shaft', 'brake-drum', 'brake-shoe', 'brake-spider', 's-cam', 'slack-adjuster', 'brake-chamber', 'spring-brake', 'abs-sensor', 'axle-housing', 'differential', 'diff-gears'], mine, (p) => this.pose3(p, null, null, 0, up));
+        this.each(['trailing-arm'], mine, (p) => this.pose3(p, V(x + 0.56, 0.545, 0), Z, -Math.asin(h / 0.56)));
+        this.each(['air-spring'], mine, (p) => { const k = 1 - (h * 1.8) / 0.25; this.pose3(p, null, null, 0, V(0, 0.722 * (1 - k), 0)); p.obj.scale.y = k; });
+      }
+    } else if (kind === 'rock') {
+      for (const [n, s] of [['1', 1], ['2', -1]] as const) {
+        const h = 0.022 * Math.sin(t * 1.9) * s, mine = (i: string) => i.replace(/[LRoi]/g, '') === n, up = V(0, h, 0), fx = -6.82 + 0.62, rx = -8.065 - 0.62;
+        this.each(['trailer-axle', 'trailer-tire', 'trailer-wheel', 'trailer-lug-nut', 'trailer-hub', 'trailer-bearing', 'trailer-seal', 'trailer-drum', 'trailer-shoe', 'trailer-cam', 'trailer-slack', 'trailer-chamber', 'trailer-u-bolt'], mine, (p) => this.pose3(p, null, null, 0, up));
+        this.each(['trailer-spring'], mine, (p) => (s > 0 ? this.pose3(p, V(fx, 0.68, 0), Z, -Math.asin(h / 0.62)) : this.pose3(p, V(rx, 0.68, 0), Z, Math.asin(h / 0.62))));
+        this.each(['radius-rod'], mine, (p) => this.pose3(p, V(s > 0 ? fx : -7.4425, 0.55, 0), Z, -Math.asin(h / 0.52)));
+      }
+      this.each(['equalizer'], () => true, (p) => this.pose3(p, p.rest.clone(), Z, Math.asin((0.044 * Math.sin(t * 1.9)) / 0.19)));
+    } else {
+      // Coupling: the pin slides in from behind, the jaws close, the handle goes back in. Each step repeats its own part.
+      const T = 7, u = step === null ? (t % T) / T : step === 0 ? ((t % 3.2) / 3.2) * 0.46 : step === 1 ? 0.46 + Math.min(1, (t % 2.8) / 1.6) * 0.2 : 1, ez = (x: number) => { const c = Math.min(1, Math.max(0, x)); return c * c * (3 - 2 * c); }, pin = -1.25 * (1 - ez(u / 0.44)), shut = ez((u - 0.46) / 0.12), tug = step === 3 ? 0.006 * Math.sin(t * 5) : 0;
+      this.each(['kingpin'], () => true, (p) => this.pose3(p, null, null, 0, V(pin + tug, 0, 0))); this.each(['locking-jaw'], () => true, (p) => { this.pose3(p, null, null, 0); p.obj.scale.z = 1.5 - 0.5 * shut; }); this.each(['release-handle'], () => true, (p) => this.pose3(p, null, null, 0, V(0, 0, -0.13 * (1 - shut))));
+    }
   }
 
   private stepHold = 0;
@@ -209,7 +250,9 @@ export class TruckModel {
   /** Choose a camera position from which the part can be seen, and list the parts that would still block it. */
   bestView(ps: Part[], cam: THREE.PerspectiveCamera, s: State): { pos: THREE.Vector3; target: THREE.Vector3; block: string[] } {
     this.prepare(400); const box = this.worldBox(ps), c = box.getCenter(new THREE.Vector3()), r = Math.max(0.035, box.getSize(new THREE.Vector3()).length() / 2);
-    if (ps[0].node.asm === 'cabin' && ps[0].id !== 'apu') {
+    const look = LOOK[ps[0].id]; if (look) return { pos: new THREE.Vector3(...look[0]), target: new THREE.Vector3(...look[1]), block: [] };
+    if (ps[0].id === 'radar-sensor') return { pos: c.clone().add(new THREE.Vector3(1.75, 0.45, -0.95)), target: c, block: [] }; // it needs the bumper around it to make sense
+    if (ps[0].node.asm === 'cabin' && ps[0].id !== 'apu' && CAB_HEAD.distanceTo(c) > r) { // from the driver’s eyes, unless the part is around them, like the seat
       const dir = CAB_HEAD.clone().sub(c), L = dir.length(), d = Math.min(L, Math.max(0.42, r * 3.2)); return { pos: c.clone().addScaledVector(dir.normalize(), d), target: c, block: L < 0.6 ? [] : this.blockers(c.clone().addScaledVector(dir, d), ps, () => true).keys };
     }
     const dist = Math.min(16, Math.max(0.42, (r / Math.sin((cam.fov * Math.PI) / 360)) * 1.55)), now = cam.position.clone().sub(c).normalize(), opens = s.hood || this.hoodOpensFor(ps[0]);

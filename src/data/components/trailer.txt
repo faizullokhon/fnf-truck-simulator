@@ -1,0 +1,390 @@
+# trailer-axle | trailer | r | suspension | Trailer axles (tandem) | Оси прицепа (тандем)
+t: trailer axles, tandems | tandems, tandem
+l: Under the rear of the trailer, two axles close together = Под задней частью прицепа, две оси рядом
+p: Carry the back half of the load. They have no motor, they only roll and brake = Несут заднюю половину груза. Мотора нет, только катятся и тормозят
+h: Each axle is a steel tube. It must point straight ahead, or all its tires scrub = Каждая ось это стальная труба. Она должна смотреть ровно вперёд, иначе все шины стираются
+f: A bent or shifted axle eats tires and makes the trailer run sideways = Погнутая или сдвинутая ось ест шины, прицеп идёт боком
+s: Trailer runs to one side behind the truck = Прицеп идёт боком за тягачом ; Fast wear on one edge of the tires = Быстрый износ с одного края шин ; One axle sits further back on one side = Ось с одной стороны стоит дальше назад
+c: Hit a curb or a pothole = Удар о бордюр или яму ; Overload = Перегруз ; Loose U-bolts or radius rods = Ослабли стремянки или тяги
+r: trailer-spring, radius-rod, trailer-u-bolt, trailer-tire
+w: none
+# trailer-spring | trailer | r | suspension | Trailer leaf springs | Рессоры прицепа
+t: leaf springs, spring pack | springs
+l: On top of each axle, both sides = Сверху каждой оси, с обеих сторон
+p: Hold the trailer up and soak up bumps = Держат прицеп и гасят удары
+h: The ends slide in the hangers and on the equalizer when the load moves = Концы скользят в кронштейнах и на балансире, когда груз двигается
+f: A broken leaf lets the axle shift and the trailer lean. The trailer maker says not to operate it with broken leaves = Сломанный лист: ось сдвигается, прицеп кренится. Производитель запрещает ехать со сломанными листами
+s: Trailer leans to one side = Прицеп кренится ; Loud bang over bumps = Громкий стук на кочках ; Tire close to the frame = Шина близко к раме
+c: Overload = Перегруз ; Loose U-bolts = Ослабли стремянки ; Rust and age = Ржавчина и возраст
+r: spring-hanger, equalizer, trailer-u-bolt, trailer-axle
+w: none
+# spring-hanger | trailer | r | suspension | Spring hangers | Кронштейны рессор
+t: hangers, spring hangers | hangers
+l: Steel boxes hanging from the slider, in front, between and behind the axles = Стальные кронштейны под подкатной рамой: спереди, между осями и сзади
+p: Hold the spring ends and the radius rods = Держат концы рессор и реактивные тяги
+h: Wear pads inside take the rubbing of the springs = Внутри накладки, по ним скользят рессоры
+f: Cracked welds or thin wear pads let the axle move out of line = Треснули швы или стёрлись накладки: ось уходит с места
+s: Clunk when braking = Стук при торможении ; Rust line along a weld = Полоса ржавчины по шву ; Uneven tire wear = Неровный износ шин
+c: Worn pads = Износ накладок ; Cracked weld = Трещина шва ; Heavy hit = Сильный удар
+r: trailer-spring, equalizer, radius-rod, slider
+w: none
+# equalizer | trailer | r | suspension | Equalizer | Балансир
+t: equalizer, rocker | rocker
+l: In the middle hanger, between the two axles = В среднем кронштейне, между двумя осями
+p: Shares the load between the front and the rear axle = Делит нагрузку между передней и задней осью
+h: It rocks like a seesaw. When one axle goes up over a bump, the other takes its share = Качается как качели. Одна ось поднялась на кочке, другая берёт свою долю
+f: If it is stuck, one axle carries too much and its tires wear out = Если заклинил, одна ось перегружена и её шины стираются
+s: Tires on one axle wear faster = Шины одной оси стираются быстрее ; Squeak or clunk between the axles = Скрип или стук между осями ; Overweight on one axle at the scale = Перегруз одной оси на весах
+c: Worn bushing = Износ втулки ; Something jammed in it = Что-то застряло ; Bent hanger = Погнут кронштейн
+r: trailer-spring, spring-hanger, trailer-bushing
+w: none
+# radius-rod | trailer | r | suspension | Radius rods (torque arms) | Реактивные тяги прицепа
+t: radius rods, torque arms, track rods | torque arms
+l: Low, from each axle forward to the hanger, both sides = Внизу, от каждой оси вперёд к кронштейну, с обеих сторон
+p: Keep each axle square to the trailer = Держат ось ровно поперёк прицепа
+h: On one side the rod can be made longer or shorter. That is how a shop aligns the trailer = С одной стороны длину тяги можно менять. Так сервис выставляет оси
+f: A worn end or a loose bolt lets the axle steer by itself = Износ конца или слабый болт: ось начинает рулить сама
+s: Inside edge of the tires wears fast = Быстро стирается внутренний край шин ; Trailer pulls to one side = Прицеп тянет в сторону ; Clunk on braking = Стук при торможении
+c: Worn bushings = Износ втулок ; Loose clamp or bolt = Слабый хомут или болт ; Wrong setting after a repair = Неверно выставили после ремонта
+r: trailer-axle, spring-hanger, trailer-bushing
+w: none
+# trailer-bushing | trailer | r | suspension | Trailer suspension bushings | Втулки подвески прицепа
+t: bushings | bushings
+l: Rubber rings inside the radius rod ends and the equalizer = Резиновые кольца в концах тяг и в балансире
+p: Let the parts move without metal rubbing on metal = Дают деталям двигаться без трения металла о металл
+h: Rubber takes the twist. When it wears out, the axle has free play = Резина берёт скручивание. Когда она стёрта, у оси появляется люфт
+f: Free play changes the axle angle and wears the tires = Люфт меняет угол оси и стирает шины
+s: Clunk when starting and stopping = Стук при старте и остановке ; Cupped or one-sided tire wear = Пятнистый или односторонний износ ; Rubber squeezed out of the joint = Резина вылезла из шарнира
+c: Age = Возраст ; Overload = Перегруз ; Bolt not torqued = Болт не затянут по моменту
+r: radius-rod, equalizer, trailer-axle
+w: none
+# trailer-u-bolt | trailer | r | suspension | Trailer U-bolts | Стремянки прицепа
+t: U-bolts, axle clamps | U-bolts
+l: Around each axle and spring, both sides = Вокруг каждой оси и рессоры, с обеих сторон
+p: Clamp the axle to the spring = Прижимают ось к рессоре
+h: They are tightened to a set torque and checked again after the first miles = Затягиваются по моменту и проверяются снова после первых миль
+f: Loose U-bolts let the axle slide back and break springs = Слабые стремянки: ось уходит назад, рессоры ломаются
+s: Shiny metal or rust near the clamp = Блестящий металл или ржавчина у стремянки ; Axle not centred = Ось не по центру ; Clunk = Стук
+c: Not re-torqued after repair = Не протянуты после ремонта ; Overload = Перегруз
+r: trailer-spring, trailer-axle
+w: none
+# slider | trailer | r | suspension | Sliding tandem frame (slider) | Подкатная рама тандема (слайдер)
+t: slider, slider box, sliding tandem | tandems, slider
+l: Between the rails under the trailer. The axles hang from it = Между рельсами под прицепом. На ней висят оси
+p: Moves the axles forward or back to share the weight and to meet bridge rules = Двигает оси вперёд или назад, чтобы разделить вес и соблюсти bridge law
+h: Tandems forward puts more weight on the trailer axles. Tandems back puts more weight on the drive axles = Тандем вперёд: больше веса на осях прицепа. Тандем назад: больше веса на ведущих осях
+f: If it is not locked, hard braking can throw it back and wreck the trailer = Если не заперт, при резком торможении рама уедет и разобьёт прицеп
+s: Tandems will not move = Тандем не двигается ; Overweight on one axle group = Перегруз одной группы осей ; Loud bang when braking = Удар при торможении
+c: Pins stuck in the holes = Пальцы застряли в отверстиях ; Rust = Ржавчина ; Pins only half in = Пальцы вошли наполовину
+r: slider-pin, slider-handle, slide-rail, trailer-axle
+w: none
+# slider-pin | trailer | r | suspension | Slider locking pins | Стопорные пальцы слайдера
+t: slider pins, locking pins | tandem pins
+l: Four pins, two on each side, through the holes in the rails = Четыре пальца, по два с каждой стороны, в отверстиях рельсов
+p: Lock the axles in place = Запирают оси на месте
+h: Springs push them out into the holes. The driver must see all four all the way through = Пружины выталкивают их в отверстия. Водитель должен увидеть все четыре, вошедшие полностью
+f: A pin that is not in is an out-of-service violation, and the axles can move = Палец не вошёл: нарушение OOS, и оси могут сдвинуться
+s: Handle will not lock down = Ручка не встаёт на место ; One pin does not stick out = Один палец не торчит наружу ; Tandems moved on the road = Тандем сдвинулся в дороге
+c: Not lined up with a hole = Не совпал с отверстием ; Rust or a bent pin = Ржавчина или погнут палец ; Weak spring = Слабая пружина
+r: slider, slider-handle, slide-rail
+w: none
+# slider-handle | trailer | r | suspension | Tandem release handle | Ручка тандема
+t: pull handle, release arm | tandem handle
+l: Driver side, in front of the trailer wheels = Со стороны водителя, перед колёсами прицепа
+p: Pulls all four pins out so the axles can slide = Вытягивает все четыре пальца, чтобы сдвинуть оси
+h: Some trailers use an air knob instead of a long handle = На некоторых прицепах вместо ручки воздушная кнопка
+f: The pins stay in and the weight cannot be moved = Пальцы не выходят, вес не сдвинуть
+s: Handle will not pull = Ручка не вытягивается ; Pins do not come out = Пальцы не выходят
+c: Pins under load. Rock the trailer gently = Пальцы под нагрузкой. Слегка качнуть прицеп ; Rust = Ржавчина ; Bent linkage = Погнута тяга
+r: slider-pin, slider
+w: none
+# slide-rail | trailer | r | body | Tandem slide rails | Рельсы тандема
+t: slide rails, body rails | rails with holes
+l: Two long rails under the floor, with a row of holes = Два длинных рельса под полом, с рядом отверстий
+p: The slider moves along them and locks into the holes = По ним двигается слайдер и запирается в отверстиях
+h: One hole moves about 250 to 400 lb from one axle group to the other, depending on hole spacing and load = Одно отверстие переносит примерно 250–400 фунтов между группами осей, зависит от шага и груза
+f: Bent rails or torn holes keep the pins from locking = Погнутые рельсы или рваные отверстия не дают пальцам закрыться
+s: Pins do not line up = Пальцы не совпадают с отверстиями ; Tandems jam while sliding = Тандем клинит при движении
+c: Hit or overload = Удар или перегруз ; Rust = Ржавчина
+r: slider, slider-pin, trailer-floor
+w: none
+# trailer-tire | trailer | r | tire | Trailer tires (duals) | Шины прицепа (спарки)
+t: trailer tires, trailer position | trailer tires
+l: Eight tires on two axles, two on each side of each axle = Восемь шин на двух осях, по две с каждой стороны
+p: Roll with little drag and carry the load = Катятся с малым сопротивлением и несут груз
+h: They have straight ribs, not deep blocks. US rule: at least 2/32 in of tread = У них прямые рёбра, а не глубокие блоки. По правилам США минимум 2/32 дюйма протектора
+f: The driver cannot feel a soft trailer tire. It can run low for hours, get hot and blow out = Водитель не чувствует спущенную шину прицепа. Она может часами катиться полупустой, перегреться и лопнуть
+s: Rubber pieces on the road = Куски резины на дороге ; Inside edge worn to the cords = Внутренний край стёрт до корда ; Flat spots = Плоские пятна
+c: Low pressure = Низкое давление ; Axle out of line = Ось не выставлена ; Locked brakes = Заблокированные тормоза ; Worn bearing or bushing = Износ подшипника или втулки
+r: trailer-wheel, trailer-axle, tire-inflation, radius-rod
+w: none
+# trailer-wheel | trailer | r | tire | Trailer wheels (rims) | Диски прицепа
+t: trailer wheels, rims | rims
+l: Inside the tires, bolted to the hub in pairs = Внутри шин, прикручены к ступице парами
+p: Hold the tire on the hub = Держат шину на ступице
+h: The inner and the outer wheel share the same ten studs = Внутренний и внешний диски сидят на одних десяти шпильках
+f: A cracked wheel or worn stud holes can let the wheel come off = Треснутый диск или разбитые отверстия: колесо может отвалиться
+s: Rust streaks at the nuts = Потёки ржавчины у гаек ; Wobble = Биение ; Crack from a stud hole = Трещина от отверстия
+c: Loose nuts = Слабые гайки ; Curb hit = Удар о бордюр ; Overload = Перегруз
+r: trailer-lug-nut, trailer-hub, trailer-tire
+w: none
+# trailer-lug-nut | trailer | r | tire | Trailer lug nuts and studs | Гайки и шпильки колёс прицепа
+t: lug nuts, wheel nuts | lug nuts
+l: Ten around the centre of each wheel pair = По десять вокруг центра каждой пары колёс
+p: Clamp both wheels to the hub = Прижимают оба диска к ступице
+h: The trailer maker gives 450 to 500 lb-ft, checked again 50 to 100 miles after a wheel was off = Производитель даёт 450–500 lb-ft, повторная проверка через 50–100 миль после снятия колеса
+f: Loose nuts lead to a lost wheel = Слабые гайки ведут к потере колеса
+s: Rust trails from the nuts = Ржавые дорожки от гаек ; Missing nut = Нет гайки ; Wheel not straight = Колесо стоит криво
+c: Not re-torqued after a tire change = Не протянули после шиномонтажа ; Paint or dirt under the wheel = Краска или грязь под диском
+r: trailer-wheel, trailer-hub
+w: none
+# trailer-hub | trailer | r | wheelend | Trailer hub and oil cap | Ступица прицепа и колпак
+t: hub, hubcap, oil bath | hub
+l: Centre of the wheel, with a clear window in the cap = В центре колеса, в колпаке прозрачное окошко
+p: Carries the wheels on the bearings = Держит колёса на подшипниках
+h: Oil or soft grease inside keeps the bearings cool. The window shows the level = Масло или мягкая смазка внутри охлаждает подшипники. В окошке виден уровень
+f: No oil means the bearing burns and the wheel can come off = Без масла подшипник сгорит, колесо может отвалиться
+s: Oil on the wheel or on the ground = Масло на колесе или на земле ; Empty window = Пустое окошко ; Smoke or a very hot hub = Дым или очень горячая ступица
+c: Leaking cap gasket = Течёт прокладка колпака ; Leaking seal = Течёт сальник ; Broken window = Разбито окошко
+r: trailer-seal, trailer-bearing, trailer-wheel
+w: none
+# trailer-bearing | trailer | r | wheelend | Trailer wheel bearings | Подшипники ступицы прицепа
+t: wheel bearings, inner and outer bearing | bearings
+l: Inside each hub, one inner and one outer = Внутри каждой ступицы, внутренний и внешний
+p: Let the wheel spin with almost no friction = Дают колесу крутиться почти без трения
+h: They need oil and very little free play. Great Dane gives 0.001 to 0.003 inch = Им нужны масло и очень малый зазор. Great Dane даёт 0,001–0,003 дюйма
+f: A loose bearing lets the wheel tilt and wears the inner edge of the inside tire. A dry one burns = Слабый подшипник: колесо наклоняется и стирает край внутренней шины. Сухой сгорает
+s: Wheel wobble = Колесо болтается ; Growling noise = Гул ; Hub too hot = Ступица слишком горячая ; Inner tire edge worn = Стёрт край внутренней шины
+c: Low oil = Мало масла ; Wrong adjustment = Неверная регулировка ; Water or dirt inside = Вода или грязь внутри
+r: trailer-hub, trailer-seal, trailer-tire
+w: none
+# trailer-seal | trailer | r | wheelend | Trailer wheel seals | Сальники ступицы прицепа
+t: wheel seal, hub seal | wheel seal
+l: Back side of each hub, next to the brakes = С задней стороны ступицы, рядом с тормозами
+p: Keeps the hub oil in and the dirt out = Держит масло внутри, а грязь снаружи
+h: The trailer maker says to fit a new seal every time the hub comes off = Производитель требует ставить новый сальник при каждом снятии ступицы
+f: Oil gets on the brake shoes and the brakes lose grip or catch fire = Масло попадает на колодки: тормоза не держат или загораются
+s: Oil on the inside of the wheel = Масло внутри колеса ; Burning smell = Запах гари ; Oil level drops = Падает уровень масла
+c: Worn seal = Износ сальника ; Loose bearing = Слабый подшипник ; Bad fit after a brake job = Плохо поставили после ремонта тормозов
+r: trailer-hub, trailer-bearing, trailer-shoe
+w: none
+# trailer-drum | trailer | r | air | Trailer brake drums | Тормозные барабаны прицепа
+t: drums | drums
+l: Behind each wheel pair, on the hub = За каждой парой колёс, на ступице
+p: The shoes press against them to stop the wheel = Колодки прижимаются к ним и останавливают колесо
+h: They turn heat into air. Long downhills make them very hot = Отдают тепло воздуху. На длинных спусках сильно греются
+f: A cracked or worn drum stops badly and can break = Треснутый или изношенный барабан плохо тормозит и может лопнуть
+s: Smoke at one wheel = Дым у одного колеса ; Grinding noise = Скрежет ; Cracks on the outside = Трещины снаружи
+c: Dragging brake = Тормоз прихватывает ; Worn shoes = Износ колодок ; Overheating = Перегрев
+r: trailer-shoe, trailer-slack, trailer-chamber
+w: none
+# trailer-shoe | trailer | r | air | Trailer brake shoes | Тормозные колодки прицепа
+t: brake shoes, linings | shoes, brakes
+l: Inside each drum = Внутри каждого барабана
+p: Rub on the drum to slow the wheel = Трутся о барабан и тормозят колесо
+h: The S-cam spreads two shoes against the drum. The lining wears away with use = S-cam раздвигает две колодки к барабану. Накладка со временем стирается
+f: Thin or oily linings do not hold = Тонкие или замасленные накладки не держат
+s: Long stopping distance = Длинный тормозной путь ; Metal grinding = Скрежет металла ; Smoke = Дым
+c: Normal wear = Обычный износ ; Oil from a wheel seal = Масло из сальника ; Brakes out of adjustment = Тормоза не отрегулированы
+r: trailer-drum, trailer-cam, trailer-seal
+w: none
+# trailer-cam | trailer | r | air | Trailer S-cam and camshaft | S-cam и вал прицепа
+t: S-cam, camshaft, cam tube | S-cam
+l: From the slack adjuster to the brake shoes, behind each wheel = От рычага к колодкам, за каждым колесом
+p: Turns the push of the air chamber into pressure on the shoes = Превращает толчок камеры в прижим колодок
+h: The end is shaped like the letter S. Turning it spreads the shoes = Конец в форме буквы S. При повороте раздвигает колодки
+f: A worn bushing or flat cam makes the brake weak or uneven = Износ втулки или кулака: тормоз слабый или неровный
+s: Trailer pulls when braking = Прицеп тянет при торможении ; Squeal = Визг ; Brake does not release = Тормоз не отпускает
+c: No grease = Нет смазки ; Worn bushings = Износ втулок
+r: trailer-slack, trailer-shoe
+w: none
+# trailer-slack | trailer | r | air | Trailer slack adjusters | Регулировочные рычаги прицепа
+t: slacks, automatic slack adjusters | slacks
+l: Between the chamber rod and the camshaft, inside each wheel = Между штоком камеры и валом, внутри каждого колеса
+p: Pass the push to the camshaft and take up lining wear = Передают толчок на вал и выбирают износ накладок
+h: Automatic types adjust themselves with normal braking = Автоматические подводятся сами при обычном торможении
+f: Out of adjustment means the brake does almost nothing. It is a common inspection violation = Если не отрегулирован, тормоз почти не работает. Частое нарушение на инспекции
+s: Weak trailer brakes = Слабые тормоза прицепа ; Rod comes out too far = Шток выходит слишком далеко ; Out of service at an inspection = OOS на инспекции
+c: Worn clevis or bushing = Износ вилки или втулки ; Worn linings = Износ накладок ; Failed adjuster = Сломан сам рычаг
+r: trailer-chamber, trailer-cam, trailer-shoe
+w: none
+# trailer-chamber | trailer | r | air | Trailer brake chambers (spring brakes) | Тормозные камеры прицепа
+t: chambers, spring brakes, 30/30 | brake cans, pancakes
+l: Above the axles, one for each wheel end = Над осями, по одной на каждую ступицу
+p: Push the brakes on with air, and hold the parked trailer with a strong spring = Включают тормоза воздухом и держат стоящий прицеп мощной пружиной
+h: Air from the red line holds the spring back. No air, the spring locks the wheels = Воздух красной линии сжимает пружину. Нет воздуха: пружина блокирует колёса
+f: A torn rubber leaks air or leaves the brakes locked = Порванная мембрана травит воздух или оставляет тормоза запертыми
+s: Trailer brakes will not release = Тормоза прицепа не отпускают ; Hiss under the trailer = Шипит под прицепом ; Tires drag = Колёса волочатся
+c: Torn diaphragm = Порвана мембрана ; Broken spring = Сломана пружина ; No air in the red line = Нет воздуха в красной линии
+r: trailer-air-line, trailer-tank, trailer-slack
+w: air
+# trailer-abs | trailer | r | wiring | Trailer ABS valve and sensors | ABS прицепа: блок и датчики
+t: ABS module, ABS ECU, wheel speed sensors | trailer ABS
+l: Box in the middle of the tandem, with wires to the wheels = Блок посередине тандема, провода к колёсам
+p: Stops the trailer wheels from locking when braking hard = Не даёт колёсам прицепа блокироваться при резком торможении
+h: Sensors watch the wheel speed. The box lets out air for a moment when a wheel locks. It is powered through the 7-way plug = Датчики следят за скоростью колёс. Блок на мгновение спускает воздух, если колесо блокируется. Питание через вилку 7-way
+f: Normal brakes still work, but the wheels can lock and the trailer can swing = Обычные тормоза работают, но колёса могут блокироваться и прицеп занесёт
+s: Yellow ABS lamp on the trailer stays on = Горит жёлтая лампа ABS на прицепе ; TRAILER ABS light on the dash = Лампа TRAILER ABS на панели ; Flat spots on tires = Плоские пятна на шинах
+c: Loose or dirty sensor = Отошёл или грязный датчик ; Cut wire = Порван провод ; Bad 7-way cord = Плохой кабель 7-way
+r: trailer-abs-light, trailer-nose, trailer-chamber
+w: abs
+# trailer-abs-light | trailer | r | wiring | Trailer ABS lamp (yellow) | Лампа ABS прицепа (жёлтая)
+t: ABS malfunction lamp | yellow ABS light
+l: Driver side, low, near the rear of the trailer = Со стороны водителя, внизу, ближе к заду прицепа
+p: Shows if the trailer ABS has a fault = Показывает неисправность ABS прицепа
+h: It lights for a moment when power comes on, then must go out = Загорается на мгновение при подаче питания, потом должна погаснуть
+f: A lamp that stays on, or never lights, is a violation = Горит постоянно или не загорается совсем: нарушение
+s: Lamp stays on while driving = Лампа горит на ходу ; Lamp never lights = Лампа не загорается
+c: ABS fault = Неисправность ABS ; Dead lamp = Перегорела лампа ; Low voltage in the cord = Низкое напряжение в кабеле
+r: trailer-abs, trailer-light
+w: abs
+# trailer-tank | trailer | r | air | Trailer air tank | Ресивер прицепа
+t: air tank, reservoir | air tank
+l: Across the frame, just in front of the axles = Поперёк рамы, прямо перед осями
+p: Stores air for the trailer brakes = Хранит воздух для тормозов прицепа
+h: The red line fills it. A cable or a small valve lets the water out = Наполняется по красной линии. Тросик или клапан спускает воду
+f: A leak keeps the trailer brakes from releasing = Утечка не даёт тормозам прицепа отпустить
+s: Constant hiss = Постоянное шипение ; Truck pressure drops when the red knob is in = Давление падает, когда нажата красная ручка ; Brakes freeze in winter = Зимой тормоза замерзают
+c: Rust = Ржавчина ; Open or broken drain valve = Открыт или сломан сливной клапан ; Loose fitting = Слабый фитинг
+r: trailer-air-line, trailer-chamber, trailer-nose
+w: air
+# trailer-air-line | trailer | r | air | Trailer air lines and wiring | Воздушные линии и проводка прицепа
+t: air lines, supply and control lines | air lines
+l: Along the middle under the floor, from the front wall to the axles = По центру под полом, от передней стенки к осям
+p: Red brings the supply air, blue brings the brake signal = Красная несёт запас воздуха, синяя сигнал торможения
+h: The wiring for lights and ABS runs next to them = Рядом идёт проводка света и ABS
+f: A cut red line locks the trailer brakes on the road = Порванная красная линия блокирует тормоза прицепа на дороге
+s: Hiss under the trailer = Шипит под прицепом ; Brakes lock by themselves = Тормоза блокируются сами ; Lights work on and off = Свет то есть, то нет
+c: Rubbing on the frame = Трётся о раму ; Road debris = Мусор с дороги ; Tandems moved and pulled the hose = Сдвинули тандем и потянули шланг
+r: trailer-tank, trailer-nose, trailer-chamber
+w: air
+# tire-inflation | trailer | r* | tire | Automatic tire inflation | Автоподкачка шин прицепа
+t: ATIS, MTIS, tire inflation system | tire air system
+l: Small box near the air tank and hoses at the hub caps. Not on every trailer = Коробка у ресивера и шланги у колпаков ступиц. Есть не на каждом прицепе
+p: Adds air to a trailer tire that is losing it = Подкачивает шину прицепа, которая теряет воздух
+h: It uses the trailer air through the hollow axles. A lamp on the front of the trailer shows that it is filling = Берёт воздух прицепа через полые оси. Лампа спереди на прицепе показывает подкачку
+f: It can hide a slow leak or stop working without anyone noticing = Может скрывать медленную утечку или незаметно перестать работать
+s: Inflation lamp stays on = Лампа подкачки не гаснет ; Hiss at a hub cap = Шипит у колпака ступицы ; One tire always low = Одна шина всегда спущена
+c: Nail in a tire = Гвоздь в шине ; Broken hose at the hub = Порван шланг у ступицы ; Valve closed = Закрыт кран
+r: trailer-tire, trailer-hub, trailer-tank
+w: none
+# landing-gear | trailer | r | coupling | Landing gear | Опоры прицепа (лапы)
+t: landing gear, landing legs, support gear | landing gear, legs, dollies
+l: Two legs under the front part of the trailer = Две ноги под передней частью прицепа
+p: Hold the front of the trailer when no truck is under it = Держат перед прицепа, когда тягача нет
+h: Down before the truck leaves, all the way up before it drives. On soft ground a plank goes under the feet = Опускают до отъезда тягача, поднимают полностью до движения. На мягкой земле кладут доску
+f: Bent legs cannot hold the trailer, and low legs hit railroad tracks = Погнутые ноги не держат прицеп, неподнятые цепляют рельсы
+s: Leg does not move = Нога не двигается ; Bent leg or brace = Погнута нога или раскос ; Trailer nose too low to couple = Нос прицепа слишком низко для сцепки
+c: Driven with the legs down = Поехали с опущенными ногами ; Trailer dropped too high = Прицеп бросили слишком высоко ; Stripped gears = Сорваны шестерни
+r: landing-crank, trailer-coupler
+w: none
+# landing-crank | trailer | r | coupling | Landing gear crank | Ручка опор прицепа
+t: crank handle, gearbox | crank
+l: Driver side, at the front leg = Со стороны водителя, у передней опоры
+p: Turns the legs up and down = Крутит опоры вверх и вниз
+h: Pushed in or pulled out it changes between low and high gear. It must be stored in its hook before driving = Нажата или вытянута: меняет низкую и высокую передачу. Перед поездкой её убирают в крюк
+f: Stripped gears mean the legs do not move under load = Сорванные шестерни: ноги не двигаются под нагрузкой
+s: Handle spins and nothing moves = Ручка крутится, ноги стоят ; Very hard to turn = Очень тяжело крутить ; Handle swings while driving = Ручка болтается на ходу
+c: Stripped gearbox = Сорван редуктор ; No grease = Нет смазки ; Too much weight on the legs = Слишком большой вес на ногах
+r: landing-gear
+w: none
+# trailer-coupler | trailer | r | coupling | Upper coupler and kingpin | Опорная плита и шкворень
+t: upper coupler, apron, kingpin | kingpin, apron
+l: Steel plate under the front of the trailer, with the pin in the middle = Стальная плита под передом прицепа, в центре шкворень
+p: The plate rests on the fifth wheel and the pin locks into it = Плита лежит на седле, шкворень запирается в нём
+h: All the pulling and braking goes through this one pin = Вся тяга и торможение идут через этот один палец
+f: A worn or bent pin can come out of the lock = Изношенный или погнутый шкворень может выйти из замка
+s: Trailer jerks on start and stop = Прицеп дёргает при старте и остановке ; Plate bent or cracked = Плита погнута или треснула ; Lock will not close = Замок не закрывается
+c: Hit too hard while coupling = Слишком сильный удар при сцепке ; Wear = Износ ; Wrong trailer height = Неверная высота прицепа
+r: fifth-wheel, locking-jaw, landing-gear
+w: none
+# trailer-nose | trailer | r | coupling | Trailer front connections | Разъёмы на передней стенке
+t: nose box, gladhands, 7-way receptacle | glad hands, plug
+l: Front wall of the trailer = Передняя стенка прицепа
+p: Red and blue air plus electricity enter the trailer here = Здесь в прицеп входят красный и синий воздух и электричество
+h: Red is supply, blue is brake signal, the round socket is the 7-way for lights and ABS = Красный: запас, синий: сигнал тормоза, круглое гнездо: 7-way для света и ABS
+f: Crossed or leaking lines mean the brakes do not release or do not work = Перепутали или травит: тормоза не отпускают или не работают
+s: Hiss at the front wall = Шипит у передней стенки ; Trailer lights dead = Свет прицепа не горит ; Brakes stay locked = Тормоза заперты
+c: Worn rubber seal = Изношена резинка ; Corroded pins = Окислились контакты ; Lines crossed = Перепутаны линии
+r: glad-hand, electrical-pigtail, trailer-air-line
+w: air
+# trailer-box | trailer | r | body | Trailer body (dry van) | Кузов прицепа (сухой фургон)
+t: van body, sidewalls, roof | the box, the trailer
+l: The big box, 53 ft long, 13 ft 6 in to the top on the road = Большой короб: длина 53 фута, высота на дороге 13 футов 6 дюймов
+p: Keeps the cargo dry and locked = Держит груз сухим и запертым
+h: Thin walls and roof on side rails. The walls carry part of the load = Тонкие стенки и крыша на продольных рейках. Стенки несут часть нагрузки
+f: A hole or a torn roof lets water in and the customer rejects the load = Дыра или порванная крыша: внутрь идёт вода, клиент не примет груз
+s: Light visible inside with the doors closed = Внутри виден свет при закрытых дверях ; Water or wet cargo = Вода или мокрый груз ; Torn side or roof = Порвана стенка или крыша
+c: Low bridge or tree branch = Низкий мост или ветка ; Forklift = Погрузчик ; Dock hit = Удар о док
+r: trailer-door, trailer-floor, trailer-tape
+w: none
+# trailer-floor | trailer | r | body | Trailer floor and crossmembers | Пол и поперечины прицепа
+t: floor, crossmembers, I-beams | floor
+l: Wood floor on steel beams, about 12 inches apart = Деревянный пол на стальных балках, примерно через 12 дюймов
+p: Carries the cargo and the forklift = Несёт груз и погрузчик
+h: The beams pass the weight to the side rails and the slide rails = Балки передают вес на боковые рейки и рельсы тандема
+f: Broken beams let the forklift fall through = Сломанные балки: погрузчик может провалиться
+s: Soft or broken boards = Мягкие или сломанные доски ; Hanging beam under the trailer = Под прицепом висит балка ; Hole in the floor = Дыра в полу
+c: Rust = Ржавчина ; Overloaded forklift = Перегруженный погрузчик ; Road damage = Повреждение на дороге
+r: trailer-box, slide-rail
+w: none
+# trailer-door | trailer | r | body | Rear doors and lock rods | Задние двери и запоры
+t: swing doors, lock rods, door hardware | doors
+l: Back of the trailer = Сзади прицепа
+p: Close the cargo in and take the seal = Закрывают груз, на них ставят пломбу
+h: Two rods on each door turn and lock at the top and bottom = По две штанги на двери поворачиваются и запираются сверху и снизу
+f: A door that will not lock means the truck cannot leave with the load = Дверь не запирается: с грузом ехать нельзя
+s: Handle will not close = Ручка не закрывается ; Door hangs = Дверь провисла ; Seal broken = Сорвана пломба
+c: Bent rod or hinge = Погнута штанга или петля ; Cargo leaning on the door = Груз давит на дверь ; Backed into something with open doors = Сдали назад с открытыми дверями
+r: trailer-box, trailer-light, rear-guard
+w: none
+# rear-guard | trailer | r | body | Rear impact guard (ICC bumper) | Задний отбойник (ICC bumper)
+t: rear impact guard, ICC bumper, underride guard | ICC bumper, DOT bumper
+l: Red and white bar below the rear doors = Красно-белая балка под задними дверями
+p: Stops a car from sliding under the trailer. The dock hook holds it too = Не даёт легковой машине уйти под прицеп. За него же держит крюк дока
+h: US rule: not higher than 22 inches from the ground = По правилам США не выше 22 дюймов от земли
+f: Bent or missing means the trailer can be put out of service = Погнут или отсутствует: прицеп могут поставить OOS
+s: Bent or hanging bar = Балка погнута или висит ; Dock lock does not catch = Замок дока не цепляет ; Cracked weld = Трещина шва
+c: Hit a dock or a car = Удар о док или машину ; Rust = Ржавчина
+r: trailer-door, trailer-tape, trailer-light
+w: none
+# trailer-light | trailer | r | wiring | Trailer lights | Огни прицепа
+t: stop, tail, turn, marker, clearance and ID lamps | trailer lights
+l: Rear sill, rear top corners, sides and front corners = Задний порог, верхние углы сзади, бока и передние углы
+p: Show the trailer, the braking and the turns = Показывают прицеп, торможение и повороты
+h: Power comes through the 7-way cord from the truck = Питание идёт по кабелю 7-way от тягача
+f: One dead lamp is a violation and a reason to be stopped = Одна негорящая лампа это нарушение и повод остановить
+s: One light out = Не горит одна лампа ; All trailer lights out = Не горит весь прицеп ; Lights flicker = Свет мигает
+c: Dead lamp = Перегорела лампа ; Corroded plug = Окислилась вилка ; Blown fuse on the truck = Сгорел предохранитель на тягаче
+r: trailer-nose, trailer-abs-light, electrical-pigtail
+w: none
+# trailer-tape | trailer | r | body | Reflective tape | Светоотражающая лента
+t: conspicuity tape, DOT tape | DOT tape
+l: Along both sides, on the rear and at the top rear corners = Вдоль обоих боков, сзади и в верхних задних углах
+p: Lets other drivers see the trailer at night = Чтобы ночью прицеп видели другие водители
+h: Red and white pieces shine back the headlights = Красные и белые полосы отражают свет фар
+f: Missing tape is a violation = Нет ленты: нарушение
+s: Tape peeled or covered with dirt = Лента отклеилась или в грязи ; Pieces missing after a repair = После ремонта не хватает кусков
+c: Body repair = Ремонт кузова ; Age and washing = Возраст и мойки
+r: trailer-box, rear-guard
+w: none
+# trailer-flap | trailer | r | body | Trailer mud flaps | Брызговики прицепа
+t: mud flaps | mud flaps
+l: Behind the rear trailer wheels = За задними колёсами прицепа
+p: Stop water and stones from hitting cars behind = Не дают воде и камням лететь в машины сзади
+h: Rubber sheets on a steel arm = Резиновые листы на стальной штанге
+f: Missing flaps bring a ticket in many states = Без брызговиков во многих штатах штраф
+s: Flap missing or torn = Брызговика нет или порван ; Flap drags on the ground = Брызговик волочится
+c: Tire blowout = Взрыв шины ; Backed over it = Наехали задом ; Tandems slid all the way back = Тандем сдвинут до конца назад
+r: trailer-tire, slider
+w: none
+# trailer-skirt | trailer | r* | body | Trailer side skirts | Боковые юбки прицепа
+t: side skirts, aero skirts | skirts
+l: Long panels under both sides, between the legs and the axles. Not on every trailer = Длинные панели под боками между опорами и осями. Есть не на каждом прицепе
+p: Save fuel by keeping the wind out from under the trailer = Экономят топливо, не пускают ветер под прицеп
+h: They bend when they touch the ground and spring back = Гнутся, если касаются земли, и возвращаются
+f: A torn skirt can drag on the road or hit a tire = Порванная юбка волочится или бьёт по шине
+s: Panel hangs or flaps = Панель висит или хлопает ; Scraping noise = Скребущий звук
+c: Steep dock or railroad crossing = Крутой заезд или переезд ; Curb = Бордюр ; Snow and ice = Снег и лёд
+r: trailer-box, landing-gear
+w: none
