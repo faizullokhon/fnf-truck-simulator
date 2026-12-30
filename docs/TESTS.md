@@ -31,6 +31,6 @@ The picture is redrawn only when something moves, so an open tab does not heat t
 
 ## Not tested
 
-- **Frames per second on a real office laptop.** The test machine has no graphics card, so any number from it would be meaningless. Open the site on the slowest laptop in the office, turn the truck and open the hood. If it stutters, set Graphics to Low and tell the developer the laptop model.
+- **Speed on a typical Windows office laptop.** On a MacBook Pro with an M4 chip it ran at 120 frames per second, whole truck and engine bay, in a 751x804 window. That is a fast computer. Open the site on the slowest laptop in the office, turn the truck and open the hood. If it stutters, set Graphics to Low.
 - Safari, Firefox and real phones. The layout was checked in Chrome at phone sizes only.
 - Screen readers.

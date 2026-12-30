@@ -175,10 +175,16 @@ function Rig({ model, level, setLevel }: { model: TruckModel; level: Exclude<Qua
   return <OrbitControls ref={orbit as never} makeDefault enableDamping dampingFactor={0.12} minDistance={0.12} maxDistance={26} maxPolarAngle={Math.PI * 0.97} zoomSpeed={0.9} onChange={() => { R.current.dirty = true; }} />;
 }
 
+/** Shown when the computer has no 3D support. The guide, calls and tests are text and keep working. */
+function NoView() {
+  const ru = useApp((s) => s.lang === 'ru'), open = useApp((s) => s.rightOpen), side = open ? sidePanel() : 0;
+  return <div role="alert" className="absolute inset-y-0 left-0 grid place-items-center p-8 text-center max-sm:items-start" style={{ right: side }}><div className="max-w-[380px]"><h2 className="mt-0 mb-2 text-[22px]">{ru ? 'Этот браузер не показывает 3D' : 'This browser cannot show 3D'}</h2><p className="m-0 text-[15px] text-[var(--mut)]">{ru ? 'Откройте сайт в Chrome. Если уже в Chrome: Настройки, Система, включите аппаратное ускорение и перезапустите его. Проблемы водителей и звонки работают и без 3D.' : 'Open the site in Chrome. Already in Chrome? Go to Settings, System, turn on graphics acceleration and restart it. Common problems and practice calls work without 3D.'}</p></div></div>;
+}
+
 class Boundary extends ReactComponent<{ children: ReactNode }, { err: string | null }> {
   state = { err: null as string | null };
   static getDerivedStateFromError(e: Error) { return { err: e.message }; }
-  render() { return this.state.err ? <div className="absolute inset-0 grid place-items-center p-8 text-center text-[15px] text-[var(--mut)]">The 3D view could not start: {this.state.err}. Check that hardware acceleration is on in the browser settings, then reload.</div> : this.props.children; }
+  render() { return this.state.err ? <NoView /> : this.props.children; }
 }
 
 export default function Viewer() {
