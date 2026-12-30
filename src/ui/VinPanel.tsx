@@ -11,7 +11,7 @@ const NOTE: Record<VinError['kind'], T> = { offline: ['The NHTSA database did no
 
 function Facts({ info: i }: { info: VinInfo }) {
   const t = useT(), [ok, setOk] = useState(false), title = [i.year, i.make, i.model].filter(Boolean).join(' ');
-  const rows: [T, string][] = ([[['Type', 'Тип'], i.kind], [['Model code', 'Код модели'], i.code], [['Cab', 'Кабина'], i.trim], [['Engine', 'Двигатель'], i.engine], [['Fuel', 'Топливо'], i.fuel], [['Drive', 'Привод'], i.drive], [['Weight class', 'Класс'], i.weight], [['Built in', 'Собран'], i.plant], [['Built by', 'Производитель'], i.builder]] as [T, string][]).filter(([, v]) => v);
+  const rows: [T, string][] = ([[['Type', 'Тип'], i.kind], [['Model code', 'Код модели'], i.code], [/cab|sleeper/i.test(i.trim) ? ['Cab', 'Кабина'] : ['Version', 'Версия'], i.trim], [['Engine', 'Двигатель'], i.engine], [['Fuel', 'Топливо'], i.fuel], [['Drive', 'Привод'], i.drive], [['Weight class', 'Класс'], i.weight], [['Built in', 'Собран'], i.plant], [['Built by', 'Производитель'], i.builder]] as [T, string][]).filter(([, v]) => v);
   const copy = () => { void navigator.clipboard?.writeText([title, `VIN ${i.vin}`, ...rows.map(([n, v]) => `${n[0]}: ${v}`)].join('\n')).then(() => { setOk(true); setTimeout(() => setOk(false), 2500); }).catch(() => undefined); };
   return <section className="sec"><h3 className="!mb-0 !text-[24px]">{title}</h3><p className="num mt-0 mb-3 text-[13px] text-[var(--mut)]">{i.vin}</p>
     <dl className="m-0 grid grid-cols-[104px_1fr] gap-x-3 gap-y-[6px]">{rows.map(([n, v]) => <div key={n[0]} className="contents"><dt className="text-[var(--mut)]">{t(n)}</dt><dd className="m-0 min-w-0 break-words">{v}</dd></div>)}</dl>
