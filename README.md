@@ -20,7 +20,7 @@ Needs Node.js 20.19 or newer.
     npm run check:data   # every part, tour, call, problem and source fits together
     npm test             # needs Chrome and `npm run preview` running in another window
     npm run docs         # rewrite docs/ACCURACY.md and docs/components.csv
-    npm run build:single # one HTML file that opens without a server (about 35 MB)
+    npm run build:single # one HTML file that opens without a server (about 24 MB)
 
 ## Put it online
 
