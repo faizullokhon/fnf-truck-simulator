@@ -1,0 +1,180 @@
+# air-compressor | brakes | v | air | Air compressor | Воздушный компрессор
+t: compressor, air pump | compressor
+l: Driver-side rear of the engine = Со стороны водителя, сзади двигателя
+p: Makes compressed air for the brakes and suspension = Делает сжатый воздух для тормозов и подвески
+h: The engine gears drive a small piston. The governor tells it when to pump = Шестерни двигателя крутят маленький поршень. Регулятор говорит, когда качать
+f: Pressure builds slowly or not at all = Давление растёт медленно или не растёт
+s: Air builds too slowly = Воздух долго набирается ; Oil in the air tanks = Масло в ресиверах ; Knock from the compressor = Стук компрессора
+c: Worn rings = Износ колец ; Governor fault = Сломан регулятор ; Big leak elsewhere = Большая утечка в другом месте ; Plugged discharge line = Забита линия нагнетания
+r: air-governor, air-dryer, air-tank
+w: air
+# air-governor | brakes | r | air | Air governor | Регулятор давления воздуха
+t: governor | governor
+l: On or near the air compressor = На воздушном компрессоре или рядом
+p: Starts and stops the compressor at set pressures = Включает и выключает компрессор при заданном давлении
+h: Normal system pressure sits between about 100 and 120 psi on this truck = Нормальное давление на этом грузовике около 100–120 psi
+f: Pressure stops too low or climbs too high = Давление не доходит или растёт слишком высоко
+s: Pressure stuck low = Давление застыло низко ; Safety valve pops = Срабатывает предохранительный клапан ; Constant pumping = Качает без остановки
+c: Dirt or oil inside = Грязь или масло внутри ; Failed valve = Сломан клапан
+r: air-compressor, air-dryer, air-pressure-gauge
+w: air
+# air-dryer | brakes | r | air | Air dryer | Осушитель воздуха
+t: dryer, air dryer cartridge | air dryer
+l: Driver-side frame rail behind the front wheel = На левом лонжероне за передним колесом
+p: Takes water and oil out of the compressed air = Убирает воду и масло из сжатого воздуха
+h: Air passes through drying beads. A short blast of air (purge) cleans it when the compressor stops = Воздух идёт через гранулы. Короткий выброс (purge) очищает их, когда компрессор отключается
+f: Wet air freezes valves in winter and rusts the tanks = Влажный воздух замерзает зимой и ржавит ресиверы
+s: Purge valve leaks all the time = Клапан сброса шипит постоянно ; Water in the tanks = Вода в ресиверах ; Brakes freeze up = Замерзают тормоза
+c: Old cartridge = Старый картридж ; Stuck purge valve = Залип клапан сброса ; Heater not working = Не работает подогрев
+r: air-compressor, air-governor, air-tank
+w: air
+# air-tank | brakes | r* | air | Air tanks (reservoirs) | Ресиверы (воздушные баки)
+t: wet tank, primary, secondary | air tanks
+l: On both frame rails ahead of the drive wheels = На лонжеронах перед ведущими колёсами
+p: Store compressed air for the brakes = Хранят сжатый воздух для тормозов
+h: Primary and secondary circuits are separate, so one leak does not empty both = Первичный и вторичный контуры разделены, одна утечка не сливает оба
+f: A leak or water inside cuts braking reserve = Утечка или вода внутри уменьшает запас торможения
+s: Hiss near a tank = Шипение у ресивера ; Water or oil at the drain = Вода или масло из слива
+c: Rust = Ржавчина ; Leaking drain valve = Течёт кран слива ; Loose fitting = Ослаб фитинг
+r: air-dryer, air-line, air-pressure-gauge
+w: air, stop
+# air-line | brakes | r | air | Air lines and fittings | Воздушные трубки и фитинги
+t: air lines, nylon lines | air hoses
+l: Along the frame to every brake and valve = Вдоль рамы к каждому тормозу и клапану
+p: Carry air to the brakes, valves and suspension = Ведут воздух к тормозам, клапанам и подвеске
+h: Coloured nylon tubes push into brass fittings = Цветные трубки вставлены в латунные фитинги
+f: A cut line drops pressure and can set the spring brakes = Порванная трубка сбрасывает давление и может включить стояночные тормоза
+s: Loud hiss = Громкое шипение ; Pressure drops when parked = Давление падает на стоянке ; Pressure drops when braking = Давление падает при торможении
+c: Rubbing on metal = Трётся о металл ; Heat damage = Оплавлена ; Loose fitting = Ослаб фитинг
+r: air-tank, brake-chamber, tractor-protection-valve
+w: air, stop
+# brake-chamber | brakes | r | air | Brake chambers (service) | Тормозные камеры (рабочие)
+t: chamber, can, pancake | brake can
+l: At every wheel end = У каждого колеса
+p: Turn air pressure into a push on the brake = Превращают давление воздуха в усилие на тормоз
+h: Air bends a rubber diaphragm that pushes a rod = Воздух прогибает резиновую диафрагму, она толкает шток
+f: A torn diaphragm leaks when the pedal is pressed = Порванная диафрагма травит при нажатии педали
+s: Hiss only with the brake pedal down = Шипит только при нажатой педали ; One wheel brakes weakly = Одно колесо тормозит слабо
+c: Torn diaphragm = Порвана диафрагма ; Loose clamp ring = Ослабло кольцо
+r: spring-brake, slack-adjuster, air-line
+w: air
+# spring-brake | brakes | r | air | Spring brakes (parking section) | Энергоаккумуляторы
+t: spring brake, 30/30, piggyback | parking brake chamber
+l: Rear half of the drive-axle brake chambers = Задняя часть камер на ведущих осях
+p: Hold the truck when parked and stop it if air is lost = Держат грузовик на стоянке и останавливают при потере воздуха
+h: A very strong spring applies the brake. Air pressure holds the spring back = Мощная пружина включает тормоз. Давление воздуха её сжимает
+f: Without air the brakes stay locked. Never open this chamber, the spring can kill = Без воздуха тормоза заблокированы. Камеру нельзя вскрывать, пружина может убить
+s: Brakes will not release = Тормоза не отпускают ; Constant hiss with the parking brake released = Шипит при отпущенном стояночном ; One wheel drags and gets hot = Одно колесо тянет и греется
+c: Low air pressure = Низкое давление ; Broken spring = Сломана пружина ; Torn diaphragm = Порвана диафрагма
+r: brake-chamber, parking-brake, air-tank
+w: air, brake
+# slack-adjuster | brakes | r* | air | Slack adjusters | Регулировочные рычаги (трещотки)
+t: slacks, automatic slack adjuster, ASA | slacks
+l: Between the chamber rod and the S-cam, on drum brakes = Между штоком камеры и валом S-cam, на барабанных тормозах
+p: Pass the push to the S-cam and take up lining wear = Передают усилие на S-cam и компенсируют износ накладок
+h: Automatic types adjust themselves. If one keeps going out of adjustment, something is worn = Автоматические подводят себя сами. Если рычаг снова «ушёл», где-то износ
+f: Long rod travel means weak brakes and an out-of-service risk = Большой ход штока: слабые тормоза и риск запрета движения
+s: Brake out of adjustment at inspection = На инспекции «brake out of adjustment» ; Truck pulls when braking = Тянет при торможении
+c: Worn clevis or bushing = Износ вилки или втулки ; Failed adjuster = Сломан механизм
+r: s-cam, brake-chamber, brake-shoe
+w: none
+# s-cam | brakes | r* | air | S-cam and camshaft | Разжимной кулак (S-cam)
+t: S-cam, cam tube | S-cam
+l: Behind each drum brake = За каждым барабанным тормозом
+p: Spreads the brake shoes against the drum = Разжимает колодки к барабану
+h: It is shaped like the letter S. When it turns, the rollers move apart = Имеет форму буквы S. При повороте ролики расходятся
+f: Worn bushings let it wobble and braking is uneven = Износ втулок: вал болтается, торможение неровное
+s: Uneven lining wear = Неровный износ накладок ; Brake grabs = Тормоз хватает
+c: No grease = Нет смазки ; Worn bushings = Износ втулок
+r: slack-adjuster, brake-shoe, brake-drum
+w: none
+# brake-shoe | brakes | r* | air | Brake shoes and linings | Тормозные колодки (барабанные)
+t: shoes, linings | brake shoes
+l: Inside the brake drum = Внутри тормозного барабана
+p: Rub on the drum to slow the wheel = Трутся о барабан и тормозят колесо
+h: The S-cam pushes both shoes outward = S-cam раздвигает обе колодки
+f: Thin or oily linings lose grip = Тонкие или замасленные накладки не держат
+s: Long stopping distance = Длинный тормозной путь ; Squeal or metal grinding = Писк или скрежет ; Burning smell = Запах гари
+c: Wear = Износ ; Oil from a leaking wheel seal = Масло из сальника ступицы ; Dragging brake = Тормоз не отпускает
+r: brake-drum, s-cam, wheel-seal
+w: none
+# brake-drum | brakes | r* | air | Brake drums | Тормозные барабаны
+t: drums | drums
+l: Behind the wheels on the drive axles in this model = За колёсами ведущих осей в этой модели
+p: Give the shoes a surface to press on = Поверхность, на которую давят колодки
+h: The heavy iron ring turns with the wheel and soaks up heat = Тяжёлое чугунное кольцо крутится с колесом и принимает тепло
+f: An overheated drum cracks and braking fades = Перегретый барабан трескается, торможение слабеет
+s: Cracks or blue spots = Трещины или синие пятна ; Shake when braking = Вибрация при торможении ; Smoke from a wheel = Дым от колеса
+c: Overheating downhill = Перегрев на спуске ; Dragging brake = Тормоз не отпускает ; Wear = Износ
+r: brake-shoe, wheel-hub, spring-brake
+w: brake
+# brake-spider | brakes | r* | air | Brake spider and bracket | Тормозной суппорт барабана (спайдер)
+t: spider | bracket behind the drum
+l: Bolted to the axle behind the drum = Прикручен к оси за барабаном
+p: Holds the brake shoes and cam in place = Держит колодки и вал на месте
+h: The shoe anchor pins sit in it = В нём стоят оси колодок
+f: A crack or loose bolts let the brake shift = Трещина или слабые болты дают тормозу сместиться
+s: Clunk when braking = Стук при торможении ; Uneven wear = Неровный износ
+c: Loose bolts = Ослабли болты ; Impact = Удар
+r: brake-shoe, s-cam, axle-housing
+w: none
+# brake-rotor | brakes | r* | air | Brake rotors | Тормозные диски
+t: rotors, discs | rotors
+l: Steer axle in this model, inside the wheel = На передней оси в этой модели, внутри колеса
+p: Spin with the wheel so the pads can clamp them = Крутятся с колесом, колодки их зажимают
+h: Slots between the two faces pump cooling air = Каналы между поверхностями прогоняют воздух
+f: Cracked or thin rotors must be replaced = Треснувшие или тонкие диски меняют
+s: Shake in the wheel when braking = Руль бьёт при торможении ; Deep grooves = Глубокие канавки
+c: Overheating = Перегрев ; Worn-out pads = Стёрты колодки
+r: brake-caliper, brake-pad, wheel-hub
+w: none
+# brake-caliper | brakes | r* | air | Air disc brake calipers | Тормозные суппорты
+t: caliper, ADB | caliper
+l: Around the rotor on the steer axle in this model = Вокруг диска на передней оси в этой модели
+p: Squeeze the pads onto the rotor = Сжимают колодки на диске
+h: The brake chamber pushes a lever inside, and the caliper slides on pins = Камера толкает рычаг внутри, суппорт скользит по пальцам
+f: Seized pins make a brake drag or work on one side = Закисшие пальцы: тормоз тянет или работает одной стороной
+s: Hot wheel = Горячее колесо ; Pulls to one side = Тянет в сторону ; One pad worn more = Одна колодка стёрта сильнее
+c: Seized slide pins = Закисли пальцы ; Torn boots = Порваны пыльники
+r: brake-pad, brake-rotor, brake-chamber
+w: brake
+# brake-pad | brakes | r* | air | Brake pads | Тормозные колодки (дисковые)
+t: pads | pads
+l: Inside the caliper, both sides of the rotor = Внутри суппорта, с двух сторон диска
+p: Press on the rotor to slow the wheel = Прижимаются к диску и тормозят колесо
+h: Friction material is bonded to a steel plate = Фрикционный материал на стальной пластине
+f: Worn pads cut into the rotor = Стёртые колодки режут диск
+s: Metal grinding = Скрежет металла ; Pad wear message = Сообщение об износе колодок
+c: Normal wear = Обычный износ ; Seized caliper = Закис суппорт
+r: brake-caliper, brake-rotor
+w: brake
+# abs-sensor | brakes | r | air | ABS wheel speed sensors | Датчики ABS
+t: ABS sensor, wheel speed sensor | ABS sensor
+l: At the wheel ends, next to a toothed ring = У колёс, рядом с зубчатым кольцом
+p: Tell the ABS computer how fast each wheel turns = Сообщают блоку ABS скорость каждого колеса
+h: The sensor counts teeth on the ring. The gap must be very small = Датчик считает зубья, зазор должен быть очень мал
+f: ABS and traction control switch off. Normal brakes still work = ABS и антипробуксовка отключаются. Обычные тормоза работают
+s: Amber ABS light stays on = Горит жёлтая лампа ABS ; Traction or cruise not available = Не работает антипробуксовка или круиз
+c: Sensor pushed back = Датчик отодвинулся ; Damaged wire = Повреждён провод ; Loose wheel bearing = Люфт подшипника
+r: abs-modulator, wheel-hub, wiring-harness
+w: abs
+# abs-modulator | brakes | r | air | ABS modulator valves | Модуляторы ABS
+t: modulators | ABS valve
+l: On the rear frame crossmember = На поперечине рамы сзади
+p: Release and reapply the brakes very fast to stop wheel lock-up = Быстро отпускают и включают тормоза, чтобы колёса не блокировались
+h: The ABS computer opens small valves many times a second = Блок ABS открывает клапаны много раз в секунду
+f: A stuck valve leaks or turns ABS off = Залипший клапан травит или отключает ABS
+s: ABS light = Лампа ABS ; Hiss at the rear crossmember = Шипение у задней поперечины
+c: Dirt or water in the air = Грязь или вода в воздухе ; Wiring = Проводка
+r: abs-sensor, air-line, brake-chamber
+w: abs, air
+# tractor-protection-valve | brakes | r | air | Tractor protection valve | Клапан защиты тягача
+t: TP valve | protection valve
+l: On the frame behind the cab = На раме за кабиной
+p: Saves the tractor's air if the trailer lines break = Сохраняет воздух тягача, если порвались линии прицепа
+h: It closes when trailer supply pressure falls, so the tractor can still stop = Закрывается при падении давления прицепа, и тягач может затормозить
+f: A bad valve can drain the tractor or leave the trailer without brakes = Сломанный клапан сливает воздух тягача или оставляет прицеп без тормозов
+s: Air leaks at the back of the cab = Воздух травит за кабиной ; Trailer brakes will not release = Тормоза прицепа не отпускают
+c: Dirt inside = Грязь внутри ; Worn seals = Износ уплотнений
+r: trailer-air-supply, glad-hand, emergency-line
+w: air

@@ -1,0 +1,370 @@
+# fifth-wheel | coupling | r | coupling | Fifth wheel plate | Седло (седельно-сцепное устройство)
+t: fifth wheel, 5th wheel | fifth wheel
+l: On the frame above the drive axles = На раме над ведущими осями
+p: Carries the front of the trailer and lets it turn = Держит перед прицепа и даёт ему поворачиваться
+h: The trailer kingpin slides into the slot and the jaws lock around it. Grease lets the plates turn = Шкворень прицепа входит в вырез, захваты закрываются. Смазка даёт пластинам вращаться
+f: A bad lock can drop the trailer = Плохой замок может отпустить прицеп
+s: Clunk on start and stop = Стук при старте и остановке ; Hard steering with a trailer = Тяжёлый руль с прицепом ; Gap between plate and trailer = Щель между седлом и прицепом
+c: No grease = Нет смазки ; Worn jaws = Износ захватов ; Wrong trailer height = Неверная высота прицепа
+r: locking-jaw, kingpin, release-handle, fifth-wheel-slide
+w: none
+# locking-jaw | coupling | s | coupling | Locking jaws | Захваты седла
+t: jaws, locks | jaws
+l: Under the plate, around the kingpin hole = Под плитой, вокруг отверстия для шкворня
+p: Close around the kingpin and hold it = Закрываются вокруг шкворня и держат его
+h: The driver must look with a flashlight to see them closed, then do a tug test = Водитель смотрит с фонариком, что они закрыты, потом делает проверку рывком
+f: Worn jaws rattle or fail to lock = Изношенные захваты стучат или не закрываются
+s: Will not lock = Не закрывается ; Trailer jerks = Прицеп дёргает
+c: Dirt or old grease = Грязь или старая смазка ; Wear = Износ
+r: fifth-wheel, kingpin, release-handle
+w: none
+# release-handle | coupling | r | coupling | Release handle | Ручка расцепки
+t: release handle, pull handle | fifth wheel handle
+l: Driver side, sticking out from the fifth wheel = Со стороны водителя, торчит из седла
+p: Opens the jaws to drop the trailer = Открывает захваты, чтобы отцепить прицеп
+h: It will not move if the trailer is pulling on the kingpin = Не двигается, если прицеп тянет шкворень
+f: The trailer cannot be dropped = Прицеп нельзя отцепить
+s: Handle will not pull = Ручка не вытягивается ; Handle does not go back in = Ручка не возвращается
+c: Load on the kingpin = Нагрузка на шкворень ; Rust or dirt = Ржавчина или грязь ; Bent rod = Погнута тяга
+r: locking-jaw, fifth-wheel, fifth-wheel-slide
+w: none
+# fifth-wheel-slide | coupling | r* | coupling | Fifth wheel slide | Механизм сдвига седла
+t: slider, sliding fifth wheel | slider
+l: Rails under the fifth wheel = Направляющие под седлом
+p: Moves the fifth wheel to share weight between the axles = Сдвигает седло и распределяет вес между осями
+h: Air pulls two locking plungers out of the teeth = Воздух вытягивает два фиксатора из зубьев
+f: A stuck slide keeps the weight wrong, a loose one is dangerous = Застряло: вес не распределить, не заперто: опасно
+s: Will not slide = Не двигается ; Overweight on one axle = Перевес на одной оси
+c: Rust = Ржавчина ; No air to the cylinder = Нет воздуха в цилиндре ; Plungers under load = Фиксаторы под нагрузкой
+r: fifth-wheel, fifth-wheel-switch, frame-rail
+w: none
+# fifth-wheel-bracket | coupling | r | coupling | Fifth wheel mounting brackets | Кронштейны седла
+t: mounting brackets, saddle | mounts
+l: Both sides under the plate = По бокам под плитой
+p: Hold the plate and let it tilt = Держат плиту и дают ей качаться
+h: Pins and rubber bushings let the plate rock front to back = Пальцы и втулки дают качаться вперёд-назад
+f: Cracks or loose bolts are an out-of-service defect = Трещины или слабые болты: запрет движения
+s: Plate moves too much = Плита сильно болтается ; Cracks at the welds = Трещины у сварки
+c: Worn bushings = Износ втулок ; Loose bolts = Ослабли болты
+r: fifth-wheel, fifth-wheel-slide
+w: none
+# kingpin | coupling | s | coupling | Trailer kingpin | Шкворень прицепа
+t: kingpin, king pin | pin on the trailer
+l: Under the front of the trailer. Shown here in the locked position = Под передом прицепа. Здесь показан в замке
+p: The steel pin that joins the trailer to the fifth wheel = Стальной палец, который соединяет прицеп с седлом
+h: It is two inches thick with a groove for the jaws = Толщина два дюйма, есть канавка для захватов
+f: A worn or bent pin can fail to lock = Изношенный или погнутый палец не запирается
+s: Trailer rattles = Прицеп стучит ; Hard to couple = Трудно сцепить
+c: Wear = Износ ; Hit while coupling = Удар при сцепке
+r: fifth-wheel, locking-jaw
+w: none
+# glad-hand | coupling | r | air | Glad hands (red and blue) | Соединительные головки (glad hands)
+t: glad hands | glad hands
+l: Ends of the air lines behind the cab = Концы воздушных шлангов за кабиной
+p: Join the tractor's air to the trailer = Соединяют воздух тягача с прицепом
+h: Red is emergency (supply), blue is service. A rubber seal sits in each = Красная: аварийная (питание), синяя: рабочая. Внутри резиновое кольцо
+f: A bad seal leaks and trailer brakes may not release = Плохое кольцо травит, тормоза прицепа не отпускают
+s: Hiss at the front of the trailer = Шипение у прицепа ; Trailer brakes locked = Тормоза прицепа заблокированы ; No trailer brakes = Нет тормозов прицепа
+c: Worn seal = Износ кольца ; Lines crossed = Перепутаны линии ; Dirt or ice = Грязь или лёд
+r: emergency-line, service-line, tractor-protection-valve
+w: air
+# emergency-line | coupling | r | air | Emergency air line (red) | Аварийная линия (красная)
+t: red line, supply line | red hose
+l: Coiled red hose behind the cab = Красный спиральный шланг за кабиной
+p: Fills the trailer tanks and releases the trailer spring brakes = Наполняет ресиверы прицепа и отпускает его стояночные тормоза
+h: If it breaks, the trailer brakes lock on by themselves = Если порвётся, тормоза прицепа включатся сами
+f: The trailer cannot move = Прицеп не поедет
+s: Trailer dragging = Прицеп тянет с тормозами ; Loud leak behind the cab = Громкая утечка за кабиной
+c: Cut or chafed hose = Порван или перетёрт шланг ; Bad glad hand seal = Плохое кольцо
+r: glad-hand, service-line, trailer-air-supply
+w: air
+# service-line | coupling | r | air | Service air line (blue) | Рабочая линия (синяя)
+t: blue line, control line | blue hose
+l: Coiled blue hose behind the cab = Синий спиральный шланг за кабиной
+p: Sends the brake pedal signal to the trailer = Передаёт сигнал педали тормоза на прицеп
+h: It has pressure only while the driver brakes = Давление в ней есть только при торможении
+f: The trailer does not brake with the tractor = Прицеп не тормозит вместе с тягачом
+s: Trailer pushes the truck when braking = Прицеп толкает при торможении ; Air loss only with the pedal down = Утечка только при нажатой педали
+c: Leak = Утечка ; Lines crossed = Перепутаны линии ; Pinched hose = Пережат шланг
+r: glad-hand, emergency-line, pedals
+w: air
+# electrical-pigtail | coupling | r | wiring | Electrical pigtail (7-way) | Электрический кабель прицепа (7-pin)
+t: pigtail, 7-way, light cord | light cord
+l: Green coiled cable behind the cab = Зелёный спиральный кабель за кабиной
+p: Powers the trailer lights and trailer ABS = Питает свет и ABS прицепа
+h: Seven pins carry lights, turn signals, brake lights, ABS power and ground = Семь контактов: габариты, повороты, стопы, питание ABS и масса
+f: Trailer lights fail and the truck is not legal to run at night = Не горит свет прицепа, ночью ехать нельзя
+s: All trailer lights out = Не горит весь свет прицепа ; One light circuit out = Не работает одна цепь ; Trailer ABS light on = Горит ABS прицепа
+c: Dirty or bent pins = Грязные или погнутые контакты ; Broken wire in the cable = Обрыв в кабеле ; Blown fuse = Сгорел предохранитель
+r: rear-light, vpdm, glad-hand
+w: abs
+# catwalk | coupling | r | coupling | Catwalk (deck plate) | Площадка за кабиной
+t: deck plate, catwalk | catwalk
+l: On the frame behind the sleeper = На раме за спальником
+p: A place to stand while hooking up lines = Место, где стоят при подключении шлангов
+h: Raised pattern gives grip = Рифлёная поверхность не даёт скользить
+f: A loose or oily deck is a fall hazard = Незакреплённая или скользкая площадка: риск падения
+s: Loose plate = Плита болтается ; Oil or ice on the deck = Масло или лёд
+c: Missing bolts = Нет болтов ; Damage = Повреждение
+r: glad-hand, frame-rail
+w: none
+# dashboard | cabin | r | cabin | Dashboard | Панель приборов (торпедо)
+t: dash | dash
+l: Front of the cabin = Передняя часть кабины
+p: Holds the gauges, switches and vents = На ней приборы, кнопки и дефлекторы
+h: Wiring and control modules sit behind the panels = За панелями проводка и блоки
+f: Broken switches or trim can hide a wiring fault = За сломанной кнопкой может быть проблема проводки
+s: Dead switches = Не работают кнопки ; Rattle = Дребезг
+c: Loose connector = Отошёл разъём ; Damage = Повреждение
+r: instrument-cluster, ssam, hvac-control
+w: none
+# instrument-cluster | cabin | r | cabin | Instrument cluster | Щиток приборов
+t: cluster, ICU | gauges
+l: Behind the steering wheel = За рулём
+p: Shows speed, rpm, pressures, temperatures and warnings = Показывает скорость, обороты, давление, температуру и предупреждения
+h: The display in the middle shows messages and fault codes. Ask the driver for a photo of it = На экране в центре сообщения и коды. Просите у водителя фото
+f: The driver loses key information = Водитель теряет важную информацию
+s: Gauges sweep or go dark = Стрелки прыгают или всё гаснет ; Blank display = Пустой экран
+c: Low voltage = Низкое напряжение ; Lost data link = Потеря связи ; Failed cluster = Сломан щиток
+r: warning-lights, ssam, air-pressure-gauge
+w: cel, battery
+# warning-lights | cabin | r | cabin | Dashboard warning lights | Контрольные лампы
+t: telltales, amber light, red light | dash lights
+l: Row of lights at the top of the cluster = Ряд ламп вверху щитка
+p: Warn the driver early = Заранее предупреждают водителя
+h: Amber means get it checked soon. Red means stop safely now = Жёлтый: скоро проверить. Красный: безопасно остановиться сейчас
+f: An ignored red light can cost an engine = Игнор красной лампы может стоить двигателя
+s: Check engine on = Горит Check Engine ; Red stop light on = Горит красная STOP ; Light flashes = Лампа мигает
+c: A fault in the system it belongs to = Неисправность в своей системе ; Failed sensor = Сломан датчик
+r: instrument-cluster, mcm
+w: cel, stop
+# air-pressure-gauge | cabin | r | air | Air pressure gauges | Манометры воздуха
+t: primary and secondary air gauges | air gauges
+l: Left side of the cluster = Левая часть щитка
+p: Show pressure in the primary and secondary air tanks = Показывают давление в первичном и вторичном контуре
+h: Normal is 100 to 120 psi. The low-air warning comes on near 70 psi on this truck = Норма 100–120 psi. На этом грузовике предупреждение около 70 psi
+f: A falling needle means a leak or no supply. The truck must not be moved below the minimum = Стрелка падает: утечка или нет подачи. Ниже минимума двигаться нельзя
+s: Needle drops while parked = Стрелка падает на стоянке ; Buzzer = Зуммер ; One gauge lower than the other = Один прибор ниже другого
+c: Air leak = Утечка ; Compressor or governor fault = Компрессор или регулятор
+r: air-tank, air-compressor, parking-brake
+w: air, stop
+# coolant-temp-gauge | cabin | r | coolant | Coolant temperature gauge | Указатель температуры антифриза
+t: temp gauge | temp gauge
+l: Right side of the cluster, upper = Правая часть щитка, сверху
+p: Shows engine coolant temperature = Показывает температуру антифриза
+h: Normal running is 175 to 195 F. The limit for a DD15 is 234 F, then CHECK and STOP come on = Обычно 175–195 °F (79–91 °C). Предел для DD15: 234 °F (112 °C), потом загораются CHECK и STOP
+f: A high reading means stop and cool down before damage starts = Высокая температура: остановиться, пока нет повреждений
+s: Needle climbs on hills = Стрелка растёт в гору ; Needle stays cold = Стрелка не поднимается
+c: Low coolant = Мало антифриза ; Fan, pump or thermostat = Вентилятор, помпа или термостат ; Bad sensor = Датчик
+r: coolant-temp-sensor, radiator, coolant-reservoir
+w: coolant-temp, stop
+# oil-pressure-gauge | cabin | r | oil | Oil pressure gauge | Указатель давления масла
+t: oil gauge | oil gauge
+l: Right side of the cluster, lower = Правая часть щитка, снизу
+p: Shows engine oil pressure = Показывает давление масла
+h: Detroit asks for at least 14 psi at idle and 55 psi at rated speed, warm = Detroit требует минимум 14 psi на холостых и 55 psi на рабочих оборотах, на прогретом
+f: No pressure means shut the engine down at once = Нет давления: глушить двигатель сразу
+s: Needle drops at idle = Стрелка падает на холостых ; Reads zero = Показывает ноль
+c: Low oil = Мало масла ; Fuel in the oil = Топливо в масле ; Worn bearings = Износ вкладышей ; Failed sensor = Датчик
+r: oil-pressure-sensor, oil-dipstick, oil-pan
+w: oil, stop
+# fuel-gauge | cabin | v | fuel | Fuel gauge | Указатель топлива
+t: fuel gauge | fuel gauge
+l: Lower centre of the cluster, next to the DEF gauge = Внизу по центру щитка, рядом с DEF
+p: Shows how much diesel is left = Показывает остаток дизеля
+h: The low-fuel light comes on below one eighth of a tank = Лампа загорается ниже 1/8 бака
+f: Running dry pulls air into the fuel system = Езда до нуля подсасывает воздух в систему
+s: Needle does not move = Стрелка не двигается ; Low fuel light = Лампа низкого уровня
+c: Failed tank sensor = Датчик в баке ; Bad ground = Плохая масса
+r: fuel-level-sensor, fuel-tank, def-gauge
+w: fuel
+# def-gauge | cabin | v | def | DEF gauge | Указатель DEF
+t: DEF gauge | DEF gauge
+l: Lower centre of the cluster, next to the fuel gauge = Внизу по центру щитка, рядом с топливом
+p: Shows how much DEF is left = Показывает остаток DEF
+h: A low level brings an amber lamp first, then power limits if ignored = Сначала жёлтая лампа, потом ограничение мощности, если игнорировать
+f: Ignoring it ends in a speed limit of 5 mph, or 25 mph with the 2026 software = Игнор ведёт к ограничению 5 миль/ч, с прошивкой 2026 года 25 миль/ч
+s: Amber DEF light = Жёлтая лампа DEF ; Flashing DEF light = Мигает лампа DEF
+c: Low DEF = Мало DEF ; Failed level sensor = Сломан датчик уровня
+r: def-tank, def-pump
+w: def
+# steering-wheel | cabin | r | steering | Steering wheel | Рулевое колесо
+t: steering wheel | wheel
+l: Driver's seat = Место водителя
+p: The driver steers with it = Им водитель управляет грузовиком
+h: Buttons on it work the display, phone and cruise = Кнопки управляют экраном, телефоном и круизом
+f: Free play or shake points to the steering or front end = Люфт или вибрация говорят о рулевом или передке
+s: Shake at highway speed = Вибрация на трассе ; Off-centre wheel = Руль стоит криво ; Free play = Люфт
+c: Tire balance = Балансировка ; Alignment = Сход-развал ; Worn steering parts = Износ рулевых деталей
+r: steering-column, steering-shaft, steer-tire
+w: none
+# steering-column | cabin | r | steering | Steering column and turn-signal lever | Рулевая колонка и подрулевой рычаг
+t: column, multifunction switch | column
+l: Under the steering wheel = Под рулём
+p: Supports the wheel and carries the turn-signal and wiper lever = Держит руль и рычаг поворотников и дворников
+h: It tilts and telescopes. The left lever also flashes high beams = Регулируется. Левый рычаг включает дальний свет
+f: A loose column or bad lever is a safety defect = Люфт колонки или сломанный рычаг опасны
+s: Turn signals do not work = Не работают поворотники ; Column moves = Колонка болтается
+c: Failed switch = Сломан переключатель ; Loose lock = Ослаб фиксатор
+r: steering-wheel, steering-shaft, wiper
+w: none
+# shift-stalk | cabin | r | trans | Transmission selector (DT12 stalk) | Рычаг выбора передач (DT12)
+t: shifter, stalk, selector | shifter
+l: Right side of the steering column = Справа на рулевой колонке
+p: Selects drive, neutral and reverse and sets the engine brake level = Включает D, N, R и уровень моторного тормоза
+h: Twist the end for D, N or R. Pull the lever down in steps for engine brake = Поворот конца: D, N, R. Рычаг вниз ступенями: моторный тормоз
+f: The transmission gets no command = Коробка не получает команду
+s: Stays in neutral = Остаётся в нейтрали ; Display shows a selector fault = Ошибка селектора на экране
+c: Failed stalk = Сломан рычаг ; Low air or voltage = Мало воздуха или напряжения ; Brake pedal not pressed = Не нажат тормоз
+r: transmission, shift-actuator, engine-brake-switch
+w: trans
+# parking-brake | cabin | v | air | Parking brake valve (yellow knob) | Стояночный тормоз (жёлтая ручка)
+t: yellow knob, tractor park brake | yellow button
+l: Dash, right of the steering wheel, yellow diamond = На панели справа от руля, жёлтый ромб
+p: Applies and releases the tractor spring brakes = Включает и отпускает стояночные тормоза тягача
+h: Pull out to park, push in to release. It pops out by itself when air is lost = Вытянуть: стоянка, нажать: отпустить. При потере воздуха выскакивает сама
+f: If it will not stay in, air pressure is too low = Если не держится нажатой, мало воздуха
+s: Knob pops out = Ручка выскакивает ; Brakes stay on = Тормоза не отпускают ; Hiss behind the dash = Шипение за панелью
+c: Low air = Мало воздуха ; Failed valve = Сломан кран
+r: spring-brake, trailer-air-supply, air-pressure-gauge
+w: air, brake
+# trailer-air-supply | cabin | v | air | Trailer air supply valve (red knob) | Подача воздуха на прицеп (красная ручка)
+t: red knob, trailer supply | red button
+l: Dash, next to the yellow knob, red octagon = На панели рядом с жёлтой, красный восьмигранник
+p: Sends air to the trailer = Подаёт воздух на прицеп
+h: Push in to charge the trailer, pull out before unhooking. It pops out at low pressure = Нажать: зарядить прицеп, вытянуть перед отцепкой. При низком давлении выскакивает
+f: The trailer brakes stay locked = Тормоза прицепа заблокированы
+s: Red knob will not stay in = Красная ручка не держится ; Trailer will not roll = Прицеп не катится
+c: Trailer air leak = Утечка на прицепе ; Glad hands not connected = Не подключены головки ; Failed valve = Сломан кран
+r: parking-brake, tractor-protection-valve, emergency-line
+w: air
+# diff-lock-switch | cabin | v | driveline | Differential lock switches | Кнопки блокировки дифференциалов
+t: interaxle lock, diff lock | lockers
+l: Dash switch panel = Блок кнопок на панели
+p: Lock the drive axles together for traction = Блокируют ведущие оси для сцепления с дорогой
+h: Used at low speed on slippery ground and switched off on dry road = Включают на малой скорости на скользком, на сухом выключают
+f: Left on, it strains the axles and tires = Если оставить включённой, нагружает мосты и шины
+s: Lock light stays on = Лампа блокировки не гаснет ; Lock does not engage = Блокировка не включается
+c: Low air = Мало воздуха ; Failed switch or solenoid = Кнопка или клапан
+r: power-divider, differential
+w: none
+# engine-brake-switch | cabin | v | cabin | Engine brake switch | Включатель моторного тормоза
+t: jake brake, engine brake | jake
+l: Dash switch panel or the DT12 stalk = Блок кнопок или рычаг DT12
+p: Lets the engine slow the truck downhill = Даёт двигателю тормозить грузовик на спуске
+h: The engine releases compressed air instead of making power. It is not used on slippery roads = Двигатель выпускает сжатый воздух и не даёт тяги. На скользкой дороге не используют
+f: Without it the wheel brakes overheat on long hills = Без него колёсные тормоза перегреваются на длинных спусках
+s: No slowing when the pedal is released = Не тормозит при отпущенном газе ; Weak engine brake = Слабый моторный тормоз
+c: Failed solenoid = Клапан ; Switch or wiring = Кнопка или проводка ; Active engine code = Активный код двигателя
+r: shift-stalk, valve, brake-drum
+w: cel
+# fifth-wheel-switch | cabin | r* | coupling | Fifth wheel slide switch | Кнопка сдвига седла
+t: slide switch, fifth wheel release | slider switch
+l: Dash switch panel, with a guard = Блок кнопок, под защитной крышкой
+p: Unlocks the fifth wheel slide = Разблокирует сдвиг седла
+h: Used only when parked, trailer brakes set, moving very slowly = Только на стоянке, тормоза прицепа включены, двигаться очень медленно
+f: The slide stays locked or, worse, unlocked = Сдвиг остаётся запертым или, хуже, открытым
+s: Slide does not unlock = Не разблокируется ; Hiss under the fifth wheel = Шипит под седлом
+c: No air = Нет воздуха ; Failed switch = Сломана кнопка
+r: fifth-wheel-slide, air-line
+w: none
+# hvac-control | cabin | r | cabin | HVAC controls | Управление климатом
+t: HVAC, climate control | AC and heater knobs
+l: Centre of the dash, low = По центру панели, внизу
+p: Set cab heat, cooling and fan speed = Задают тепло, холод и скорость вентилятора
+h: Doors in the dash mix hot air from the heater with cold air from the AC = Заслонки смешивают горячий воздух печки и холодный кондиционера
+f: Wrong temperature or no air flow = Не та температура или нет обдува
+s: AC blows warm = Кондиционер дует тёплым ; No heat = Нет тепла ; Fan works on one speed only = Вентилятор работает на одной скорости
+c: Low refrigerant = Мало фреона ; Low coolant = Мало антифриза ; Stuck door motor = Заклинил привод заслонки ; Dirty cab filter = Забит салонный фильтр
+r: ac-compressor, coolant-line, bunk-heater
+w: none
+# pedals | cabin | r | air | Brake and accelerator pedals | Педали тормоза и газа
+t: brake pedal (foot valve, treadle), throttle | pedals
+l: Floor in front of the driver = На полу перед водителем
+p: Control braking and engine power = Управляют торможением и мощностью
+h: The brake pedal opens an air valve. The accelerator only sends an electric signal = Педаль тормоза открывает воздушный клапан. Газ только подаёт электрический сигнал
+f: A leaking foot valve or bad throttle sensor is a stop-now issue = Утечка крана или датчик газа: ехать нельзя
+s: Hiss under the dash when braking = Шипение под панелью при торможении ; No throttle = Не реагирует на газ
+c: Worn foot valve = Износ крана ; Throttle sensor = Датчик газа
+r: air-line, service-line, ssam
+w: air, cel
+# eld | cabin | r | cabin | ELD device | ELD (электронный журнал)
+t: ELD, logbook, tablet | logbook, tablet
+l: On a dash mount in this model = На панели в этой модели
+p: Records driving hours for the hours-of-service rules = Записывает часы вождения по правилам HOS
+h: It connects to the truck's data port and to a phone or tablet = Подключается к диагностическому порту и к планшету
+f: The driver must switch to paper logs and report it = Водитель переходит на бумажный журнал и сообщает
+s: Disconnected message = Сообщение disconnected ; Wrong duty status = Неверный статус
+c: Loose data cable = Отошёл кабель ; App or phone problem = Приложение или телефон
+r: dash-camera, instrument-cluster
+w: none
+# dash-camera | cabin | r | cabin | Dash camera | Видеорегистратор
+t: dash cam | dash cam
+l: Top centre of the windshield = Вверху по центру лобового стекла
+p: Records the road and sends safety events to the fleet = Записывает дорогу и отправляет события в компанию
+h: It needs power, a clean lens and a mobile signal = Нужны питание, чистая линза и мобильная связь
+f: No video when a claim needs it = Нет видео, когда оно нужно для разбора
+s: Camera offline = Камера offline ; Red or blinking light = Красный или мигающий индикатор
+c: Unplugged = Отключена от питания ; No signal = Нет связи ; Blown fuse = Предохранитель
+r: eld, windshield, vpdm
+w: none
+# overhead-console | cabin | r | cabin | Overhead console and CB radio | Верхняя консоль и рация
+t: overhead, CB | CB, overhead bins
+l: Above the windshield, inside = Над лобовым стеклом внутри
+p: Storage and the CB radio = Место для вещей и рация
+h: Drivers use CB channel 19 to talk on the highway = На трассе водители говорят на 19 канале
+f: Little effect on the truck itself = На сам грузовик почти не влияет
+s: No CB power = Нет питания рации ; Rattle = Дребезг
+c: Loose plug = Отошёл разъём ; Fuse = Предохранитель
+r: dashboard, dash-camera
+w: none
+# seat | cabin | r | cabin | Air-ride seats | Пневмосиденья
+t: air seat | seat
+l: Driver and passenger sides = Со стороны водителя и пассажира
+p: Hold the driver and soak up road shock = Держат водителя и гасят тряску
+h: A small air bag under the seat uses truck air = Под сиденьем баллон, он питается воздухом грузовика
+f: A leaking seat bag can slowly lower truck air pressure = Утечка сиденья может понемногу сажать воздух
+s: Seat sinks = Сиденье опускается ; Hiss under the seat = Шипит под сиденьем
+c: Leaking bag or valve = Течёт баллон или клапан
+r: air-line, pedals
+w: none
+# sleeper-berth | cabin | r | cabin | Sleeper berth | Спальник
+t: sleeper, bunk | bunk
+l: Behind the seats = За сиденьями
+p: Where the driver rests = Здесь водитель отдыхает
+h: 72-inch raised roof model with a lower and upper bunk = Модель 72 дюйма с высокой крышей, две полки
+f: No heat or AC here can put a driver out of rest and out of service = Без тепла или холода водитель не может нормально отдохнуть
+s: Bunk too hot or cold = В спальнике жарко или холодно ; Water leak = Протекает вода
+c: Bunk heater or APU fault = Отопитель или APU ; Seal leak = Уплотнение
+r: bunk-heater, apu, cabinet
+w: none
+# cabinet | cabin | r* | cabin | Sleeper cabinets | Шкафы спальника
+t: cabinets | cabinets
+l: Both sides of the sleeper = По бокам спальника
+p: Store the driver's things and small appliances = Для вещей и небольшой техники
+h: Latches keep the doors shut while driving = Защёлки держат дверцы в движении
+f: Broken latches let things fly out = Сломанные защёлки: вещи вылетают
+s: Doors open while driving = Дверцы открываются в пути
+c: Broken latch = Сломана защёлка
+r: sleeper-berth
+w: none
+# bunk-heater | cabin | r* | cabin | Bunk heater | Автономный отопитель спальника
+t: bunk heater, Espar or Webasto type | bunk heater
+l: Under the lower bunk = Под нижней полкой
+p: Heats the sleeper without running the engine = Греет спальник без работы двигателя
+h: It burns a little diesel and needs battery power for its fan = Сжигает немного дизеля, вентилятору нужен ток АКБ
+f: The driver idles all night and the DPF loads with soot = Водитель молотит на холостых всю ночь, DPF забивается
+s: Heater shuts off with a code = Отключается с кодом ; White smoke under the cab = Белый дым под кабиной ; No heat = Не греет
+c: Low battery voltage = Низкое напряжение ; Dirty burner = Нагар в горелке ; No fuel = Нет топлива
+r: battery, fuel-tank, sleeper-berth
+w: battery
+# apu | cabin | r* | cabin | APU / battery HVAC unit | APU / автономный кондиционер
+t: APU, battery HVAC | APU
+l: Rear wall of the sleeper in this model. Not on every truck = На задней стенке спальника в этой модели. Есть не на каждом
+p: Cools or powers the sleeper with the engine off = Охлаждает или питает спальник при выключенном двигателе
+h: Diesel types have a small engine on the frame. Electric types run on extra batteries = Дизельные: маленький двигатель на раме. Электрические: дополнительные АКБ
+f: The driver has to idle the main engine = Приходится молотить главным двигателем
+s: APU will not start = APU не запускается ; Blows warm = Дует тёплым ; Shuts off at night = Отключается ночью
+c: Weak batteries = Слабые АКБ ; Overdue service = Просрочено ТО ; Low refrigerant = Мало фреона
+r: battery, sleeper-berth, hvac-control
+w: battery

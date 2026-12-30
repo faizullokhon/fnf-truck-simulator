@@ -1,0 +1,190 @@
+# alternator | electrical | r | charging | Alternator | Генератор
+t: alternator, alt | alternator
+l: Front of the engine, passenger side, belt-driven = Спереди двигателя со стороны пассажира, от ремня
+p: Makes electricity while the engine runs and recharges the batteries = Даёт электричество при работающем двигателе и заряжает АКБ
+h: The battery starts the truck, the starter cranks it, the alternator feeds everything after that. The Freightliner manual gives about 13.7 to 14.1 V with the engine running = АКБ даёт энергию, стартер крутит двигатель, генератор питает всё после запуска. По руководству Freightliner при работающем двигателе около 13,7–14,1 В
+f: The truck runs on batteries alone until they are empty = Грузовик работает только от АКБ, пока они не сядут
+s: Batteries keep dying = АКБ постоянно садятся ; Voltage keeps dropping = Напряжение падает ; Battery light on = Горит лампа АКБ ; Will not restart after shutdown = Не заводится после остановки
+c: Failed alternator = Сломан генератор ; Damaged or slipping belt = Порван или скользит ремень ; Loose or corroded connections = Ослабли или окислились контакты ; Bad battery = Плохой АКБ ; Wiring or ground fault = Проводка или масса
+r: battery, starter, drive-belt, battery-cable, ground-connection
+w: battery
+# starter | electrical | r | starting | Starter motor | Стартер
+t: starter | starter
+l: Rear of the engine, low on the passenger side = Сзади двигателя, внизу со стороны пассажира
+p: Cranks the engine until it fires = Крутит двигатель, пока он не заведётся
+h: The solenoid pushes a small gear into the flywheel, then the motor spins it with battery power = Втягивающее реле вводит шестерню в маховик, и мотор крутит его от АКБ
+f: The engine does not turn, or turns too slowly to start = Двигатель не крутится или крутится слишком медленно
+s: One click, no crank = Один щелчок и тишина ; Fast clicking = Частые щелчки ; Grinding on start = Скрежет при запуске
+c: Weak batteries = Слабые АКБ ; Bad cable or ground = Плохой кабель или масса ; Failed solenoid or motor = Реле или мотор стартера ; Worn flywheel teeth = Износ зубьев маховика
+r: battery, battery-cable, flywheel, ground-connection
+w: battery
+# battery | electrical | r* | starting | Batteries | Аккумуляторы (АКБ)
+t: batteries, Group 31s | batteries
+l: Battery box on the driver side, under the cab steps = В ящике со стороны водителя, под ступеньками
+p: Store the power that starts the truck and runs the cab with the engine off = Хранят энергию для запуска и питания кабины при выключенном двигателе
+h: Several 12-volt batteries work side by side. Full and at rest they read 12.7 to 12.8 V, and under 12.0 V is low = Несколько АКБ по 12 В работают вместе. Полные в покое показывают 12,7–12,8 В, ниже 12,0 В это уже мало
+f: One dead battery pulls the others down = Одна мёртвая АКБ сажает остальные
+s: Slow crank or clicking = Медленно крутит или щёлкает ; Dead after sleeping with the heater or inverter on = Сели после ночи с печкой или инвертором ; Needs jump-starts = Постоянно прикуривает
+c: Age = Старость ; Alternator not charging = Генератор не заряжает ; Power draw while parked = Утечка тока на стоянке ; Loose terminals = Ослабли клеммы
+r: alternator, starter, battery-terminal, battery-cable
+w: battery
+# battery-terminal | electrical | r | starting | Battery terminals | Клеммы АКБ
+t: terminals, posts, studs | battery connections
+l: On top of each battery = Сверху на каждой АКБ
+p: Connect the cables to the batteries = Соединяют кабели с АКБ
+h: Red is positive, black is negative. The metal must be clean and tight = Красный это плюс, чёрный минус. Металл должен быть чистым и затянутым
+f: Loose or corroded terminals act like a dead battery = Слабая или окисленная клемма ведёт себя как мёртвая АКБ
+s: White or green powder on the post = Белый или зелёный налёт ; Power cuts in and out = Питание пропадает и появляется ; Melted post = Оплавлена клемма
+c: Corrosion = Коррозия ; Nut not tight = Не затянута гайка
+r: battery, battery-cable
+w: battery
+# battery-cable | electrical | r | starting | Battery cables | Силовые кабели АКБ
+t: battery cables, jumper cables between batteries | battery cables
+l: From the battery box to the frame ground, starter and power module = От ящика АКБ к массе рамы, стартеру и блоку питания
+p: Carry the heavy current for starting = Проводят большой ток для запуска
+h: Thick copper cables. Red goes to the starter and VPDM, black goes to ground = Толстые медные кабели. Красный идёт на стартер и VPDM, чёрный на массу
+f: A damaged cable heats up, slows cranking or shorts out = Повреждённый кабель греется, мешает запуску или коротит
+s: Hot cable after cranking = Кабель горячий после запуска ; Slow crank with good batteries = Медленно крутит при хороших АКБ
+c: Corrosion inside the cable = Коррозия внутри кабеля ; Rubbing on the frame = Трётся о раму
+r: battery-terminal, starter, ground-connection, vpdm
+w: battery
+# battery-box | electrical | r* | starting | Battery box and hold-downs | Ящик АКБ с креплением
+t: battery box, battery tray | battery box
+l: Driver-side frame rail, under the cab steps = На левом лонжероне, под ступеньками кабины
+p: Holds the batteries still and keeps them covered = Держит АКБ на месте и закрывает их
+h: A tray on the frame with a bar across the top = Поддон на раме с планкой сверху
+f: Loose batteries break posts and can short on metal = Незакреплённые АКБ ломают клеммы и могут замкнуть
+s: Batteries bounce = АКБ прыгают ; Cracked battery case = Треснул корпус АКБ
+c: Missing hold-down = Нет крепления ; Rust = Ржавчина
+r: battery, step
+w: none
+# wiring-harness | electrical | r | wiring | Wiring harness | Жгут проводки
+t: engine harness, chassis harness | wires, wiring
+l: Along the engine, the cab wall and the frame rails = Вдоль двигателя, стенки кабины и рамы
+p: Joins the computers, sensors and power = Соединяет блоки, датчики и питание
+h: Many wires run inside a protective sleeve with sealed plugs at the ends = Много проводов в защитной гофре, на концах герметичные разъёмы
+f: One rubbed wire can cause codes, a stall or a no-start = Один перетёртый провод даёт коды, остановку или отказ запуска
+s: Fault comes and goes over bumps = Ошибка появляется на кочках ; Several warning lights at once = Сразу много ламп ; Blown fuses = Горят предохранители
+c: Rubbing = Перетирание ; Water in a plug = Вода в разъёме ; Old repair = Старый ремонт скруткой
+r: mcm, vpdm, ground-connection, ssam
+w: cel, abs
+# ground-connection | electrical | r | wiring | Ground connections | Масса (заземление)
+t: grounds, ground straps | ground wire
+l: Frame rail near the batteries, engine block, cab wall = Рама у АКБ, блок двигателя, стенка кабины
+p: Give the current a path back to the batteries = Дают току обратный путь к АКБ
+h: Bare cable ends are bolted to clean metal = Наконечники прикручены к чистому металлу
+f: A bad ground causes strange faults all over the truck = Плохая масса даёт странные ошибки по всему грузовику
+s: Dim or flickering lights = Тусклый или мигающий свет ; Random codes = Случайные коды ; Slow crank = Медленно крутит
+c: Rust or paint under the lug = Ржавчина или краска под клеммой ; Loose bolt = Ослаб болт
+r: battery-cable, wiring-harness, starter
+w: battery, cel
+# vpdm | electrical | v | wiring | Power distribution module (VPDM, fuse box) | Блок предохранителей и реле (VPDM)
+t: VPDM, fuse box, PDM | fuse box
+l: Engine side of the cab front wall, driver side = Снаружи передней стенки кабины, сторона водителя
+p: Splits battery power into protected circuits = Делит питание от АКБ по защищённым цепям
+h: Fuses and relays sit under the cover, with a map printed inside the lid = Под крышкой предохранители и реле, схема напечатана на крышке изнутри
+f: A blown fuse or burned relay shuts off one system = Сгоревший предохранитель или реле отключает одну систему
+s: One system is dead, the rest work = Не работает одна система, остальные в норме ; No crank = Не крутит ; Fuse blows again = Предохранитель горит снова
+c: Short circuit = Короткое замыкание ; Corroded terminal = Окислен контакт ; Failed relay = Сломано реле
+r: battery-cable, ssam, wiring-harness
+w: battery, cel
+# ssam | electrical | v | wiring | Cab control modules (sSAM, CPC) | Блоки управления в кабине (sSAM, CPC)
+t: SAM, CPC, body controller | cab computer
+l: Inside the cab front wall, passenger side, behind the dash = Внутри передней стенки кабины справа, за панелью
+p: Read cab switches and link the driver's controls to the truck = Читают кнопки кабины и связывают управление с грузовиком
+h: They talk to the engine computer over a data network = Общаются с блоком двигателя по цифровой шине
+f: Lost communication can disable lights, gauges or the throttle = Потеря связи отключает свет, приборы или газ
+s: Gauges dead or sweeping = Приборы не работают или скачут ; No throttle response = Нет реакции на газ ; Lights act on their own = Свет живёт своей жизнью
+c: Low voltage = Низкое напряжение ; Water leak in the cab = Вода в кабине ; Bad connector = Плохой разъём
+r: mcm, vpdm, instrument-cluster
+w: cel
+# ps-reservoir | steering | r | steering | Power steering reservoir | Бачок ГУР
+t: power steering reservoir | power steering fluid tank
+l: Driver-side of the engine bay = В отсеке со стороны водителя
+p: Stores power steering fluid = Хранит жидкость ГУР
+h: The level is read against the COLD MIN and middle marks on the tank = Уровень смотрят по меткам COLD MIN и средней
+f: Low fluid lets air in and steering turns heavy = При низком уровне попадает воздух, руль тяжелеет
+s: Foamy or low fluid = Жидкость пенится или её мало ; Whine when turning = Вой при повороте
+c: Leak in a hose or gear = Течь шланга или редуктора
+r: ps-pump, ps-hose, steering-gearbox
+w: none
+# ps-pump | steering | v | steering | Power steering pump | Насос ГУР
+t: power steering pump | steering pump
+l: Driver-side rear of the engine, behind the air compressor = Со стороны водителя сзади двигателя, за воздушным компрессором
+p: Makes the hydraulic pressure that helps the driver steer = Создаёт давление, которое помогает крутить руль
+h: The engine gear train turns it through the air compressor = Его крутят шестерни двигателя через воздушный компрессор
+f: Steering becomes very heavy = Руль становится очень тяжёлым
+s: Heavy steering at low speed = Тяжёлый руль на малой скорости ; Whine = Вой ; Fluid leak at the rear left = Течь сзади слева
+c: Low fluid = Мало жидкости ; Worn pump = Износ насоса ; Failed drive coupling = Сломан привод
+r: ps-reservoir, steering-gearbox, air-compressor
+w: none
+# ps-hose | steering | r | steering | Power steering hoses | Шланги ГУР
+t: pressure line, return line | steering hoses
+l: Driver-side, between the reservoir, pump and steering gear = Слева, между бачком, насосом и рулевым редуктором
+p: Carry fluid between the reservoir, pump and gear = Ведут жидкость между бачком, насосом и редуктором
+h: One hose is high pressure, the others return fluid = Один шланг под высоким давлением, остальные обратные
+f: A burst hose takes the steering assist away = Лопнувший шланг убирает усилитель
+s: Red or brown fluid under the front left = Красная или коричневая жидкость спереди слева ; Sudden heavy steering = Руль резко потяжелел
+c: Rubbing = Перетирание ; Age = Старость ; Heat = Нагрев
+r: ps-pump, ps-reservoir, steering-gearbox
+w: none
+# steering-gearbox | steering | r | steering | Steering gear (gearbox) | Рулевой редуктор
+t: steering gear, steering box | steering box
+l: Driver-side frame rail, ahead of the front axle = На левом лонжероне, перед передней осью
+p: Turns the steering wheel motion into force on the wheels = Превращает поворот руля в усилие на колёсах
+h: Hydraulic pressure pushes a piston inside that swings the pitman arm = Давление толкает поршень внутри, он поворачивает сошку
+f: Leaks or play make the truck wander = Течь или люфт: грузовик «плавает» по дороге
+s: Too much play in the wheel = Большой люфт руля ; Pulls or wanders = Тянет или плавает ; Leak at the gear = Течь на редукторе
+c: Worn seals = Износ сальников ; Loose mounting bolts = Ослабли болты ; Wear inside = Износ внутри
+r: steering-shaft, pitman-arm, ps-pump
+w: none
+# steering-shaft | steering | r | steering | Steering shaft | Рулевой вал (кардан руля)
+t: intermediate shaft, steering shaft | steering shaft
+l: From the cab wall to the steering gear, driver side = От стенки кабины к редуктору, слева
+p: Connects the steering wheel to the steering gear = Соединяет руль с редуктором
+h: Small U-joints let it bend, a sliding section lets it change length = Маленькие крестовины дают изгиб, шлицы меняют длину
+f: Worn joints give play. A separated shaft means no steering = Износ даёт люфт. Разъединение вала это потеря управления
+s: Clunk when turning = Стук при повороте ; Stiff spots in the wheel = Руль закусывает
+c: Dry or rusty joints = Сухие ржавые крестовины ; Loose pinch bolt = Ослаб стяжной болт
+r: steering-gearbox, steering-column, u-joint
+w: none
+# pitman-arm | steering | r | steering | Pitman arm | Рулевая сошка
+t: pitman arm | arm on the steering box
+l: On the output of the steering gear = На выходе рулевого редуктора
+p: Swings to push the drag link forward and back = Качается и толкает продольную тягу
+h: It is splined to the gear shaft and locked with a large nut = Сидит на шлицах и затянута большой гайкой
+f: If it loosens, steering control can be lost = Если ослабла, можно потерять управление
+s: Play in the steering = Люфт руля ; Clunk from the front left = Стук спереди слева
+c: Loose nut = Ослабла гайка ; Bent by impact = Погнута ударом
+r: steering-gearbox, drag-link
+w: none
+# drag-link | steering | r | steering | Drag link | Продольная рулевая тяга
+t: drag link | steering rod
+l: Driver-side, from the pitman arm to the left knuckle = Слева, от сошки к левому кулаку
+p: Moves the left wheel when the pitman arm swings = Поворачивает левое колесо от сошки
+h: Ball joints at both ends let it move with the suspension = Шаровые на концах дают ей работать с подвеской
+f: A worn ball joint gives loose steering, a broken one gives none = Износ шаровой даёт люфт, поломка: нет управления
+s: Wandering on the highway = Плавает на трассе ; Looseness felt in the wheel = Чувствуется люфт
+c: Worn ball socket = Износ шаровой ; No grease = Нет смазки
+r: pitman-arm, steering-knuckle, tie-rod
+w: none
+# tie-rod | steering | r | steering | Tie rod | Поперечная рулевая тяга
+t: tie rod, cross tube, tie rod ends | tie rod
+l: Behind the front axle, from wheel to wheel = За передней осью, от колеса к колесу
+p: Makes both front wheels turn together = Заставляет оба передних колеса поворачивать вместе
+h: Its length sets the toe angle that controls tire wear = Её длина задаёт схождение и износ шин
+f: Worn ends chew up steer tires and loosen the steering = Износ наконечников «ест» шины и даёт люфт
+s: Steer tires wear on one edge = Передние шины едят край ; Shimmy = Вибрация руля
+c: Worn ends = Износ наконечников ; Hit a curb = Удар о бордюр
+r: steering-knuckle, drag-link, steer-tire
+w: none
+# steering-knuckle | steering | r | steering | Steering knuckles and king pins | Поворотные кулаки и шкворни
+t: knuckle, spindle, king pin | where the wheel turns
+l: At both ends of the front axle = На концах передней оси
+p: Carry the front wheels and let them turn = Держат передние колёса и дают им поворачиваться
+h: Each knuckle swings on a king pin and needs grease = Кулак качается на шкворне и требует смазки
+f: Worn king pins make the wheel lean and shake = Износ шкворней: колесо наклоняется и трясётся
+s: Front-end shake = Трясёт передок ; Uneven steer tire wear = Неровный износ передних шин ; Hard steering = Тяжёлый руль
+c: No grease = Нет смазки ; Wear = Износ
+r: tie-rod, steer-axle, wheel-hub
+w: none

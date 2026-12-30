@@ -1,0 +1,130 @@
+# fuel-tank | fuel | r | fuel | Diesel fuel tanks | Топливные баки
+t: saddle tanks | fuel tanks
+l: Both sides of the frame under the sleeper, behind the fairings = С двух сторон рамы под спальником, за обтекателями
+p: Store diesel fuel = Хранят дизельное топливо
+h: A crossover line lets both tanks work together = Соединительная трубка даёт бакам работать вместе
+f: A leak is a fire and environmental hazard = Течь опасна пожаром и загрязнением
+s: Diesel smell = Запах дизеля ; Wet tank or puddle = Мокрый бак или лужа ; One tank does not go down = Один бак не расходуется
+c: Impact = Удар ; Strap rubbing = Хомут протёр бак ; Loose fitting = Ослаб штуцер
+r: tank-strap, fuel-line, fuel-level-sensor
+w: fuel
+# tank-strap | fuel | r | fuel | Tank straps and brackets | Хомуты и кронштейны бака
+t: tank straps, J-brackets | tank straps
+l: Around the fuel tanks = Вокруг топливных баков
+p: Hold the fuel tanks to the frame = Держат баки на раме
+h: Steel bands over rubber strips, tightened with a bolt = Стальные ленты на резине, затянуты болтом
+f: A broken strap can drop a tank = Оборванный хомут может уронить бак
+s: Tank moves or rattles = Бак двигается или гремит ; Rust line at the strap = Ржавчина у хомута
+c: Corrosion = Коррозия ; Loose bolt = Ослаб болт
+r: fuel-tank, frame-rail
+w: none
+# fuel-line | fuel | r | fuel | Fuel lines | Топливные трубки
+t: fuel lines, supply and return lines | fuel hoses
+l: Along the driver-side frame rail to the engine = Вдоль левого лонжерона к двигателю
+p: Carry fuel to the engine and return the extra to the tank = Подают топливо в двигатель и возвращают лишнее в бак
+h: The supply line is under suction, so a small crack pulls in air instead of leaking = Подающая линия работает на всасывание, поэтому через трещину подсасывает воздух
+f: Air in the fuel makes hard starts, a leak is a fire risk = Воздух в топливе мешает запуску, течь опасна пожаром
+s: Long cranking = Долго крутит ; Diesel drip = Капает дизель ; Engine stumbles = Двигатель дёргается
+c: Rubbing on the frame = Трётся о раму ; Loose fitting = Ослаб штуцер ; Cracked hose = Трещина
+r: fuel-tank, fuel-water-separator, fuel-filter
+w: cel
+# fuel-filter | fuel | v | fuel | Fuel filter module | Модуль топливных фильтров
+t: fuel filters, primary and secondary | fuel filter
+l: Driver-side of the engine, two black caps = Со стороны водителя на двигателе, две чёрные крышки
+p: Cleans the diesel before the high-pressure pump = Очищает дизель перед насосом высокого давления
+h: Fuel passes the elements in steps, and a hand primer helps after a filter change = Топливо проходит элементы по очереди, после замены систему прокачивают
+f: Plugged filters starve the engine = Забитые фильтры не дают двигателю топлива
+s: Low power, worse uphill = Нет тяги, хуже в гору ; Long cranking = Долго крутит ; Stalls in cold weather = Глохнет в мороз
+c: Overdue filters = Просрочены фильтры ; Dirty fuel = Грязное топливо ; Gelled diesel in cold = Дизель загустел от холода
+r: fuel-water-separator, hp-fuel-pump, fuel-line
+w: cel, water-fuel
+# fuel-water-separator | fuel | r* | fuel | Fuel/water separator | Топливный сепаратор
+t: water separator, Davco-type filter | water separator
+l: Driver-side frame rail behind the front wheel, where fitted = На левом лонжероне за передним колесом, если установлен
+p: Takes water out of the fuel = Отделяет воду от топлива
+h: Water is heavier than diesel, so it settles in the clear bowl and is drained = Вода тяжелее дизеля, оседает в прозрачной колбе, её сливают
+f: Water that gets through damages the pump and injectors = Вода дальше портит насос и форсунки
+s: Water-in-fuel light = Лампа воды в топливе ; Rough running = Неровная работа
+c: Bad fuel stop = Плохая заправка ; Bowl not drained = Не слили отстой ; Leaking seal = Течёт уплотнение
+r: fuel-filter, fuel-line, fuel-injector
+w: water-fuel, cel
+# hp-fuel-pump | fuel | v | fuel | High-pressure fuel pump | ТНВД
+t: high-pressure pump, HP pump | fuel pump
+l: Driver-side rear of the engine = Со стороны водителя, сзади двигателя
+p: Raises fuel to injection pressure = Поднимает давление топлива до давления впрыска
+h: Gears at the rear of the engine drive it. Pressure is high enough to cut skin = Его крутят шестерни сзади двигателя. Струя под таким давлением режет кожу
+f: Without rail pressure the engine will not start = Без давления в рампе двигатель не заведётся
+s: Cranks, no start = Крутит, не заводится ; Dies under load = Глохнет под нагрузкой ; Rail pressure code = Код по давлению в рампе
+c: Water or dirt in fuel = Вода или грязь ; Wear = Износ ; Air in the fuel = Воздух в топливе
+r: fuel-rail, fuel-filter, fuel-injector
+w: cel, mil
+# fuel-rail | fuel | v | fuel | Fuel rail | Топливная рампа
+t: common rail, rail | fuel rail
+l: Driver-side of the cylinder head, below the intake manifold = Со стороны водителя на ГБЦ, ниже впускного коллектора
+p: Stores high-pressure fuel for all six injectors = Хранит топливо под давлением для шести форсунок
+h: A sensor on the end tells the computer the rail pressure = Датчик на конце сообщает блоку давление
+f: A leaking line sprays fuel at dangerous pressure = Течь даёт струю под опасным давлением
+s: Diesel smell under the hood = Запах дизеля под капотом ; Hard start = Плохой запуск
+c: Loose line nut = Ослабла гайка трубки ; Failed pressure sensor = Сломан датчик
+r: hp-fuel-pump, fuel-injector
+w: cel
+# fuel-level-sensor | fuel | r | fuel | Fuel level sensor | Датчик уровня топлива
+t: fuel sender, sending unit | fuel gauge sensor
+l: Top of the fuel tank = Сверху на топливном баке
+p: Tells the gauge how much fuel is left = Сообщает прибору, сколько осталось топлива
+h: A float moves on a stem and changes the signal = Поплавок двигается по стержню и меняет сигнал
+f: The gauge lies and the driver can run out of fuel = Прибор врёт, и водитель может остаться без топлива
+s: Gauge stuck on full or empty = Стрелка застыла ; Gauge jumps = Стрелка скачет
+c: Stuck float = Завис поплавок ; Bad ground = Плохая масса ; Corroded plug = Окислен разъём
+r: fuel-tank, fuel-gauge
+w: fuel
+# air-filter-housing | intake | r | intake | Air filter housing | Корпус воздушного фильтра
+t: air box, air cleaner housing | air box
+l: On top of the rear of the engine, under the hood = Сверху над задней частью двигателя, под капотом
+p: Holds the air filter and seals out dust = Держит фильтр и не пускает пыль
+h: Clips open the lid. Mounting brackets keep it off the valve cover = Крышка на защёлках. Кронштейны держат корпус над клапанной крышкой
+f: A loose or cracked box lets dirt into the turbo = Незакреплённый или треснувший корпус пускает грязь в турбину
+s: Rattle on top of the engine = Стук сверху двигателя ; Dust inside the clean side = Пыль на чистой стороне
+c: Missing bracket bolts = Нет болтов кронштейна ; Lid not latched = Крышка не закрыта
+r: air-filter, intake-pipe, valve-cover
+w: cel
+# air-filter | intake | r | intake | Air filter | Воздушный фильтр
+t: air filter element | air filter
+l: Inside the air filter housing = Внутри корпуса воздушного фильтра
+p: Stops dust from entering the engine = Не пускает пыль в двигатель
+h: Folded paper catches dust. The restriction indicator shows when it is full = Складки бумаги ловят пыль. Индикатор показывает, когда фильтр забит
+f: A plugged filter chokes the engine = Забитый фильтр душит двигатель
+s: Low power and more fuel use = Нет тяги, расход выше ; Black smoke = Чёрный дым ; Restriction indicator in the red = Индикатор в красной зоне
+c: Overdue replacement = Просрочена замена ; Dusty roads = Пыльные дороги ; Wet filter = Намокший фильтр
+r: air-filter-housing, intake-pipe, turbocharger
+w: cel
+# intake-pipe | intake | r | intake | Air intake pipe | Впускной патрубок
+t: intake tube, clean air tube | intake hose
+l: From the air filter housing to the turbo, passenger side = От корпуса фильтра к турбине, сторона пассажира
+p: Brings clean air to the turbocharger = Подаёт чистый воздух в турбину
+h: The ribbed rubber bends as the engine moves = Гофрированная резина гнётся вместе с двигателем
+f: A hole lets dust straight into the turbo = Через дыру пыль идёт прямо в турбину
+s: Louder turbo sound = Турбина слышна громче ; Dirt inside the pipe = Грязь внутри патрубка
+c: Loose clamp = Ослаб хомут ; Torn rubber = Порвалась резина
+r: air-filter-housing, turbocharger, hose-clamp
+w: cel
+# boost-hose | intake | r | intake | Boost pipes and boots | Патрубки наддува
+t: CAC pipes, boots, charge pipes | turbo hoses
+l: Both sides of the engine to the front cooler. Hot side on the right, cold side on the left = По бокам двигателя к интеркулеру. Горячая сторона справа, холодная слева
+p: Carry compressed air from the turbo to the cooler and on to the engine = Ведут сжатый воздух от турбины к интеркулеру и в двигатель
+h: Metal pipes with flexible silicone boots at each joint = Металлические трубы с силиконовыми муфтами на стыках
+f: A boot that pops off drops boost at once = Слетевшая муфта сразу сбрасывает наддув
+s: Loud bang, then no power = Хлопок, потом нет тяги ; Hissing on acceleration = Шипение при разгоне ; Black smoke = Чёрный дым
+c: Loose or broken clamp = Ослаб или сломан хомут ; Oil-soaked boot = Муфта пропитана маслом ; Torn boot = Порвана муфта
+r: hose-clamp, charge-air-cooler, turbocharger
+w: cel, mil
+# hose-clamp | intake | r | intake | Hose clamps (T-bolt) | Хомуты
+t: clamps, T-bolt clamps, CAC clamps | clamps
+l: At every joint of the boost pipes = На каждом стыке патрубков наддува
+p: Squeeze the boots so they stay on under pressure = Сжимают муфты, чтобы они держали давление
+h: A bolt pulls a steel band tight around the hose = Болт стягивает стальную ленту вокруг патрубка
+f: One loose clamp can put the truck on the shoulder = Один слабый хомут может остановить грузовик
+s: Hissing at a joint = Шипение на стыке ; Black streak near a boot = Чёрный след у муфты
+c: Over-tightening = Перетянут ; Vibration = Вибрация ; Wrong clamp type = Не тот тип хомута
+r: boost-hose, intake-pipe
+w: cel

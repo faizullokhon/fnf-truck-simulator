@@ -1,0 +1,160 @@
+# radiator | cooling | r | coolant | Radiator | Радиатор охлаждения
+t: radiator, rad, cooling package (with CAC and condenser) | radiator
+l: Front of the engine bay, behind the charge air cooler = Спереди отсека, за интеркулером
+p: Passes heat from the coolant to the outside air = Отдаёт тепло антифриза в воздух
+h: Hot coolant runs through thin tubes while air blows across the fins = Горячий антифриз идёт по тонким трубкам, а воздух обдувает рёбра
+f: A leak or a plugged core makes the engine overheat = Течь или забитые соты ведут к перегреву
+s: Temperature climbs uphill = Температура растёт в гору ; Coolant drips at the front = Антифриз капает спереди ; Sweet smell = Сладкий запах
+c: Stone hit = Удар камнем ; Corrosion = Коррозия ; Dirt and bugs in the fins = Грязь и насекомые в сотах
+r: cooling-fan, upper-radiator-hose, lower-radiator-hose, coolant-reservoir
+w: coolant-temp, coolant-low, stop
+# coolant-reservoir | cooling | r | coolant | Coolant surge tank | Расширительный бачок
+t: surge tank, coolant reservoir, overflow | coolant tank, jug
+l: Rear of the engine bay on the driver side, see-through plastic = Сзади отсека со стороны водителя, прозрачный пластик
+p: Shows the coolant level and gives hot coolant room to expand = Показывает уровень и даёт антифризу место для расширения
+h: Read it cold, between COLD MIN and COLD MAX = Уровень смотрят на холодном двигателе, между COLD MIN и COLD MAX
+f: A cracked tank loses coolant and pressure = Треснувший бачок теряет антифриз и давление
+s: Low coolant message = Сообщение о низком уровне ; Dried coolant marks on the tank = Засохшие следы на бачке
+c: Cracked plastic = Трещина ; Leak somewhere else in the system = Течь в другом месте ; Bad cap = Плохая крышка
+r: radiator-cap, radiator, coolant-line
+w: coolant-low, stop
+# radiator-cap | cooling | v | coolant | Pressure cap | Крышка давления
+t: rad cap, pressure cap | radiator cap
+l: On top of the surge tank, next to the filler cap = Сверху на расширительном бачке, рядом с заливной крышкой
+p: Keeps the cooling system under pressure so coolant boils later = Держит давление, чтобы антифриз закипал позже
+h: A spring valve opens only when pressure is too high = Пружинный клапан открывается только при лишнем давлении
+f: A weak cap lets coolant boil over = Слабая крышка даёт антифризу закипеть
+s: Coolant pushed out of the tank = Антифриз выбрасывает из бачка ; Overheats with a full system = Перегрев при полной системе
+c: Worn seal or spring = Износ уплотнения или пружины
+r: coolant-reservoir, radiator
+w: coolant-temp
+# upper-radiator-hose | cooling | r | coolant | Upper radiator hose | Верхний патрубок радиатора
+t: upper hose, top hose | top radiator hose
+l: From the front of the cylinder head to the top of the radiator = От ГБЦ спереди к верху радиатора
+p: Carries hot coolant from the engine to the radiator = Ведёт горячий антифриз из двигателя в радиатор
+h: Reinforced rubber held by a clamp at each end = Армированная резина, на концах хомуты
+f: A burst hose dumps the coolant in seconds = Лопнувший патрубок сбрасывает антифриз за секунды
+s: Steam from under the hood = Пар из-под капота ; Coolant spray on the engine = Брызги антифриза на двигателе ; Soft or swollen hose = Мягкий или раздутый патрубок
+c: Old rubber = Старая резина ; Loose clamp = Ослаб хомут ; Hose rubbing on a part = Патрубок трётся
+r: radiator, lower-radiator-hose, coolant-temp-sensor
+w: coolant-low, coolant-temp, stop
+# lower-radiator-hose | cooling | r | coolant | Lower radiator hose | Нижний патрубок радиатора
+t: lower hose, bottom hose | bottom radiator hose
+l: From the bottom of the radiator to the thermostat housing, driver side = От низа радиатора к корпусу термостата, сторона водителя
+p: Returns cooled coolant to the engine = Возвращает охлаждённый антифриз в двигатель
+h: The water pump pulls coolant through it, so it must not collapse = Помпа тянет через него антифриз, поэтому он не должен сжиматься
+f: A leak or collapsed hose starves the engine of coolant = Течь или сжатие оставляет двигатель без охлаждения
+s: Coolant puddle under the front = Лужа антифриза спереди ; Overheats at highway speed = Перегрев на трассе
+c: Old rubber = Старая резина ; Loose clamp = Ослаб хомут
+r: radiator, thermostat, water-pump
+w: coolant-low, coolant-temp
+# water-pump | cooling | v | coolant | Water pump | Водяной насос (помпа)
+t: water pump, coolant pump | water pump
+l: Front of the engine, driver side, belt-driven = Спереди двигателя со стороны водителя, от ремня
+p: Moves coolant around the engine = Гоняет антифриз по двигателю
+h: The belt turns an impeller that throws coolant into the block = Ремень крутит крыльчатку, она гонит антифриз в блок
+f: A worn seal leaks, a broken impeller stops the flow = Изношенный сальник течёт, сломанная крыльчатка не качает
+s: Drip from the front left of the engine = Капает спереди слева ; Squeal or growl from the front = Писк или гул спереди ; Fast overheating = Быстрый перегрев
+c: Seal and bearing wear = Износ сальника и подшипника ; Broken belt = Обрыв ремня
+r: drive-belt, thermostat, radiator
+w: coolant-temp, coolant-low
+# thermostat | cooling | v | coolant | Thermostat | Термостат
+t: t-stat, thermostat | thermostat
+l: In the oil/coolant module, driver side, on the coolant inlet = В модуле масло/антифриз со стороны водителя, на входе антифриза
+p: Decides when coolant goes through the radiator = Решает, когда антифриз пойдёт через радиатор
+h: Wax inside expands with heat and opens the valve = Воск внутри расширяется от тепла и открывает клапан
+f: Stuck closed means overheating, stuck open means the engine never warms up = Заклинил закрытым: перегрев. Заклинил открытым: двигатель не прогревается
+s: Overheats while the radiator stays cool = Перегрев, а радиатор холодный ; No cab heat, temperature stays low = Печка не греет, температура низкая
+c: Wear = Износ ; Dirt or wrong coolant = Грязь или неверный антифриз
+r: lower-radiator-hose, water-pump, coolant-temp-gauge
+w: coolant-temp, cel
+# cooling-fan | cooling | r | coolant | Cooling fan | Вентилятор охлаждения
+t: fan, engine fan | fan
+l: Between the engine and the radiator = Между двигателем и радиатором
+p: Pulls air through the radiator = Тянет воздух через радиатор
+h: It runs only when the fan clutch locks, mostly at low speed or on hills = Работает, когда включается муфта, обычно на малой скорости или в гору
+f: A broken blade shakes the engine and can cut the radiator = Сломанная лопасть трясёт двигатель и может пробить радиатор
+s: Overheats in traffic, fine at speed = Греется в пробке, на трассе нормально ; Loud roar all the time = Постоянный громкий гул
+c: Failed fan clutch = Сломана муфта ; Broken blade = Сломана лопасть
+r: fan-clutch, fan-shroud, radiator
+w: coolant-temp
+# fan-clutch | cooling | r | coolant | Fan clutch | Муфта вентилятора
+t: fan clutch, fan hub | fan clutch
+l: Centre of the fan, front of the engine = В центре вентилятора, спереди двигателя
+p: Connects the fan to the engine only when cooling is needed = Подключает вентилятор только когда нужно охлаждение
+h: The engine computer locks and unlocks it to save fuel = Блок управления включает и выключает её, чтобы экономить топливо
+f: If it does not lock, the engine overheats. If it never unlocks, fuel use and noise go up = Не включается: перегрев. Не выключается: шум и расход топлива
+s: Fan does not come on when hot = Вентилятор не включается на горячем ; Fan never shuts off = Вентилятор не выключается
+c: Electrical fault = Электрика ; Worn clutch = Износ муфты
+r: cooling-fan, mcm, coolant-temp-sensor
+w: coolant-temp, cel
+# fan-shroud | cooling | r | coolant | Fan shroud | Кожух вентилятора (диффузор)
+t: shroud | plastic around the fan
+l: Around the fan, attached to the radiator = Вокруг вентилятора, на радиаторе
+p: Makes the fan pull air through the whole radiator = Заставляет вентилятор тянуть воздух через весь радиатор
+h: Without it the fan would only move air near the blades = Без него вентилятор тянул бы воздух только возле лопастей
+f: A broken shroud can touch the fan or reduce cooling = Сломанный кожух задевает вентилятор или ухудшает охлаждение
+s: Scraping when the fan runs = Скрежет при работе вентилятора ; Overheats at low speed = Греется на малой скорости
+c: Impact = Удар ; Broken engine mount = Сломана опора двигателя
+r: cooling-fan, radiator
+w: none
+# coolant-temp-sensor | cooling | r | coolant | Coolant temperature sensor | Датчик температуры антифриза
+t: temp sensor, coolant sensor | temp sensor
+l: Front of the engine, near the coolant outlet = Спереди двигателя, у выхода антифриза
+p: Reports engine temperature to the computer and the gauge = Сообщает температуру блоку и прибору
+h: Its resistance changes with heat = Его сопротивление меняется от тепла
+f: A bad sensor can show false overheating or hide a real one = Плохой датчик показывает ложный перегрев или скрывает настоящий
+s: Gauge jumps or stays cold = Стрелка скачет или не поднимается ; Fan runs all the time = Вентилятор работает постоянно
+c: Failed sensor = Сломан датчик ; Corroded plug = Окислен разъём
+r: coolant-temp-gauge, fan-clutch, mcm
+w: coolant-temp, cel
+# charge-air-cooler | intake | r | intake | Charge air cooler (CAC) | Интеркулер
+t: CAC, cooler, intercooler | intercooler
+l: In front of the radiator = Перед радиатором
+p: Cools the hot compressed air from the turbo = Охлаждает горячий сжатый воздух из турбины
+h: Cool air is denser, so more oxygen fits in each cylinder = Холодный воздух плотнее, в цилиндр входит больше кислорода
+f: A cracked tank or tube leaks boost = Трещина бачка или трубки пропускает наддув
+s: Low power, black smoke = Нет тяги, чёрный дым ; Hissing at the front under load = Шипение спереди под нагрузкой ; More regens than usual = Регенерации чаще обычного
+c: Stress cracks = Усталостные трещины ; Stone damage = Удар камнем ; Loose boot clamp = Ослаб хомут
+r: boost-hose, hose-clamp, turbocharger, intake-manifold
+w: cel, mil
+# coolant-line | cooling | r | coolant | Coolant and heater lines | Трубки антифриза и печки
+t: heater hoses, vent lines, fill line | heater hoses
+l: Driver-side of the engine, to the surge tank and the cab wall = Со стороны водителя, к бачку и к стенке кабины
+p: Link the engine with the surge tank and the cab heater = Соединяют двигатель с бачком и печкой
+h: Small hoses let air out and bring hot coolant to the heater = Тонкие шланги выпускают воздух и ведут горячий антифриз к печке
+f: Even a small hose can empty the system = Даже тонкий шланг может слить всю систему
+s: Slow coolant loss = Медленно уходит антифриз ; Weak cab heat = Слабо греет печка ; Wet hose or clamp = Мокрый шланг или хомут
+c: Hose rubbing = Шланг трётся ; Loose clamp = Ослаб хомут ; Old rubber = Старая резина
+r: coolant-reservoir, upper-radiator-hose, hvac-control
+w: coolant-low
+# ac-compressor | cooling | r | cabin | AC compressor | Компрессор кондиционера
+t: AC compressor | AC pump
+l: Front of the engine, low on the passenger side = Спереди двигателя, внизу со стороны пассажира
+p: Pumps refrigerant so the AC can cool the cab = Качает фреон, чтобы кондиционер охлаждал кабину
+h: The belt turns it when its electric clutch engages = Его крутит ремень, когда включается электромуфта
+f: No refrigerant flow means warm air. A seized compressor can break the belt = Нет потока фреона: тёплый воздух. Заклинивший компрессор рвёт ремень
+s: AC blows warm = Кондиционер дует тёплым ; Clicking or grinding at the front = Щелчки или скрежет спереди
+c: Low refrigerant = Мало фреона ; Failed clutch = Сломана муфта ; Pressure switch or wiring = Датчик давления или проводка
+r: ac-condenser, ac-line, drive-belt, hvac-control
+w: none
+# ac-condenser | cooling | r | cabin | AC condenser | Конденсатор кондиционера
+t: condenser | AC radiator
+l: At the very front, ahead of the charge air cooler = Самый передний, перед интеркулером
+p: Releases heat from the refrigerant = Отдаёт тепло фреона наружу
+h: Hot refrigerant gas turns into liquid as air blows through = Горячий газ превращается в жидкость под потоком воздуха
+f: A leak or dirty fins stop the AC from cooling = Течь или грязь не дают кондиционеру холодить
+s: AC weak at idle = Слабо холодит на холостых ; Oily spot on the fins = Масляное пятно на сотах
+c: Stone damage = Удар камнем ; Dirt = Грязь ; Corrosion = Коррозия
+r: ac-compressor, ac-line, radiator
+w: none
+# ac-line | cooling | r | cabin | AC lines and receiver-drier | Трубки кондиционера и осушитель
+t: AC lines, drier | AC hoses
+l: Passenger-side of the engine bay = Со стороны пассажира в отсеке
+p: Move refrigerant between the compressor, condenser and cab = Ведут фреон между компрессором, конденсатором и кабиной
+h: The drier on the line removes moisture = Осушитель на линии убирает влагу
+f: A rubbed line loses the refrigerant = Протёртая трубка теряет фреон
+s: AC warm = Кондиционер тёплый ; Oily film on a hose = Масляная плёнка на шланге
+c: Rubbing = Перетирание ; Leaking O-ring = Течёт кольцо
+r: ac-compressor, ac-condenser
+w: none

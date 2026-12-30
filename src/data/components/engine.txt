@@ -1,0 +1,320 @@
+# engine-block | engine | v | oil | Engine block | Блок цилиндров
+t: block, long block (block with head and internals) | the engine
+l: Centre of the engine bay, bolted to the flywheel housing = По центру моторного отсека, соединён с картером маховика
+p: Holds the cylinders, the crankshaft and the oil and coolant passages = В нём стоят цилиндры и коленвал, внутри идут каналы масла и антифриза
+h: Six cylinders sit in one line. Pistons move up and down inside it and turn the crankshaft at the bottom = Шесть цилиндров стоят в ряд. Поршни ходят вверх-вниз и крутят коленвал внизу блока
+f: A cracked or worn block lets oil and coolant mix or leak and usually means an engine replacement = Трещина или износ блока смешивает масло с антифризом или даёт течь, чаще всего это замена двигателя
+s: Coolant or oil loss with no outside leak = Уходит антифриз или масло без внешней течи ; Knocking from low in the engine = Стук в нижней части двигателя ; White or blue exhaust smoke = Белый или синий дым
+c: Overheating = Перегрев ; Running with low oil = Езда с низким уровнем масла ; Very high mileage = Очень большой пробег
+r: cylinder-head, crankshaft, piston, oil-pan
+w: stop, oil, coolant-temp
+# cylinder-head | engine | r | oil | Cylinder head | Головка блока цилиндров (ГБЦ)
+t: head, the head | the head
+l: On top of the block, under the valve cover = Сверху на блоке, под клапанной крышкой
+p: Closes the top of the cylinders and carries the valves and injectors = Закрывает цилиндры сверху, в ней стоят клапаны и форсунки
+h: Air enters and exhaust leaves through ports that the valves open and close. A head gasket seals it to the block = Воздух входит, а газы выходят через каналы, которые открывают клапаны. Стык с блоком держит прокладка ГБЦ
+f: A blown head gasket or cracked head lets combustion gas into the coolant = Пробитая прокладка или трещина пускает газы в антифриз
+s: Overheating again and again = Постоянный перегрев ; Bubbles in the surge tank = Пузыри в расширительном бачке ; White smoke with a sweet smell = Белый дым со сладким запахом
+c: Overheating = Перегрев ; Failed head gasket = Пробита прокладка ; Loose head bolts = Ослабли болты ГБЦ
+r: valve, fuel-injector, engine-block, valve-cover
+w: stop, coolant-temp, coolant-low
+# valve-cover | engine | r | oil | Valve cover | Клапанная крышка
+t: rocker cover, rocker box cover | engine cover
+l: The black cover on the very top of the engine = Чёрная крышка на самом верху двигателя
+p: Seals the top of the engine and keeps oil around the camshafts = Закрывает верх двигателя и держит масло у распредвалов
+h: A gasket runs around its edge. The oil filler cap is on top = По краю идёт прокладка. Сверху стоит крышка маслозаливной горловины
+f: A hardened gasket lets oil run down the side of the engine = Старая прокладка пропускает масло, и оно течёт по двигателю
+s: Oil on top or down the side of the engine = Масло сверху или по бокам двигателя ; Burning oil smell = Запах горелого масла
+c: Old gasket = Старая прокладка ; Loose or broken cover bolts = Ослабли или сломаны болты ; Air filter housing rubbing the cover = Корпус воздушного фильтра трёт крышку
+r: cylinder-head, oil-filler-cap, camshaft, air-filter-housing
+w: cel
+# oil-pan | engine | r | oil | Oil pan | Масляный поддон
+t: sump, pan | oil pan
+l: Bottom of the engine, between the frame rails = Низ двигателя, между лонжеронами рамы
+p: Stores the engine oil = Хранит моторное масло
+h: The oil pump picks oil up from the lowest point and pushes it through the filter to every bearing = Насос берёт масло из нижней точки и гонит его через фильтр ко всем подшипникам
+f: A crack, bad gasket or loose drain plug drops the oil on the road = Трещина, плохая прокладка или открученная пробка выпускают масло на дорогу
+s: Oil puddle under the engine = Лужа масла под двигателем ; Oil level keeps dropping = Уровень масла всё время падает
+c: Road debris hit = Удар о предмет на дороге ; Leaking pan gasket = Течёт прокладка поддона ; Drain plug not tight after an oil change = Пробка не затянута после замены масла
+r: oil-dipstick, oil-filter, engine-block
+w: oil, stop
+# oil-dipstick | engine | r | oil | Oil dipstick | Масляный щуп
+t: dipstick, stick | dipstick
+l: Driver-side of the engine, yellow handle on a long tube = Со стороны водителя, жёлтая ручка на длинной трубке
+p: Shows how much oil is in the pan = Показывает уровень масла в поддоне
+h: Park level, engine off, wait, then read the level between the MIN and MAX marks = Ровная площадка, двигатель выключен, подождать и смотреть уровень между MIN и MAX
+f: A wrong reading leads to running low on oil or overfilling = Неверное показание ведёт к нехватке или переливу масла
+s: No oil on the stick = На щупе нет масла ; Oil looks milky = Масло белёсое, как молоко ; Oil smells like diesel = Масло пахнет дизелем
+c: Oil leak = Течь масла ; Oil burning = Двигатель ест масло ; Coolant or fuel in the oil = Антифриз или топливо в масле
+r: oil-pan, oil-filler-cap, oil-pressure-gauge
+w: oil
+# oil-filler-cap | engine | r | oil | Oil filler cap | Крышка маслозаливной горловины
+t: oil cap, fill cap | oil cap
+l: Yellow cap on top of the valve cover = Жёлтая крышка на клапанной крышке
+p: Closes the opening where engine oil is added = Закрывает отверстие, куда заливают масло
+h: It twists off by hand. Oil is added a little at a time and checked on the dipstick = Откручивается рукой. Масло доливают понемногу и проверяют щупом
+f: A missing cap sprays oil over the engine and lets dirt in = Без крышки масло разбрызгивается, а внутрь попадает грязь
+s: Oil sprayed around the top of the engine = Масло разбрызгано сверху двигателя ; Burning oil smell in the cab = Запах горелого масла в кабине
+c: Cap left off after a top-up = Крышку забыли закрыть ; Worn cap seal = Изношен уплотнитель
+r: valve-cover, oil-dipstick
+w: none
+# oil-filter | engine | v | oil | Oil filter | Масляный фильтр
+t: oil filter cartridge, lube filter | oil filter
+l: Driver-side, black screw cap on the oil/coolant module = Со стороны водителя, чёрная крышка на модуле масло/антифриз
+p: Catches metal and dirt before the oil reaches the bearings = Задерживает металл и грязь до того, как масло дойдёт до подшипников
+h: A paper cartridge sits under the cap and is replaced at every oil change = Под крышкой стоит бумажный картридж, его меняют при каждой замене масла
+f: A plugged filter opens a bypass and dirty oil goes around the engine = Забитый фильтр открывает перепуск, и грязное масло идёт по двигателю
+s: Oil leak near the filter cap = Течь масла у крышки фильтра ; Oil pressure lower than normal = Давление масла ниже обычного
+c: Overdue oil change = Просрочена замена масла ; Cap O-ring damaged = Повреждено кольцо крышки
+r: oil-coolant-module, oil-cooler, oil-pan
+w: oil
+# oil-cooler | engine | v | coolant | Oil cooler | Масляный радиатор (теплообменник)
+t: oil cooler | oil cooler
+l: Driver-side of the block, part of the oil/coolant module = Со стороны водителя, часть модуля масло/антифриз
+p: Uses coolant to take heat out of the engine oil = Забирает тепло у масла с помощью антифриза
+h: Oil and coolant run past each other through thin plates and never touch = Масло и антифриз идут через тонкие пластины и не смешиваются
+f: An internal leak mixes oil and coolant = Внутренняя течь смешивает масло и антифриз
+s: Oily film in the surge tank = Масляная плёнка в бачке антифриза ; Milky oil on the dipstick = Белёсое масло на щупе
+c: Corroded plates = Коррозия пластин ; Failed seals = Разрушены уплотнения
+r: oil-coolant-module, oil-filter, coolant-reservoir
+w: coolant-temp, oil
+# oil-coolant-module | engine | v | coolant | Oil/coolant module | Модуль масло/антифриз
+t: oil coolant module, OCM | front left part of the engine
+l: Driver-side front of the block = Со стороны водителя, спереди блока
+p: One housing that joins the oil filter, oil cooler, thermostat and coolant pump = Один корпус для масляного фильтра, теплообменника, термостата и помпы
+h: Detroit groups these parts in one casting to shorten hoses and make service easier = Detroit собрал эти узлы в одном корпусе, чтобы было меньше шлангов и проще обслуживать
+f: Its gaskets can leak oil, coolant or both = Через прокладки может течь масло, антифриз или оба
+s: Leak on the driver side of the engine = Течь на двигателе со стороны водителя ; Coolant smell = Запах антифриза
+c: Aged gaskets = Старые прокладки ; Cracked housing = Трещина корпуса
+r: oil-filter, oil-cooler, thermostat, water-pump
+w: coolant-low, oil
+# engine-mount | engine | r | driveline | Engine mounts | Опоры двигателя (подушки)
+t: motor mounts | motor mounts
+l: Between the engine and the frame, front and rear = Между двигателем и рамой, спереди и сзади
+p: Hold the engine on the frame and soak up vibration = Держат двигатель на раме и гасят вибрацию
+h: Thick rubber blocks are bolted between steel brackets = Толстые резиновые подушки стоят между стальными кронштейнами
+f: A broken mount lets the engine move and bang = При разрыве опоры двигатель двигается и стучит
+s: Clunk when starting off = Стук при трогании ; Strong shake at idle = Сильная тряска на холостых
+c: Rubber torn by age or oil = Резина порвалась от старости или масла ; Loose bracket bolts = Ослабли болты
+r: engine-block, frame-rail, transmission
+w: none
+# fuel-injector | fuel | r | fuel | Fuel injectors | Топливные форсунки
+t: injectors | injectors
+l: Inside the cylinder head, one per cylinder, under the valve cover = В ГБЦ, по одной на цилиндр, под клапанной крышкой
+p: Spray an exact amount of diesel into each cylinder = Впрыскивают точную дозу дизеля в каждый цилиндр
+h: The MCM opens each injector electrically for a few thousandths of a second = Блок MCM открывает форсунку на тысячные доли секунды
+f: A bad injector makes one cylinder weak or floods it with fuel = Плохая форсунка ослабляет цилиндр или заливает его топливом
+s: Rough idle or misfire = Неровная работа, троит ; Black or white smoke = Чёрный или белый дым ; Loss of power = Потеря мощности
+c: Dirty fuel or water in fuel = Грязное топливо или вода ; Wear = Износ ; Wiring fault = Проблема с проводкой
+r: fuel-rail, hp-fuel-pump, mcm, piston
+w: cel, mil
+# intake-manifold | intake | v | intake | Intake manifold | Впускной коллектор
+t: intake, intake horn | intake
+l: Driver-side of the cylinder head = Со стороны водителя, на ГБЦ
+p: Splits cooled boost air between the six cylinders = Раздаёт охлаждённый воздух по шести цилиндрам
+h: Air from the charge air cooler mixes with cooled exhaust gas and enters the ports = Воздух из интеркулера смешивается с охлаждёнными газами EGR и идёт в каналы
+f: A leak lets boost air out and power drops = Через течь уходит наддув, мощность падает
+s: Hissing under load = Шипение под нагрузкой ; Low power = Слабая тяга ; Black smoke = Чёрный дым
+c: Leaking gasket = Течёт прокладка ; Loose boost hose = Ослаб патрубок ; Cracked casting = Трещина корпуса
+r: charge-air-cooler, boost-hose, boost-sensor, egr-pipe
+w: cel
+# exhaust-manifold | engine | r | exhaust | Exhaust manifold | Выпускной коллектор
+t: exhaust manifold | manifold
+l: Passenger-side of the cylinder head, brown from heat = Со стороны пассажира на ГБЦ, коричневый от жара
+p: Collects hot exhaust from the cylinders and sends it to the turbo = Собирает горячие газы и подаёт их в турбину
+h: It is made of sections that slide a little as they heat up = Состоит из секций, которые немного сдвигаются при нагреве
+f: A crack or bad gasket leaks exhaust before the turbo and boost drops = Трещина или прокладка пропускают газы до турбины, наддув падает
+s: Ticking that gets faster with rpm = Тиканье, растёт с оборотами ; Soot marks near the head = Сажа возле ГБЦ ; Exhaust smell = Запах выхлопа
+c: Broken studs = Сломаны шпильки ; Warped flange = Повело фланец ; Failed gasket = Прогорела прокладка
+r: turbocharger, cylinder-head, egr-cooler
+w: cel
+# turbocharger | intake | v | intake | Turbocharger | Турбокомпрессор (турбина)
+t: turbo | turbo
+l: Passenger-side of the engine, below the exhaust manifold = Со стороны пассажира, ниже выпускного коллектора
+p: Uses exhaust gas to push more air into the engine = За счёт выхлопных газов подаёт в двигатель больше воздуха
+h: Exhaust spins a turbine wheel. A shaft turns the compressor wheel on the other end, which squeezes fresh air = Газы крутят турбинное колесо. Вал крутит компрессорное колесо, которое сжимает воздух
+f: Worn bearings or damaged wheels cut boost and can send oil into the intake or exhaust = Износ подшипников или колёс снижает наддув, масло может попасть во впуск или выхлоп
+s: Loss of power, slow uphill = Нет тяги, плохо идёт в гору ; Whining or siren noise = Свист или вой ; Blue or black smoke = Синий или чёрный дым ; Oil in the boost pipe = Масло в патрубке наддува
+c: Poor oil supply = Мало масла ; Dirt through the air filter = Грязь через воздушный фильтр ; Exhaust or boost leak = Утечка газов или наддува
+r: turbo-rotor, intake-pipe, boost-hose, charge-air-cooler, exhaust-manifold
+w: cel, mil
+# turbo-rotor | intake | s | intake | Turbine and compressor wheels | Турбинное и компрессорное колёса
+t: turbo wheels, rotating assembly | inside of the turbo
+l: Inside the turbocharger, on one shaft = Внутри турбокомпрессора, на одном валу
+p: The two spinning wheels that turn exhaust energy into boost = Два колеса, которые превращают энергию газов в наддув
+h: The hot wheel and the cold wheel share a shaft that floats on engine oil = Горячее и холодное колёса стоят на одном валу, который вращается в масле
+f: If the shaft wobbles, the wheels touch the housing and break = Если вал болтается, колёса задевают корпус и ломаются
+s: Scraping noise = Скрежет ; Sudden loss of boost = Резко пропал наддув
+c: Dirty or low oil = Грязное масло или его мало ; Foreign object = Попал посторонний предмет
+r: turbocharger, oil-filter, air-filter
+w: cel
+# crankshaft | engine | r | oil | Crankshaft | Коленчатый вал
+t: crank | crank
+l: Bottom of the block, runs the full length = Внизу блока, по всей длине
+p: Turns the up-and-down motion of the pistons into rotation = Превращает движение поршней вверх-вниз во вращение
+h: Each piston pushes on an offset journal. The flywheel is bolted to the rear end = Каждый поршень давит на свою шейку. Сзади прикручен маховик
+f: Worn bearings knock and can lock the engine = Изношенные вкладыши стучат и могут заклинить двигатель
+s: Deep knock that grows with load = Глухой стук под нагрузкой ; Low oil pressure = Низкое давление масла ; Metal in the oil = Металл в масле
+c: Oil starvation = Масляное голодание ; Wear = Износ
+r: connecting-rod, flywheel, pulley
+w: oil, stop
+# piston | engine | r | oil | Pistons | Поршни
+t: pistons, kits (piston and liner sets) | pistons
+l: Inside the cylinders = Внутри цилиндров
+p: Compress the air and take the push from burning fuel = Сжимают воздух и принимают удар горящего топлива
+h: Four strokes: intake, compression, power, exhaust. Rings seal the piston to the liner = Четыре такта: впуск, сжатие, рабочий ход, выпуск. Кольца уплотняют поршень в гильзе
+f: Worn rings or a burned piston lose compression and push gas into the crankcase = Износ колец или прогар ведёт к потере компрессии и газам в картере
+s: Blue smoke = Синий дым ; Heavy blow-by from the breather = Сильные газы из сапуна ; Low power on one cylinder = Слабый один цилиндр
+c: Overheating = Перегрев ; Bad injector = Плохая форсунка ; Dirt in the air intake = Грязь во впуске
+r: cylinder-liner, connecting-rod, fuel-injector
+w: cel
+# connecting-rod | engine | r | oil | Connecting rods | Шатуны
+t: rods, con rods | rods
+l: Between each piston and the crankshaft = Между поршнем и коленвалом
+p: Link the pistons to the crankshaft = Соединяют поршни с коленвалом
+h: The small end holds the piston pin, the big end clamps around the crankshaft = Верхняя головка держит палец поршня, нижняя обхватывает коленвал
+f: A thrown rod can break through the block and destroy the engine = Оборванный шатун может пробить блок и уничтожить двигатель
+s: Loud knocking = Громкий стук ; Sudden bang and oil loss = Удар и резкая потеря масла
+c: Low oil = Мало масла ; Over-speed = Превышение оборотов ; Bearing failure = Разрушен вкладыш
+r: piston, crankshaft
+w: oil, stop
+# cylinder-liner | engine | r | coolant | Cylinder liners | Гильзы цилиндров
+t: liners, sleeves | cylinders
+l: Pressed into the block around each piston = Вставлены в блок вокруг поршней
+p: Smooth replaceable walls that the pistons slide in = Гладкие сменные стенки, по которым ходят поршни
+h: Coolant touches the outside of the liner and carries heat away = Снаружи гильзу омывает антифриз и уносит тепло
+f: A pitted liner or bad seal lets coolant into the oil = Проеденная гильза или уплотнение пускает антифриз в масло
+s: Coolant loss with no leak = Уходит антифриз без видимой течи ; Milky oil = Белёсое масло
+c: Wrong or old coolant = Неправильный или старый антифриз ; Overheating = Перегрев
+r: piston, engine-block, coolant-reservoir
+w: coolant-low
+# camshaft | engine | r | oil | Camshafts | Распределительные валы
+t: cams | camshaft
+l: Top of the engine, two shafts under the valve cover = Вверху двигателя, два вала под клапанной крышкой
+p: Open and close the valves at the right moment = Открывают и закрывают клапаны в нужный момент
+h: Egg-shaped lobes push the valves. The gear train at the rear of the engine drives the cams = Кулачки нажимают на клапаны. Валы крутит шестерёнчатый привод сзади двигателя
+f: A worn lobe keeps a valve from opening fully = Изношенный кулачок не открывает клапан полностью
+s: Tapping from the top end = Стук сверху ; Misfire = Троит
+c: Poor lubrication = Плохая смазка ; Wear = Износ
+r: valve, valve-cover, cylinder-head
+w: cel
+# valve | engine | r | oil | Intake and exhaust valves | Впускные и выпускные клапаны
+t: valves | valves
+l: In the cylinder head, four per cylinder = В ГБЦ, по четыре на цилиндр
+p: Let fresh air in and exhaust gas out = Впускают воздух и выпускают газы
+h: Springs hold them shut until the camshaft pushes them open = Пружины держат их закрытыми, пока не нажмёт распредвал
+f: A burned or bent valve loses compression = Прогоревший или погнутый клапан теряет компрессию
+s: Steady misfire = Постоянно троит ; Popping in the intake or exhaust = Хлопки во впуске или выпуске
+c: Overheating = Перегрев ; Wrong valve lash = Неверный зазор клапанов
+r: camshaft, cylinder-head, piston
+w: cel
+# drive-belt | engine | r | charging | Drive belts | Приводные ремни
+t: serpentine belt, belts | fan belt, the belt
+l: Front of the engine, behind the fan = Спереди двигателя, за вентилятором
+p: Drive the alternator, water pump, fan and AC compressor = Крутят генератор, помпу, вентилятор и компрессор кондиционера
+h: The crankshaft pulley pulls the belts and the tensioner keeps them tight = Шкив коленвала тянет ремни, а натяжитель держит их натянутыми
+f: A broken belt can stop charging and the water pump at once, so the engine can overheat within minutes = Обрыв ремня может остановить зарядку и помпу сразу, двигатель перегреется за минуты
+s: Squeal at start-up = Писк при запуске ; Battery light and rising temperature together = Лампа АКБ и рост температуры одновременно ; Burning rubber smell = Запах горелой резины
+c: Age and cracks = Старость и трещины ; Weak tensioner = Слабый натяжитель ; Oil or coolant on the belt = Масло или антифриз на ремне ; Seized pulley = Заклинил шкив
+r: belt-tensioner, pulley, alternator, water-pump
+w: battery, coolant-temp
+# belt-tensioner | engine | r | charging | Belt tensioner | Натяжитель ремня
+t: tensioner | tensioner
+l: Front of the engine, passenger side of centre = Спереди двигателя, правее центра
+p: Keeps the drive belt tight = Держит ремень натянутым
+h: A strong spring presses a pulley against the belt = Сильная пружина прижимает ролик к ремню
+f: A weak or seized tensioner makes the belt slip or jump off = Слабый натяжитель даёт ремню проскользнуть или слететь
+s: Belt squeal or chirp = Писк ремня ; Belt found shredded = Ремень разорван
+c: Worn spring or bearing = Износ пружины или подшипника
+r: drive-belt, pulley
+w: battery
+# pulley | engine | r | charging | Pulleys and crank damper | Шкивы и демпфер коленвала
+t: pulleys, harmonic balancer, damper | pulleys
+l: Front of the engine, where the belts run = Спереди двигателя, там где ремни
+p: Carry the belts and calm crankshaft vibration = Ведут ремни и гасят вибрацию коленвала
+h: The grooved wheels match the ribs of the belt = Канавки шкива совпадают с рёбрами ремня
+f: A wobbling or seized pulley throws the belt = Болтающийся или заклинивший шкив сбрасывает ремень
+s: Wobble at the front of the engine = Биение спереди двигателя ; Squeal = Писк
+c: Bearing failure = Разрушен подшипник ; Damaged damper = Повреждён демпфер
+r: drive-belt, belt-tensioner, crankshaft
+w: none
+# mcm | electrical | v | wiring | Motor Control Module (MCM) | Блок управления двигателем (MCM)
+t: ECM, engine computer, MCM | the computer
+l: Driver-side of the engine, finned aluminium box = Со стороны водителя на двигателе, ребристая алюминиевая коробка
+p: The computer that runs the engine = Компьютер, который управляет двигателем
+h: It reads the sensors, sets fuel and air, stores fault codes and can cut power to protect the engine = Читает датчики, управляет топливом и воздухом, хранит коды ошибок и может снизить мощность для защиты
+f: Bad power, ground or connectors make it lose sensors or shut the engine down = Плохое питание, масса или разъёмы ведут к потере датчиков или остановке двигателя
+s: No start with no fuel command = Не заводится, нет подачи топлива ; Several unrelated codes at once = Много разных кодов сразу ; Engine cuts out = Двигатель глохнет
+c: Water in a connector = Вода в разъёме ; Damaged harness = Повреждена проводка ; Low battery voltage = Низкое напряжение АКБ
+r: wiring-harness, ssam, ground-connection, vpdm
+w: cel, stop, mil
+# boost-sensor | intake | r | intake | Boost pressure sensor | Датчик давления наддува
+t: boost sensor, intake manifold pressure sensor | boost sensor
+l: Top of the intake manifold = Сверху на впускном коллекторе
+p: Tells the engine computer how much boost there is = Сообщает блоку давление наддува
+h: Pressure bends a small element and the signal voltage changes = Давление изгибает элемент, и меняется напряжение сигнала
+f: A wrong signal makes the engine cut fuel and lose power = При неверном сигнале блок режет топливо, тяга падает
+s: Low power with a boost code = Нет тяги и код по наддуву ; Black smoke = Чёрный дым
+c: Soot on the sensor = Сажа на датчике ; Bad connector = Плохой разъём
+r: intake-manifold, turbocharger, boost-hose
+w: cel
+# oil-pressure-sensor | engine | r | oil | Oil pressure sensor | Датчик давления масла
+t: oil pressure sender | oil sensor
+l: Driver-side of the engine, on the oil/coolant module = Со стороны водителя, на модуле масло/антифриз
+p: Reports engine oil pressure to the gauge and the computer = Передаёт давление масла на прибор и в блок
+h: The gauge and the red warning both depend on this signal = От этого сигнала работают и прибор, и красная лампа
+f: It can fail and show a false zero. Treat a zero as real until a technician proves otherwise = Может сломаться и показать ложный ноль. Считаем ноль настоящим, пока механик не докажет обратное
+s: Gauge jumps or reads zero = Стрелка скачет или на нуле ; Oil leak at the sensor = Течь у датчика
+c: Failed sensor = Сломан датчик ; Wiring fault = Проводка ; Truly low oil pressure = Реально низкое давление
+r: oil-pressure-gauge, oil-pan, mcm
+w: oil, stop
+# crank-sensor | engine | r | starting | Crankshaft position sensor | Датчик положения коленвала
+t: crank sensor | crank sensor
+l: On the flywheel housing at the rear of the engine = На картере маховика сзади двигателя
+p: Tells the computer engine speed and piston position = Сообщает обороты и положение поршней
+h: It counts teeth on the flywheel as they pass = Считает зубья маховика
+f: With no signal the engine cranks but may not start, or it stalls = Без сигнала стартер крутит, но двигатель может не завестись или глохнет
+s: Cranks but will not start = Крутит, но не заводится ; Tachometer stays at zero while cranking = Тахометр на нуле при прокрутке ; Random stall = Глохнет без причины
+c: Metal dust on the sensor = Металлическая пыль ; Damaged wiring = Повреждён провод
+r: flywheel, mcm, wiring-harness
+w: cel
+# crankcase-breather | engine | v | oil | Crankcase breather | Сапун картера (маслоотделитель)
+t: breather, oil separator | breather
+l: Passenger-side of the engine block = Со стороны пассажира на блоке
+p: Lets pressure out of the crankcase and keeps the oil in = Выпускает газы из картера и удерживает масло
+h: It spins or filters oil out of the vapour and drains it back = Отделяет масло от газов и возвращает его обратно
+f: When it plugs, pressure pushes oil past the seals = Если забит, давление выдавливает масло через сальники
+s: Oil leaks from several seals = Масло течёт из разных мест ; Heavy vapour from the tube = Сильный пар из трубки
+c: Plugged element = Забит элемент ; Worn piston rings = Износ колец
+r: piston, engine-block, oil-pan
+w: cel
+# egr-cooler | aftertreatment | v | coolant | EGR cooler | Радиатор EGR
+t: EGR cooler | EGR cooler
+l: Passenger-side, long stainless box above the exhaust manifold = Со стороны пассажира, длинный стальной корпус над коллектором
+p: Cools exhaust gas before it goes back into the engine = Охлаждает газы перед возвратом в двигатель
+h: Hot gas flows through tubes with coolant around them = Горячие газы идут по трубкам, вокруг которых антифриз
+f: A cracked tube burns coolant and can make white smoke = Треснувшая трубка пускает антифриз в двигатель, идёт белый дым
+s: Coolant loss with no visible leak = Уходит антифриз без видимой течи ; White smoke, sweet smell = Белый дым, сладкий запах
+c: Heat stress = Перегрев металла ; Soot plugging = Забит сажей
+r: egr-valve, egr-pipe, coolant-reservoir
+w: cel, mil, coolant-low
+# egr-valve | aftertreatment | v | exhaust | EGR valve and actuator | Клапан EGR с приводом
+t: EGR valve, EGR actuator | EGR
+l: Passenger-side of the engine, front end of the EGR cooler = Со стороны пассажира, спереди на радиаторе EGR
+p: Controls how much exhaust gas returns to the engine to cut NOx = Регулирует, сколько газов вернётся в двигатель, чтобы снизить NOx
+h: An electric motor turns a valve to the position the MCM asks for = Электромотор ставит клапан в нужное положение по команде MCM
+f: A stuck valve causes smoke, low power or more soot in the DPF = Залипший клапан даёт дым, слабую тягу и лишнюю сажу в DPF
+s: Check engine light = Горит Check Engine ; Low power = Нет тяги ; Frequent regens = Частые регенерации
+c: Soot build-up = Нагар ; Failed actuator motor = Сломан привод ; Connector fault = Разъём
+r: egr-cooler, egr-pipe, dpf
+w: cel, mil
+# egr-pipe | aftertreatment | r | exhaust | EGR crossover pipe | Трубка EGR
+t: EGR pipe, crossover | EGR pipe
+l: Crosses the front of the engine from passenger side to driver side = Проходит спереди двигателя справа налево
+p: Carries cooled exhaust gas to the intake manifold = Ведёт охлаждённые газы во впускной коллектор
+h: Stainless pipe with sealed clamps at both ends = Стальная труба с хомутами на концах
+f: A loose joint leaks gas and boost = Ослабленный стык пропускает газ и наддув
+s: Hissing or soot at a joint = Шипение или сажа на стыке ; Exhaust smell = Запах выхлопа
+c: Loose clamp = Ослаб хомут ; Cracked bellows = Трещина
+r: egr-valve, egr-cooler, intake-manifold
+w: cel

@@ -1,0 +1,210 @@
+# aftertreatment | aftertreatment | r* | exhaust | Aftertreatment unit (1-Box) | Система очистки выхлопа (1-Box)
+t: one-box, ATD, aftertreatment | DPF box
+l: Passenger side under the cab in this configuration = Справа под кабиной в этой конфигурации
+p: Holds the DOC, DPF and SCR in one insulated case = Держит DOC, DPF и SCR в одном корпусе
+h: Exhaust passes the DOC, then the DPF, then gets DEF and passes the SCR = Газы идут через DOC, потом DPF, потом добавляется DEF, и всё идёт в SCR
+f: The engine loses power to protect itself and to meet emission rules = Двигатель снижает мощность для защиты и по нормам выбросов
+s: Regen or DPF light = Лампа регенерации или DPF ; Engine derate = Ограничение мощности ; Very hot case = Корпус очень горячий
+c: Too much soot = Много сажи ; Failed sensor = Сломан датчик ; Poor DEF = Плохой DEF ; Engine fault upstream = Проблема самого двигателя
+r: doc, dpf, scr, def-doser
+w: dpf, def, hest, mil, cel
+# doc | aftertreatment | r | exhaust | Diesel oxidation catalyst (DOC) | Окислительный катализатор (DOC)
+t: DOC | first catalyst
+l: First brick inside the aftertreatment unit = Первый блок внутри системы очистки
+p: Burns leftover fuel gases and makes heat for the DPF = Дожигает остатки топлива и греет DPF
+h: Exhaust goes through a honeycomb coated with precious metals = Газы идут через соты с драгоценными металлами
+f: A dirty face blocks flow and the DPF cannot clean itself = Забитые соты мешают потоку, DPF не очищается
+s: Regens fail = Регенерация не проходит ; Low power = Нет тяги
+c: Soot or oil on the face = Сажа или масло ; Overheating = Перегрев
+r: dpf, exhaust-temp-sensor, aftertreatment
+w: dpf, cel
+# dpf | aftertreatment | r | exhaust | Diesel particulate filter (DPF) | Сажевый фильтр (DPF)
+t: DPF, filter | DPF
+l: Inside the aftertreatment unit, after the DOC = Внутри системы очистки, после DOC
+p: Catches soot from the exhaust = Ловит сажу из выхлопа
+h: Heat burns the soot off (regeneration). Ash stays and is cleaned at a shop = Жар сжигает сажу (регенерация). Зола остаётся, её чистят в сервисе
+f: A full DPF chokes the engine, then a derate or shutdown follows = Забитый DPF душит двигатель, затем снижение мощности или остановка
+s: DPF light on or flashing = Лампа DPF горит или мигает ; Needs parked regens often = Часто просит регенерацию на стоянке ; Low power = Нет тяги
+c: Long idling = Долгая работа на холостых ; Regens interrupted = Прерванные регенерации ; Injector, turbo or EGR fault = Форсунки, турбина или EGR
+r: doc, dpf-pressure-sensor, exhaust-temp-sensor, scr
+w: dpf, hest, cel, stop
+# scr | aftertreatment | r | exhaust | Selective catalytic reduction (SCR) | Катализатор SCR
+t: SCR | SCR
+l: Inside the aftertreatment unit, last stage = Внутри системы очистки, последняя ступень
+p: Turns NOx into nitrogen and water = Превращает NOx в азот и воду
+h: DEF turns to ammonia in the hot gas and reacts on the catalyst = DEF в горячих газах становится аммиаком и реагирует на катализаторе
+f: High NOx sets a code and starts a derate countdown = Высокий NOx даёт код и отсчёт до ограничения
+s: SCR efficiency code = Код эффективности SCR ; White crystals at joints = Белые кристаллы на стыках
+c: Bad DEF = Плохой DEF ; Plugged doser = Забит дозатор ; Failed NOx sensor = Сломан датчик NOx
+r: def-doser, nox-sensor, def-tank
+w: def, mil, cel
+# def-tank | aftertreatment | v | def | DEF tank | Бак DEF (мочевина)
+t: DEF tank, urea tank | DEF tank
+l: Driver side, behind the battery box and ahead of the fuel tank, blue cap = Со стороны водителя, за АКБ и перед топливным баком, синяя крышка
+p: Stores diesel exhaust fluid = Хранит жидкость DEF
+h: The filler neck is smaller than a diesel nozzle so the fluids are not mixed up = Горловина уже дизельного пистолета, чтобы не перепутать
+f: If ignored, an empty tank limits the truck to 5 mph, or 25 mph with the 2026 software = Если игнорировать пустой бак, скорость ограничат до 5 миль/ч, с прошивкой 2026 года до 25
+s: DEF light on = Горит лампа DEF ; DEF gauge wrong = Прибор DEF врёт ; White crystals around the cap = Белые кристаллы у крышки
+c: Empty tank = Пустой бак ; Wrong fluid added = Залили не то ; Failed level or quality sensor = Сломан датчик уровня или качества
+r: def-pump, def-gauge, def-doser
+w: def, stop
+# def-pump | aftertreatment | r | def | DEF pump | Насос DEF
+t: DEF pump module, supply module | DEF pump
+l: On the driver-side frame rail near the DEF tank = На левом лонжероне возле бака DEF
+p: Pushes DEF to the doser = Подаёт DEF к дозатору
+h: It filters the fluid and clears the lines at shutdown so they do not freeze = Фильтрует жидкость и продувает линии при остановке, чтобы не замёрзли
+f: No DEF pressure sets a code and a derate = Нет давления DEF: код и ограничение
+s: DEF pressure code = Код по давлению DEF ; DEF level never drops = Уровень DEF не падает
+c: Plugged filter = Забит фильтр ; Crystals = Кристаллы ; Frozen line = Замёрзла линия
+r: def-tank, def-line, def-doser
+w: def, mil
+# def-line | aftertreatment | r | def | DEF lines | Трубки DEF
+t: DEF lines | DEF hoses
+l: From the DEF tank across the frame to the aftertreatment = От бака DEF через раму к системе очистки
+p: Carry DEF to the doser = Ведут DEF к дозатору
+h: The lines are heated because DEF freezes at 12 F (-11 C) = Линии с подогревом: DEF замерзает при −11 °C
+f: A leak leaves white crystals and starves the SCR = Течь оставляет белые кристаллы, SCR без жидкости
+s: White crust on a line = Белая корка на трубке ; DEF code in cold weather = Код DEF в мороз
+c: Rubbing = Перетирание ; Failed line heater = Не работает подогрев
+r: def-pump, def-doser, def-tank
+w: def
+# def-doser | aftertreatment | r | def | DEF doser (injector) | Дозатор (форсунка) DEF
+t: DEF injector, dosing valve | DEF injector
+l: On top of the aftertreatment unit = Сверху на системе очистки
+p: Sprays DEF into the hot exhaust = Впрыскивает DEF в горячие газы
+h: The computer sets the dose from the NOx sensors = Компьютер считает дозу по датчикам NOx
+f: A plugged nozzle raises NOx and leads to a derate = Забитое сопло повышает NOx и ведёт к ограничению
+s: Crystals around the doser = Кристаллы вокруг дозатора ; High DEF use or none = Расход DEF большой или нулевой
+c: Crystals in the nozzle = Кристаллы в сопле ; Electrical fault = Электрика
+r: def-pump, scr, nox-sensor
+w: def, mil
+# nox-sensor | aftertreatment | v | exhaust | NOx sensors | Датчики NOx
+t: NOx sensor, inlet and outlet | NOx sensor
+l: On the aftertreatment unit, inlet and outlet = На системе очистки, вход и выход
+p: Measure NOx before and after the SCR = Измеряют NOx до и после SCR
+h: Comparing both tells the computer if the SCR works = По разнице блок понимает, работает ли SCR
+f: A failed sensor can start a derate even when the SCR is fine = Сломанный датчик может дать ограничение при исправном SCR
+s: MIL on with a NOx code = MIL и код NOx ; Derate countdown = Отсчёт до ограничения
+c: Heat and age = Жар и старость ; Damaged wire = Повреждён провод
+r: scr, def-doser, wiring-harness
+w: mil, cel, def
+# exhaust-temp-sensor | aftertreatment | v | exhaust | Exhaust temperature sensors | Датчики температуры выхлопа (EGT)
+t: EGT sensors, DOC and DPF temp sensors | temp probes
+l: On the aftertreatment unit = На системе очистки
+p: Watch the heat during regeneration = Следят за температурой при регенерации
+h: They tell the computer when it is hot enough to burn soot = Сообщают, достаточно ли жара для сжигания сажи
+f: Without them regeneration is stopped = Без них регенерация не идёт
+s: Regen will not start = Регенерация не запускается ; Temperature code = Код по температуре
+c: Broken probe = Сломан датчик ; Wiring = Проводка
+r: doc, dpf, wiring-harness
+w: cel, hest
+# dpf-pressure-sensor | aftertreatment | v | exhaust | DPF differential pressure sensor | Датчик перепада давления DPF
+t: delta-P sensor, DPF pressure sensor | DPF sensor
+l: Sensor box on the side of the aftertreatment unit = В блоке датчиков сбоку системы очистки
+p: Measures how full the DPF is = Измеряет, насколько забит DPF
+h: Two thin tubes compare pressure before and after the filter = Две трубки сравнивают давление до и после фильтра
+f: A plugged tube shows a full filter that is not full, or the reverse = Забитая трубка показывает неправду
+s: DPF light right after a regen = Лампа DPF сразу после регенерации ; Constant regens = Постоянные регенерации
+c: Plugged or cracked tube = Забита или треснула трубка ; Failed sensor = Сломан датчик
+r: dpf, doc
+w: dpf, cel
+# exhaust-pipe | aftertreatment | r | exhaust | Exhaust down pipe and bellows | Приёмная труба и гофра
+t: down pipe, bellows, flex pipe | exhaust pipe
+l: From the turbo to the aftertreatment unit, passenger side = От турбины к системе очистки, справа
+p: Takes hot exhaust from the turbo to the filters = Ведёт горячие газы от турбины к фильтрам
+h: The flexible bellows lets the engine move without cracking the pipe = Гофра даёт двигателю двигаться и не ломает трубу
+f: A cracked bellows leaks hot gas and fumes = Треснувшая гофра выпускает горячие газы
+s: Loud exhaust noise = Громкий выхлоп ; Fumes in the cab = Запах газов в кабине ; Soot on the frame = Сажа на раме
+c: Cracked bellows = Треснула гофра ; Loose clamp = Ослаб хомут
+r: turbocharger, aftertreatment
+w: cel
+# tailpipe | aftertreatment | r* | exhaust | Tailpipe | Выхлопная труба
+t: tailpipe, outlet pipe | tailpipe
+l: Behind the aftertreatment unit, pointing down = За системой очистки, направлена вниз
+p: Releases cleaned exhaust gas = Выпускает очищенные газы
+h: It gets extremely hot during a parked regeneration = Сильно раскаляется при регенерации на стоянке
+f: Black soot in the pipe means the DPF is letting soot through = Чёрная сажа в трубе: DPF пропускает сажу
+s: Black soot at the outlet = Чёрная сажа на выходе ; Smoke = Дым
+c: Cracked DPF = Треснул DPF ; Damage from below = Удар снизу
+r: aftertreatment, dpf
+w: hest
+# steer-tire | wheels | r | tire | Steer tires | Передние (рулевые) шины
+t: steers, steer tires | front tires
+l: Front axle, one per side = Передняя ось, по одной с каждой стороны
+p: Steer the truck and carry the front weight = Поворачивают грузовик и несут вес передка
+h: Straight ribs keep it tracking. US rule: at least 4/32 in of tread on steer tires = Прямые рёбра держат курс. Правило США: протектор передних шин не меньше 4/32 дюйма
+f: A steer tire blowout can pull the truck out of its lane = Взрыв передней шины может увести с полосы
+s: Steering wheel shake = Вибрация руля ; Pulls to one side = Тянет в сторону ; Bulge or cut = Шишка или порез
+c: Low pressure = Низкое давление ; Bad alignment = Сбит развал-схождение ; Road damage = Повреждение на дороге
+r: tire-tread, tire-sidewall, wheel-rim, tie-rod
+w: none
+# drive-tire | wheels | r | tire | Drive tires (duals) | Ведущие шины (спарки)
+t: drives, duals, inside dual, outside dual | back tires
+l: Both drive axles, two on each side of each axle = Обе ведущие оси, по две с каждой стороны
+p: Put engine power on the road = Передают мощность на дорогу
+h: Deep blocks give grip. US rule: at least 2/32 in of tread = Глубокие блоки дают сцепление. Правило США: не меньше 2/32 дюйма
+f: A flat inside dual overloads its partner and can catch fire = Спущенная внутренняя шина перегружает соседнюю и может загореться
+s: Loud bang, rubber on the road = Хлопок и куски резины ; Tires touch each other = Шины касаются друг друга ; Vibration from the rear = Вибрация сзади
+c: Low pressure = Низкое давление ; Puncture = Прокол ; Overload = Перегруз ; Mismatched duals = Разные шины в паре
+r: tire-tread, wheel-rim, valve-stem, mud-flap
+w: none
+# tire-tread | wheels | r | tire | Tire tread | Протектор
+t: tread, tread depth in 32nds | tread
+l: The part of the tire that touches the road = Часть шины, которая касается дороги
+p: Grips the road and pushes water away = Держит дорогу и отводит воду
+h: Depth is measured in 32nds of an inch in a main groove = Глубину меряют в 1/32 дюйма в главной канавке
+f: Worn tread slides in the rain and fails inspection = Лысый протектор скользит в дождь и не проходит инспекцию
+s: Smooth or uneven tread = Гладкий или неровный протектор ; Tread peeling off = Отслоение протектора
+c: Alignment = Сход-развал ; Wrong pressure = Неверное давление ; Worn suspension = Износ подвески
+r: steer-tire, drive-tire, shock-absorber
+w: none
+# tire-sidewall | wheels | r | tire | Tire sidewall | Боковина шины
+t: sidewall, DOT code | side of the tire
+l: The side of the tire, with the size printed on it = Бок шины, на нём напечатан размер
+p: Carries the load and shows the tire size and rating = Несёт нагрузку и показывает размер и класс
+h: 295/75R22.5 means width, height ratio and rim size. Ask for a photo of this line = 295/75R22.5: ширина, профиль и диаметр диска. Попросите фото этой надписи
+f: A sidewall cut or bulge cannot be patched = Порез или шишку на боковине не ремонтируют
+s: Bulge = Шишка ; Cut with cords showing = Порез, виден корд
+c: Curb hit = Удар о бордюр ; Running flat = Езда на спущенной
+r: steer-tire, drive-tire, wheel-rim
+w: none
+# wheel-rim | wheels | r | tire | Wheels (rims) | Диски
+t: rims, wheels, aluminum or steel wheels | rims
+l: Inside each tire = Внутри каждой шины
+p: Hold the tire and bolt to the hub = Держат шину и крепятся к ступице
+h: This truck size uses 22.5-inch wheels with ten studs = Здесь диски 22,5 дюйма на десять шпилек
+f: A cracked or bent rim leaks air and must be replaced = Треснувший или погнутый диск травит воздух, его меняют
+s: Slow air loss = Шина медленно спускает ; Crack at a hand hole = Трещина у отверстия ; Vibration = Вибрация
+c: Pothole = Яма ; Loose lug nuts = Ослабли гайки ; Overload = Перегруз
+r: lug-nut, wheel-stud, wheel-hub
+w: none
+# lug-nut | wheels | r | tire | Lug nuts | Колёсные гайки
+t: lug nuts, wheel nuts | lugs
+l: Around the centre of each wheel, ten per wheel = Вокруг центра колеса, по десять штук
+p: Clamp the wheel to the hub = Прижимают колесо к ступице
+h: They are tightened in a star order with a torque wrench and re-checked after some miles = Затягиваются крест-накрест динамометрическим ключом и проверяются снова через некоторое время
+f: Loose nuts can let a wheel come off = Слабые гайки: колесо может отлететь
+s: Rust streaks from a nut = Ржавые потёки от гайки ; Clicking wheel = Колесо щёлкает ; Missing nut = Нет гайки
+c: Not re-torqued = Не протянуты ; Damaged stud = Повреждена шпилька
+r: wheel-stud, wheel-rim, wheel-hub
+w: none
+# wheel-stud | wheels | r | tire | Wheel studs | Шпильки колеса
+t: studs | wheel bolts
+l: Pressed into the hub, under the lug nuts = Запрессованы в ступицу, под гайками
+p: Give the lug nuts something to hold = Держат колёсные гайки
+h: One broken stud overloads the ones beside it = Одна сломанная шпилька перегружает соседние
+f: Several broken studs mean the wheel can separate = Несколько сломанных шпилек: колесо может оторваться
+s: Broken or stretched stud = Сломана или вытянута шпилька ; Nut will not tighten = Гайка не затягивается
+c: Over-torque = Перетянуты ; Loose nuts = Ослабли гайки
+r: lug-nut, wheel-hub
+w: none
+# valve-stem | wheels | r | tire | Valve stems | Вентили шин
+t: valve stem | air valve
+l: On the rim of each wheel = На диске каждого колеса
+p: Let you check and add air = Через них проверяют и качают шину
+h: A cap keeps dirt out. The inside dual needs a long stem to reach it = Колпачок защищает от грязи. Для внутренней шины нужен длинный вентиль
+f: A leaking stem flattens the tire slowly = Текущий вентиль медленно спускает шину
+s: Tire low every morning = Шина спускает к утру ; Hiss at the stem = Шипит вентиль
+c: Loose core = Ослаб золотник ; Bent stem = Погнут вентиль
+r: drive-tire, steer-tire, wheel-rim
+w: none

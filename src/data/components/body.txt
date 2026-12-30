@@ -1,0 +1,290 @@
+# hood | body | r | body | Hood | Капот
+t: hood | hood
+l: Front of the truck, covers the engine = Перед грузовика, закрывает двигатель
+p: Covers the engine and shapes the air flow = Закрывает двигатель и улучшает обтекание
+h: Release both side latches and tilt it forward by the handle. Struts help hold it = Открыть две боковые защёлки и наклонить вперёд за ручку. Помогают упоры
+f: An unlatched hood can fly open on the road = Незакрытый капот может открыться на ходу
+s: Hood shakes = Капот трясётся ; Cracks at the hinges = Трещины у петель
+c: Broken latch = Сломана защёлка ; Impact = Удар
+r: hood-latch, hood-hinge, hood-strut, grille
+w: none
+# fender | body | r | body | Fender extensions | Расширители крыльев
+t: fender flare, fender | fender
+l: Over the front wheels = Над передними колёсами
+p: Stop water and stones thrown by the wheels = Задерживают воду и камни от колёс
+h: The liner inside protects the engine bay = Подкрылок внутри защищает моторный отсек
+f: A loose liner can rub the tire = Оторванный подкрылок трёт шину
+s: Rubbing noise when turning = Шум при повороте ; Hanging plastic = Висит пластик
+c: Impact = Удар ; Tire blowout = Взрыв шины
+r: hood, steer-tire
+w: none
+# grille | body | r | body | Grille | Решётка радиатора
+t: grille, bug screen | grille
+l: Centre of the front end = По центру спереди
+p: Lets cooling air reach the radiator = Пропускает воздух к радиатору
+h: The screen behind it stops bugs and stones = Сетка за ней ловит насекомых и камни
+f: A blocked grille raises engine temperature = Забитая решётка повышает температуру
+s: Broken bars = Сломаны рёбра ; Temperature high with a dirty screen = Греется при грязной сетке
+c: Impact = Удар ; Winter cover left on = Забыли зимний чехол
+r: radiator, hood, bumper
+w: none
+# headlight | body | r | wiring | Headlights | Фары
+t: headlight assembly | headlights
+l: Front corners, mounted in the hood = Передние углы, стоят в капоте
+p: Light the road and carry the turn signals = Освещают дорогу, в них поворотники
+h: LED or halogen, depending on the truck. They move with the hood = LED или галоген, зависит от машины. Поднимаются вместе с капотом
+f: One dead headlight can stop the truck at an inspection = Одна негорящая фара: проблемы на инспекции
+s: One side out = Не горит одна сторона ; Dim or foggy lens = Тускло или мутное стекло ; Water inside = Вода внутри
+c: Bulb or LED module = Лампа или модуль ; Connector = Разъём ; Fuse = Предохранитель
+r: fog-light, wiring-harness, vpdm
+w: none
+# bumper | body | r | body | Bumper | Бампер
+t: bumper | bumper
+l: Lowest part of the front end = Нижняя часть спереди
+p: Takes small hits and guides air = Принимает лёгкие удары и направляет воздух
+h: Three sections: centre and two ends. Tow hooks sit behind the covers = Три секции: центр и два края. За заглушками буксирные крюки
+f: A loose bumper can fall or cut a tire = Незакреплённый бампер может упасть или порезать шину
+s: Hanging end piece = Висит крайняя секция ; Cracks = Трещины
+c: Impact = Удар ; Curb = Бордюр
+r: fog-light, grille, frame-rail
+w: none
+# fog-light | body | r* | wiring | Fog lights | Противотуманные фары
+t: fog lights | fog lights
+l: In the bumper ends = В краях бампера
+p: Light the road close to the truck in bad weather = Освещают дорогу вблизи в плохую погоду
+h: Low, wide beam = Низкий широкий луч
+f: Less visibility in fog = Хуже видно в тумане
+s: Does not light = Не горит ; Broken lens = Разбито стекло
+c: Stone = Камень ; Bulb = Лампа ; Wiring = Проводка
+r: headlight, bumper
+w: none
+# cab-shell | body | r | body | Cab and sleeper body | Кабина и спальник (кузов)
+t: cab, sleeper box | cab
+l: Middle of the truck = Середина грузовика
+p: Protects the driver and living space = Защищает водителя и жилое место
+h: Aluminium body on rubber or air mounts = Алюминиевый кузов на резиновых или пневмоопорах
+f: Worn cab mounts make the cab shake and bang = Износ опор кабины: тряска и удары
+s: Cab bounces a lot = Кабина сильно качается ; Water inside = Вода внутри ; Wind noise = Шум ветра
+c: Leaking cab air bag = Течёт баллон кабины ; Old seals = Старые уплотнения
+r: door, roof-fairing, cab-floor
+w: none
+# cab-floor | body | s | body | Cab floor | Пол кабины
+t: floor, mat | floor
+l: Bottom of the cab and sleeper = Низ кабины и спальника
+p: Carries the seats and keeps out noise and heat = Держит сиденья, защищает от шума и жара
+h: Rubber mat over insulation = Резиновый коврик на изоляции
+f: Holes let in exhaust fumes = Через дыры идут выхлопные газы
+s: Fumes or heat from below = Запах газов или жар снизу ; Wet floor = Мокрый пол
+c: Missing plugs = Нет заглушек ; Water leak = Протечка
+r: cab-shell, exhaust-pipe
+w: none
+# roof-fairing | body | r | body | Raised roof and roof fairing | Высокая крыша (обтекатель)
+t: raised roof, condo, roof fairing | condo roof
+l: Top of the sleeper = Верх спальника
+p: Guides air over the trailer and gives standing room = Направляет воздух над прицепом и даёт место стоять
+h: Smooth air flow saves fuel. Total height is near 13 ft = Плавный поток экономит топливо. Высота около 4 м
+f: A low bridge or tree branch can tear it = Низкий мост или ветка могут порвать её
+s: Cracks or a loose panel = Трещины или хлопает панель ; Whistling = Свист
+c: Overhead strike = Удар сверху ; Loose fasteners = Ослабли крепления
+r: side-extender, cab-shell, marker-light
+w: none
+# windshield | body | r | body | Windshield | Лобовое стекло
+t: windshield, glass | windshield
+l: Front of the cab = Спереди кабины
+p: Gives the driver a clear view and keeps weather out = Даёт обзор и защищает от погоды
+h: Two glass layers with plastic between them = Два слоя стекла и плёнка между ними
+f: Cracks in the driver's view fail inspection = Трещина в зоне обзора: не пройдёт инспекцию
+s: Chip or spreading crack = Скол или растёт трещина ; Water leak at the edge = Течёт по краю
+c: Stone = Камень ; Frame twist = Перекос ; Bad installation = Плохая установка
+r: wiper, dash-camera, sun-visor
+w: none
+# wiper | body | r | body | Windshield wipers | Дворники
+t: wipers, wiper blades | wipers
+l: Base of the windshield = Внизу лобового стекла
+p: Clear rain and snow from the glass = Убирают дождь и снег
+h: An electric motor moves both arms = Электромотор двигает оба рычага
+f: Driving in rain without them is unsafe = В дождь без них ехать опасно
+s: Streaks = Полосы ; One arm does not move = Один рычаг стоит ; Stops mid-glass = Останавливается посередине
+c: Worn blades = Износ щёток ; Loose arm nut = Ослабла гайка ; Motor or fuse = Мотор или предохранитель
+r: windshield, washer-reservoir, steering-column
+w: none
+# sun-visor | body | r* | body | Exterior sun visor | Наружный козырёк
+t: visor | visor
+l: Above the windshield = Над лобовым стеклом
+p: Shades the driver's eyes = Закрывает глаза от солнца
+h: Bolted to the cab. Not on every truck = Прикручен к кабине. Есть не на каждом
+f: A loose visor can tear off = Незакреплённый козырёк может оторваться
+s: Flapping noise = Хлопает на ходу
+c: Loose fasteners = Ослабли крепления
+r: windshield, marker-light
+w: none
+# sleeper-window | body | r* | body | Sleeper windows | Окна спальника
+t: bunk window | sleeper window
+l: Both sides of the sleeper = По бокам спальника
+p: Give the sleeper light and air = Дают свет и воздух в спальник
+h: Glass sits in a rubber seal = Стекло в резиновом уплотнителе
+f: A bad seal leaks water = Плохой уплотнитель пропускает воду
+s: Wet bunk = Мокрая полка ; Wind noise = Шум ветра
+c: Old seal = Старый уплотнитель
+r: cab-shell, sleeper-berth
+w: none
+# door | body | r | body | Cab doors | Двери кабины
+t: door | door
+l: Both sides of the cab = По бокам кабины
+p: Let people in and out and seal the cab = Вход в кабину и её герметичность
+h: Three points of contact: two hands and one foot, or two feet and one hand = Три точки опоры: две руки и нога или две ноги и рука
+f: A door that will not latch is unsafe to drive = С незакрытой дверью ехать нельзя
+s: Hard to close = Тяжело закрывается ; Window stuck = Окно застряло ; Wind noise = Шум ветра
+c: Worn hinge or latch = Износ петли или замка ; Failed window motor = Мотор стеклоподъёмника
+r: mirror, step, cab-shell
+w: none
+# mirror | body | r | body | Main mirrors | Боковые зеркала
+t: west coast mirror, main mirror | side mirrors
+l: Front edge of each door = У передней кромки дверей
+p: Let the driver see along the trailer = Дают видеть вдоль прицепа
+h: Flat glass on top, curved glass below for blind spots = Сверху плоское стекло, снизу выпуклое для слепых зон
+f: Driving without a mirror is illegal and dangerous = Без зеркала ехать опасно и нельзя
+s: Broken glass = Разбито стекло ; Mirror shakes = Зеркало дрожит ; No heat or motor = Не греет или не двигается
+c: Hit by another truck = Задел другой грузовик ; Loose arm = Ослаб кронштейн
+r: hood-mirror, door
+w: none
+# hood-mirror | body | r | body | Hood mirrors | Зеркала на капоте
+t: hood mirror, fender mirror | hood mirrors
+l: On both sides of the hood = По бокам капота
+p: Show the blind area beside the front wheels = Показывают слепую зону у передних колёс
+h: Curved glass gives a wide view = Выпуклое стекло даёт широкий обзор
+f: The driver may not see a car beside the hood = Водитель может не увидеть машину у капота
+s: Loose or missing mirror = Зеркало болтается или его нет
+c: Impact = Удар ; Loose mount = Ослабло крепление
+r: mirror, hood
+w: none
+# hood-latch | body | v | body | Hood latches | Защёлки капота
+t: hood latch, hood strap | hood latches
+l: Rear lower corner of the hood, one each side = Задний нижний угол капота, по одной с каждой стороны
+p: Hold the hood closed = Держат капот закрытым
+h: Both must be locked before driving = Обе должны быть закрыты перед выездом
+f: The hood can open on the highway = Капот может открыться на трассе
+s: Hood lifts or rattles = Капот поднимается или стучит ; Broken rubber = Порвана резинка
+c: Worn latch = Износ защёлки ; Not closed = Не закрыли
+r: hood, hood-hinge
+w: none
+# hood-hinge | body | s | body | Hood hinges | Петли капота
+t: hood pivot, hinge | hinges
+l: Low at the front, behind the bumper = Внизу спереди, за бампером
+p: Let the hood tilt forward = Дают капоту наклоняться вперёд
+h: The hood turns around two pins on the frame = Капот поворачивается на двух пальцах
+f: A broken hinge makes the hood sit crooked = Сломанная петля: капот стоит криво
+s: Uneven hood gap = Неровные зазоры ; Hood drops on one side = Капот просел с одной стороны
+c: Front impact = Удар спереди ; Wear = Износ
+r: hood, bumper, hood-strut
+w: none
+# hood-strut | body | v | body | Hood assist struts | Упоры капота
+t: hood struts, gas shocks, tilt assist | hood shocks
+l: Both sides of the engine bay = По бокам моторного отсека
+p: Help lift the hood and hold it open = Помогают поднять капот и держат его
+h: Some trucks have a right strut that locks when fully open. Flip its lever before closing = На некоторых правый упор защёлкивается. Перед закрытием отвести рычажок
+f: A weak strut can let the hood fall on someone = Слабый упор: капот может упасть на человека
+s: Hood will not stay up = Капот не держится ; Hood very heavy = Капот очень тяжёлый
+c: Lost gas pressure = Вышел газ ; Bent rod = Погнут шток
+r: hood, hood-hinge
+w: none
+# side-extender | body | r | body | Side extenders | Боковые обтекатели за кабиной
+t: side extenders, cab extenders, gap fairing | wings behind the cab
+l: Rear edges of the sleeper = Задние края спальника
+p: Close the gap to the trailer to save fuel = Закрывают зазор до прицепа и экономят топливо
+h: Flexible rubber edge bends in tight turns = Резиновый край гнётся в крутых поворотах
+f: A loose panel can flap or break off = Незакреплённая панель хлопает или отрывается
+s: Flapping = Хлопает ; Cracked by the trailer in a turn = Треснула в повороте
+c: Tight turn = Крутой поворот ; Loose fasteners = Ослабли крепления
+r: roof-fairing, side-skirt
+w: none
+# side-skirt | body | r | body | Chassis side fairings (skirts) | Боковые юбки (обтекатели рамы)
+t: chassis fairings, side skirts | skirts
+l: Both sides, from the front wheel to the drive wheels = С двух сторон, от переднего колеса до ведущих
+p: Cover the tanks and cut air drag = Закрывают баки и снижают сопротивление воздуха
+h: Panels open or unclip to reach the batteries, DEF and tanks = Панели открываются, за ними АКБ, DEF и баки
+f: A torn skirt drags on the road or cuts a tire = Порванная юбка волочится или режет шину
+s: Panel hanging = Висит панель ; Scraping = Скрежет
+c: Curb or debris = Бордюр или мусор ; Broken bracket = Сломан кронштейн
+r: fuel-tank, battery-box, step, aftertreatment
+w: none
+# step | body | r | body | Cab steps | Ступеньки
+t: steps | steps
+l: Below each door = Под каждой дверью
+p: Give safe footing into the cab = Безопасная опора для входа
+h: The rough surface keeps boots from slipping = Рифление не даёт ноге скользить
+f: A loose or icy step causes falls = Шаткая или обледеневшая ступенька: падения
+s: Step moves = Ступенька шатается ; Bent tread = Погнута
+c: Impact = Удар ; Loose bolts = Ослабли болты
+r: door, side-skirt, battery-box
+w: none
+# marker-light | body | r | wiring | Marker and clearance lights | Габаритные огни
+t: cab lights, marker lights | marker lights
+l: Roof front and lower sides = Спереди на крыше и по бокам
+p: Show other drivers how tall and wide the truck is = Показывают размеры грузовика
+h: Amber at the front and sides, red at the rear = Жёлтые спереди и сбоку, красные сзади
+f: A dead marker is an inspection violation = Негорящий огонь: нарушение на инспекции
+s: One or more out = Не горит один или несколько ; Water in the lens = Вода в плафоне
+c: Failed LED = Сгорел диод ; Corroded plug = Окислен разъём
+r: rear-light, wiring-harness, vpdm
+w: none
+# rear-light | body | r | wiring | Rear lights | Задние фонари
+t: tail lights, brake lights, turn signals | tail lights
+l: Rear crossmember of the frame = На задней поперечине рамы
+p: Show braking, turns, reverse and position = Показывают торможение, поворот, задний ход и габарит
+h: They matter most when the truck runs without a trailer (bobtail) = Важнее всего, когда тягач едет без прицепа (bobtail)
+f: No brake lights means the truck should not run = Без стоп-сигналов ехать нельзя
+s: Brake lights out = Не горят стопы ; Fast blinking turn signal = Поворотник мигает часто
+c: Bad ground = Плохая масса ; Failed lamp = Сгорел фонарь ; Fuse = Предохранитель
+r: electrical-pigtail, wiring-harness, ground-connection
+w: none
+# reflective-tape | body | r | body | DOT reflective tape | Светоотражающая лента DOT
+t: DOT tape, conspicuity tape | reflective tape
+l: Rear of the cab and rear of the frame = Сзади кабины и на конце рамы
+p: Makes the truck visible at night = Делает грузовик заметным ночью
+h: It reflects headlights back to the car behind = Отражает свет фар назад
+f: Missing tape is a violation = Отсутствие ленты: нарушение
+s: Peeling or dirty tape = Лента отклеилась или грязная
+c: Age = Старость ; Dirt = Грязь
+r: rear-light, mud-flap
+w: none
+# washer-reservoir | body | r | body | Washer fluid reservoir | Бачок омывателя
+t: washer bottle | washer fluid
+l: Rear of the engine bay, passenger side, blue cap = Сзади отсека справа, синяя крышка
+p: Stores windshield washer fluid = Хранит жидкость омывателя
+h: A small electric pump sends fluid to the nozzles = Маленький насос подаёт жидкость к форсункам
+f: No fluid means no view in dirty weather = Без жидкости не видно дорогу в грязь
+s: Pump runs, no spray = Насос гудит, не брызгает ; Leaks out = Вытекает
+c: Empty or frozen = Пусто или замёрзло ; Cracked tank = Трещина ; Plugged nozzle = Забита форсунка
+r: wiper, windshield
+w: none
+# frame-rail | body | r | body | Frame rails | Лонжероны рамы
+t: frame, rails | frame
+l: Full length of the truck, left and right = По всей длине, слева и справа
+p: The backbone that everything bolts to = Основа, к которой крепится всё
+h: Two steel C-channels. Never weld or drill them without the maker's approval = Два стальных швеллера. Без разрешения завода нельзя варить и сверлить
+f: A cracked rail takes the truck out of service = Треснувшая рама: грузовик не едет
+s: Rust streaks or shiny metal at a bolt = Ржавые потёки или блеск у болта ; Truck runs crooked = Идёт боком
+c: Overload = Перегруз ; Corrosion = Коррозия ; Accident = Авария
+r: crossmember, suspension-bracket, fifth-wheel
+w: none
+# crossmember | body | r | body | Crossmembers | Поперечины рамы
+t: crossmembers | cross bars
+l: Between the frame rails = Между лонжеронами
+p: Tie the two frame rails together = Связывают два лонжерона
+h: They stop the frame from twisting and carry parts like the carrier bearing = Не дают раме скручиваться и держат узлы, например подвесной подшипник
+f: Loose bolts let the frame flex = Слабые болты: рама «играет»
+s: Clunk = Стук ; Rust at the bolts = Ржавчина у болтов ; Crack = Трещина
+c: Loose bolts = Ослабли болты ; Overload = Перегруз
+r: frame-rail, carrier-bearing, torque-rod
+w: none
+# mud-flap | body | r | body | Mud flaps | Брызговики
+t: mud flaps | mud flaps
+l: Behind the last drive wheels = За последними ведущими колёсами
+p: Stop spray and stones from hitting cars behind = Защищают машины сзади от воды и камней
+h: Many states require them = Во многих штатах обязательны
+f: A missing flap is a ticket and a hazard = Нет брызговика: штраф и опасность
+s: Torn or missing flap = Порван или отсутствует ; Bent hanger = Погнут кронштейн
+c: Backing over a curb = Заехал на бордюр ; Tire blowout = Взрыв шины
+r: drive-tire, rear-light
+w: none

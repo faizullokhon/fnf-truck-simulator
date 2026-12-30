@@ -1,0 +1,270 @@
+# leaf-spring | suspension | r | suspension | Front leaf springs | Передние рессоры
+t: leaf springs, taper leafs | front springs
+l: Under the frame, both sides of the front axle = Под рамой по обе стороны передней оси
+p: Carry the weight of the front end and soak up bumps = Держат вес передка и гасят удары
+h: Long steel leaves flex. The front eye is fixed, the rear swings on a shackle = Длинные стальные листы гнутся. Переднее ушко закреплено, заднее на серьге
+f: A broken leaf makes the truck lean and shifts the axle = Сломанный лист: грузовик кренится, ось смещается
+s: Leans to one side = Кренится на бок ; Clunk over bumps = Стук на кочках ; Pulls to one side = Тянет в сторону
+c: Overload = Перегруз ; Rust and fatigue = Ржавчина и усталость ; Loose U-bolts = Ослабли стремянки
+r: u-bolt, bushing, steer-axle, shock-absorber
+w: none
+# air-spring | suspension | r | suspension | Air springs (air bags) | Пневмобаллоны (подушки)
+t: air bags, bellows | air bags
+l: Behind each drive axle, under the frame rails = За каждой ведущей осью, под лонжеронами
+p: Carry the rear weight on air = Держат заднюю часть на воздухе
+h: The height control valve adds or releases air to keep ride height = Клапан высоты добавляет или спускает воздух, держит высоту
+f: A torn bag drops the rear and can rub the tires = Порванный баллон опускает зад, шины могут тереть
+s: Rear sits low or leans = Зад просел или кренится ; Hiss near the drive wheels = Шипение у ведущих колёс ; Very rough ride = Очень жёсткий ход
+c: Cracked rubber = Потрескалась резина ; Rubbing = Трётся ; Bad height control valve = Клапан высоты
+r: height-control-valve, trailing-arm, air-line
+w: air
+# shock-absorber | suspension | r | suspension | Shock absorbers | Амортизаторы
+t: shocks | shocks
+l: At the front axle and at each drive axle = У передней оси и у каждой ведущей
+p: Stop the truck from bouncing after a bump = Не дают грузовику качаться после кочки
+h: Oil is forced through small holes, which slows the movement = Масло идёт через маленькие отверстия и тормозит движение
+f: Worn shocks shake the cab and cup the tires = Изношенные амортизаторы трясут кабину и «едят» шины
+s: Bounces after bumps = Качается после кочек ; Oil on the shock body = Масло на корпусе ; Cupped tire wear = Пятнистый износ шин
+c: Leaking seal = Течёт сальник ; Broken mount = Сломано крепление
+r: leaf-spring, air-spring, drive-tire
+w: none
+# height-control-valve | suspension | r | suspension | Height control valve | Клапан уровня пола (высоты)
+t: leveling valve, HCV | leveling valve
+l: Rear crossmember, with a rod to the rear axle = На задней поперечине, тягой к задней оси
+p: Keeps the rear at the right height = Держит зад на нужной высоте
+h: A lever follows the axle. It adds air when loaded and lets it out when empty = Рычаг следует за осью. Под грузом добавляет воздух, пустому спускает
+f: Air bags stay flat or overinflate = Баллоны не надуваются или перекачаны
+s: Bags do not fill = Баллоны не накачиваются ; Rides too high = Слишком высоко ; Hiss at the valve = Шипит клапан
+c: Broken linkage rod = Сломана тяга ; Dirt inside = Грязь внутри
+r: air-spring, air-line, trailing-arm
+w: air
+# torque-rod | suspension | r | suspension | Torque rods | Реактивные тяги
+t: torque rods, torque arms | control rods
+l: From the frame crossmembers to the top of the drive axles = От поперечин рамы к верху ведущих осей
+p: Stop the drive axles from twisting and shifting = Не дают ведущим осям скручиваться и смещаться
+h: Rubber bushings at the ends absorb the shock = Резиновые втулки на концах гасят удар
+f: Worn bushings let the axle walk and wear tires = Износ втулок: ось гуляет и ест шины
+s: Clunk on take-off or braking = Стук при старте или торможении ; Truck runs crooked = Грузовик идёт боком ; Fast drive tire wear = Быстрый износ ведущих шин
+c: Worn bushings = Износ втулок ; Loose bolts = Ослабли болты
+r: bushing, axle-housing, crossmember
+w: none
+# u-bolt | suspension | r | suspension | U-bolts | Стремянки
+t: U-bolts | U-bolts
+l: Around the axles at each spring or arm = Вокруг осей у каждой рессоры или рычага
+p: Clamp the axle to the spring or trailing arm = Прижимают ось к рессоре или рычагу
+h: They stretch slightly and must be torqued to spec = Немного вытягиваются, затягиваются по моменту
+f: Loose U-bolts let the axle move and break springs = Слабые стремянки: ось двигается, рессоры ломаются
+s: Clunk = Стук ; Rust streaks around the clamp = Ржавые потёки ; Shifted axle = Ось сместилась
+c: Not re-torqued after repair = Не протянуты после ремонта ; Fatigue = Усталость
+r: leaf-spring, trailing-arm, axle-housing
+w: none
+# bushing | suspension | r | suspension | Suspension bushings | Втулки подвески (сайлентблоки)
+t: bushings, pivot bushings | rubber bushings
+l: In the spring eyes and trailing arm pivots = В ушках рессор и опорах рычагов
+p: Let the joints move without metal touching metal = Дают узлам двигаться без контакта металла
+h: Rubber or urethane sleeves twist as the axle moves = Резиновые втулки скручиваются при движении оси
+f: Worn bushings loosen the axle and tilt alignment = Износ: ось болтается, сбивается сход
+s: Clunks = Стуки ; Wandering = Плавает ; Uneven tire wear = Неровный износ шин
+c: Age = Старость ; Overload = Перегруз
+r: leaf-spring, trailing-arm, torque-rod
+w: none
+# suspension-bracket | suspension | r | suspension | Suspension hangers and brackets | Кронштейны подвески
+t: hangers, spring hangers | brackets
+l: Bolted to the outside of the frame rails = Прикручены снаружи лонжеронов
+p: Attach the suspension to the frame = Крепят подвеску к раме
+h: Large bolts spread the load over the rail = Большие болты распределяют нагрузку
+f: A cracked hanger can let an axle move out of place = Треснувший кронштейн может сместить ось
+s: Clunk = Стук ; Rust line around bolts = Ржавая полоса у болтов ; Visible crack = Видна трещина
+c: Overload = Перегруз ; Loose bolts = Ослабли болты
+r: frame-rail, leaf-spring, trailing-arm
+w: none
+# trailing-arm | suspension | r | suspension | Trailing arms (main support beams) | Продольные рычаги подвески
+t: main support, Z-spring, arm | rear suspension arm
+l: Under the drive axles, from the hanger to the air bag = Под ведущими осями, от кронштейна к баллону
+p: Hold the drive axle and carry the air bag = Держат ведущую ось и пневмобаллон
+h: The front end pivots on the hanger, the rear end sits under the air bag = Передний конец качается на кронштейне, задний под баллоном
+f: A cracked arm drops one side = Треснувший рычаг опускает одну сторону
+s: One rear corner low = Просел один угол ; Loud bang then a lean = Удар и крен
+c: Fatigue = Усталость металла ; Overload = Перегруз
+r: air-spring, suspension-bracket, u-bolt
+w: none
+# steer-axle | suspension | r | steering | Steer axle beam | Балка передней оси
+t: front axle, I-beam | front axle
+l: Across the truck under the engine = Поперёк грузовика под двигателем
+p: Carries the front wheels and part of the engine weight = Держит передние колёса и часть веса двигателя
+h: A forged I-shaped beam, dropped in the middle to clear the oil pan = Кованая балка, прогнута в середине под поддон
+f: A bent beam ruins alignment = Погнутая балка сбивает углы колёс
+s: Pulls after hitting something = Тянет после удара ; Fast steer tire wear = Быстрый износ передних шин
+c: Accident or deep pothole = Авария или глубокая яма
+r: steering-knuckle, leaf-spring, tie-rod
+w: none
+# transmission | driveline | r | trans | Transmission (DT12 automated manual) | Коробка передач (DT12, робот)
+t: trans, DT12, AMT | transmission, tranny
+l: Behind the engine, between the frame rails = За двигателем, между лонжеронами
+p: Changes gear so the engine stays in its power range = Меняет передачи, чтобы двигатель работал в своём диапазоне
+h: Inside it is a 12-speed manual gearbox. A computer works the clutch and shifts = Внутри 12-ступенчатая механика. Компьютер сам работает сцеплением и переключает
+f: It can refuse to engage, stay in one gear or drop to neutral = Может не включать передачу, застрять на одной или выйти в нейтраль
+s: Will not go into gear = Не включает передачу ; Transmission warning on the display = Предупреждение по КПП ; Grinding or hard shifts = Скрежет или жёсткие переключения
+c: Low air pressure = Низкое давление воздуха ; Low battery voltage = Низкое напряжение ; Shift actuator fault = Сломан механизм переключения ; Clutch wear = Износ сцепления
+r: shift-actuator, clutch, shift-stalk, driveshaft
+w: trans, cel
+# shift-actuator | driveline | r | trans | Shift actuator and TCM | Блок переключения и TCM
+t: TCM, shift module, actuator | shifter unit
+l: On top of the transmission = Сверху на коробке
+p: Moves the gears and the clutch by command of a computer = Переключает передачи и сцепление по команде компьютера
+h: It needs clean air and good voltage to work = Ему нужны чистый воздух и нормальное напряжение
+f: No shift commands reach the gearbox = Команды не доходят до коробки
+s: Stuck in neutral or one gear = Застряла в нейтрали или одной передаче ; Transmission code = Код по КПП
+c: Low air or voltage = Мало воздуха или напряжения ; Connector fault = Разъём ; Failed actuator = Сломан механизм
+r: transmission, clutch, air-tank, battery
+w: trans
+# transmission-gears | driveline | s | trans | Transmission gears | Шестерни коробки
+t: gear set, main shaft, countershaft | gears
+l: Inside the transmission case = Внутри корпуса коробки
+p: Give different speeds and pulling power = Дают разную скорость и тягу
+h: A small gear turning a large one trades speed for torque = Маленькая шестерня крутит большую: меньше скорость, больше тяга
+f: Broken teeth lock or lose a gear = Сломанные зубья блокируют или теряют передачу
+s: Growl in one gear = Гул на одной передаче ; Metal in the gear oil = Металл в масле
+c: Low or old gear oil = Мало или старое масло ; Shock load = Ударная нагрузка
+r: transmission, clutch
+w: trans
+# clutch | driveline | r | trans | Clutch | Сцепление
+t: clutch, disc and pressure plate | clutch
+l: Between the engine and the transmission, inside the bell housing = Между двигателем и коробкой, в колоколе
+p: Connects and disconnects the engine from the transmission = Соединяет и разъединяет двигатель и коробку
+h: A spring plate squeezes a friction disc onto the flywheel. On the DT12 there is no clutch pedal = Пружинная корзина прижимает диск к маховику. На DT12 педали сцепления нет
+f: A worn disc slips, so the engine revs but the truck does not pull = Изношенный диск буксует: обороты растут, а тяги нет
+s: RPM climbs without speed = Обороты растут, скорость нет ; Burning smell = Запах гари ; Shudder on take-off = Дёргается при старте
+c: Normal wear = Износ ; Long creeping in traffic = Долгое ползание в пробке ; Oil on the disc = Масло на диске
+r: flywheel, transmission, shift-actuator
+w: trans
+# flywheel | driveline | r | starting | Flywheel | Маховик
+t: flywheel, ring gear | flywheel
+l: Rear of the engine, inside the housing = Сзади двигателя, в картере
+p: Smooths the engine and gives the starter teeth to turn = Сглаживает работу двигателя и даёт зубья стартеру
+h: A heavy disc bolted to the crankshaft. The clutch presses on its face = Тяжёлый диск на коленвале. К нему прижимается сцепление
+f: Worn teeth make the starter grind = Изношенные зубья: стартер скрежещет
+s: Grinding at start = Скрежет при запуске ; Vibration in the clutch = Вибрация сцепления
+c: Starter wear = Износ стартера ; Heat cracks = Трещины от перегрева
+r: starter, clutch, crankshaft, crank-sensor
+w: none
+# driveshaft | driveline | r* | driveline | Driveshaft | Карданный вал
+t: driveshaft, driveline | driveshaft
+l: Centre of the frame, transmission to forward drive axle = По центру рамы, от коробки к передней ведущей оси
+p: Carries power from the transmission to the drive axles = Передаёт мощность от коробки к ведущим осям
+h: A balanced steel tube that spins fast. A sliding joint lets it change length = Сбалансированная труба, вращается быстро. Шлицы меняют длину
+f: A failed shaft can drop and damage air lines or tanks = Оборванный вал может упасть и пробить трубки или баки
+s: Vibration that changes with speed = Вибрация меняется со скоростью ; Clunk when taking off = Удар при старте ; Squeak at low speed = Писк на малой скорости
+c: Worn U-joint = Износ крестовины ; Lost balance weight = Потерян балансир ; Bent tube = Погнута труба
+r: u-joint, carrier-bearing, transmission, differential
+w: none
+# u-joint | driveline | r | driveline | Universal joints (U-joints) | Крестовины
+t: U-joints | U-joints
+l: At the ends of each driveshaft = На концах карданных валов
+p: Let the driveshaft turn at an angle = Дают валу работать под углом
+h: A cross with four bearing caps joins two forks = Крест с четырьмя подшипниками соединяет две вилки
+f: A dry joint loosens and can break apart = Сухая крестовина разбалтывается и может развалиться
+s: Clunk in and out of gear = Удар при включении передачи ; Squeak = Писк ; Red rust powder at the caps = Рыжая пыль у чашек
+c: No grease = Нет смазки ; Wear = Износ
+r: driveshaft, carrier-bearing, interaxle-shaft
+w: none
+# carrier-bearing | driveline | r* | driveline | Carrier bearing | Подвесной подшипник
+t: hanger bearing, carrier bearing | center bearing
+l: Middle of the driveshaft, on a crossmember, where the shaft is two-piece = Посередине кардана на поперечине, если вал из двух частей
+p: Supports a two-piece driveshaft in the middle = Держит составной кардан посередине
+h: A bearing sits in a rubber ring that absorbs vibration = Подшипник стоит в резине, она гасит вибрацию
+f: Torn rubber lets the shaft jump = Порванная резина: вал прыгает
+s: Rumble under the cab = Гул под кабиной ; Shudder on take-off = Дрожь при старте
+c: Rubber torn = Порвана резина ; Dry bearing = Сухой подшипник
+r: driveshaft, u-joint, crossmember
+w: none
+# interaxle-shaft | driveline | r | driveline | Interaxle driveshaft | Межосевой кардан
+t: interaxle shaft, jackshaft | short driveshaft
+l: Between the two drive axles = Между двумя ведущими осями
+p: Sends power from the forward axle to the rear axle = Передаёт мощность от первой ведущей оси ко второй
+h: A short shaft with a U-joint at each end = Короткий вал с крестовинами
+f: If it breaks, only one axle may drive, or none = Если сломан, тянет одна ось или ни одной
+s: Vibration at the rear = Вибрация сзади ; Bang then no pull = Удар и нет тяги
+c: Worn U-joints = Износ крестовин ; Shock load = Ударная нагрузка
+r: power-divider, u-joint, differential
+w: none
+# differential | driveline | r | driveline | Differentials (carriers) | Редукторы ведущих мостов
+t: diff, rear end, carrier, pumpkin | rear end
+l: Centre of each drive axle = По центру каждой ведущей оси
+p: Turn the power sideways to the wheels = Поворачивают мощность к колёсам
+h: They also let the outer wheel turn faster in a corner = Дают внешнему колесу крутиться быстрее в повороте
+f: Low oil burns the gears = Без масла шестерни горят
+s: Howl that changes with speed = Вой меняется со скоростью ; Oil leak at the centre of the axle = Масло течёт по центру оси ; Clunk on take-off = Удар при старте
+c: Low gear oil = Мало масла ; Worn bearings = Износ подшипников ; Leaking pinion seal = Течёт сальник хвостовика
+r: diff-gears, power-divider, axle-shaft, driveshaft
+w: none
+# diff-gears | driveline | s | driveline | Ring and pinion gears | Главная пара и сателлиты
+t: ring and pinion, gear set | rear end gears
+l: Inside the axle housing = Внутри балки моста
+p: Change the direction of rotation and slow it down = Меняют направление вращения и снижают обороты
+h: A small pinion turns a large ring gear. Side gears split the drive left and right = Малая шестерня крутит большую. Полуосевые шестерни делят привод влево и вправо
+f: Broken teeth can lock the axle = Сломанные зубья могут заклинить мост
+s: Howl or knock from the axle = Вой или стук в мосту ; Metal in the oil = Металл в масле
+c: Low oil = Мало масла ; Spinning one wheel too long = Долго буксовал одним колесом
+r: differential, axle-shaft, diff-lock-switch
+w: none
+# power-divider | driveline | r | driveline | Power divider (interaxle differential) | Межосевой дифференциал
+t: power divider, IAD | power divider
+l: Front of the forward drive axle = Спереди первого ведущего моста
+p: Splits power between the two drive axles = Делит мощность между двумя ведущими осями
+h: It can be locked for traction on ice or mud. Lock it only as the driver manual says = Его можно заблокировать на льду или грязи, только по инструкции
+f: Damage sends power to one axle only = При поломке тянет только одна ось
+s: One axle spins, the other stands still = Одна ось крутится, вторая стоит ; Noise at the forward axle = Шум первого моста
+c: Spinning wheels unlocked = Буксовал без блокировки ; Low oil = Мало масла
+r: differential, interaxle-shaft, diff-lock-switch
+w: none
+# axle-housing | driveline | r | driveline | Drive axle housings | Балки ведущих мостов
+t: housing, tandem axles, tandems | rear axles
+l: Rear of the truck, forward and rear drive axles = Сзади, первая и вторая ведущие оси
+p: Hold the gears, shafts and oil and carry the load = Держат шестерни, полуоси и масло, несут вес
+h: Hollow steel beam with a bowl in the middle = Полая стальная балка с чашей посередине
+f: A crack leaks oil and weakens the axle = Трещина: течёт масло, мост слабеет
+s: Oil on the axle = Масло на мосту ; Vent dripping = Капает сапун
+c: Overload = Перегруз ; Plugged vent = Забит сапун
+r: differential, axle-shaft, brake-spider
+w: none
+# axle-shaft | driveline | r | wheelend | Axle shafts | Полуоси
+t: axle shaft, axle | axle
+l: Inside the axle tubes, ends bolted to the hubs = Внутри балки, концы прикручены к ступицам
+p: Carry power from the differential to the wheels = Передают мощность от дифференциала к колёсам
+h: The flange bolts to the hub, so the shaft can be pulled out for towing = Фланец прикручен к ступице, вал вынимают для буксировки
+f: A broken shaft leaves the truck without pull = Сломанная полуось: грузовик не едет
+s: Engine revs, truck does not move = Двигатель ревёт, грузовик стоит ; Loud bang = Громкий удар ; Oil at the hub flange = Масло у фланца
+c: Shock load = Ударная нагрузка ; Fatigue = Усталость
+r: wheel-hub, differential, wheel-seal
+w: none
+# wheel-hub | driveline | r | wheelend | Wheel hubs | Ступицы
+t: hub, hub cap | hub
+l: Centre of every wheel = В центре каждого колеса
+p: Connect the wheel to the axle and turn on bearings = Соединяют колесо с осью и вращаются на подшипниках
+h: Steer hubs have an oil sight window. Drive hubs share oil with the axle = В передних ступицах есть окно для масла. Задние смазываются из моста
+f: An overheated hub can fail and lose the wheel = Перегретая ступица может разрушиться, колесо отлетит
+s: Hub too hot to touch = Ступица горячая ; Oil on the wheel = Масло на колесе ; Growling = Гул
+c: No oil = Нет масла ; Bad bearing = Плохой подшипник
+r: wheel-bearing, wheel-seal, lug-nut, axle-shaft
+w: none
+# wheel-bearing | driveline | r | wheelend | Wheel bearings | Подшипники ступиц
+t: bearings | bearings
+l: Inside each hub, inner and outer = Внутри ступицы, внутренний и внешний
+p: Let the hub spin with almost no friction = Дают ступице вращаться почти без трения
+h: Tapered rollers run in oil and must be set to the right play = Конические ролики в масле, нужен правильный зазор
+f: A failed bearing can lock up or let the wheel come off = Разрушенный подшипник клинит или отпускает колесо
+s: Growl that grows with speed = Гул растёт со скоростью ; Hot hub = Горячая ступица ; Wheel wobble = Колесо болтается
+c: Low oil = Мало масла ; Wrong adjustment = Неверная регулировка ; Dirt = Грязь
+r: wheel-hub, wheel-seal, abs-sensor
+w: abs
+# wheel-seal | driveline | r | wheelend | Wheel seals (hub seals) | Сальники ступиц
+t: wheel seal, hub seal | seal
+l: Inner side of each hub = С внутренней стороны ступицы
+p: Keep the oil in the hub and off the brakes = Держат масло в ступице, не пускают на тормоза
+h: A rubber lip runs on a smooth surface = Резиновая кромка идёт по гладкой поверхности
+f: Oil on the brakes cuts stopping power and can burn. The bearing also runs dry = Масло на тормозах: хуже торможение, возможен пожар. Подшипник остаётся сухим
+s: Oil streaks on the inside of the wheel = Масляные потёки на внутренней стороне ; Wet brake drum = Мокрый барабан ; Burning smell = Запах гари
+c: Worn seal = Износ сальника ; Bad bearing = Плохой подшипник ; Overfilled axle = Перелив масла в мосту
+r: wheel-hub, brake-shoe, wheel-bearing
+w: none
